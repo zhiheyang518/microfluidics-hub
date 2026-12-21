@@ -1305,16 +1305,16 @@ def html_to_paragraphs(raw_html: str, max_chars: int = 8000) -> str:
         return ""
 
 
-def fetch_article_fulltext(url: str, timeout: int = 12) -> str:
+def fetch_article_fulltext(url: str, timeout: int = 12, *, bid: bool = False) -> str:
     if not url or not url.startswith(("http://", "https://")):
         return ""
     try:
-        return parse_article_fulltext(http_get(url, timeout=timeout))
+        return parse_article_fulltext(http_get(url, timeout=timeout), bid=bid)
     except Exception:
         return ""
 
 
-def parse_article_fulltext(raw: bytes) -> str:
+def parse_article_fulltext(raw: bytes, *, bid: bool = False) -> str:
     """解析已取回的正文，供本地服务复用，不发起网络请求。"""
     try:
         if raw.startswith(b"\x1f\x8b"):
@@ -1341,7 +1341,11 @@ def parse_article_fulltext(raw: bytes) -> str:
                 lines = [re.sub(r"[ \t\u00a0]+", " ", ln).strip() for ln in cms_txt.splitlines()]
                 cms_clean = "\n\n".join(ln for ln in lines if ln)[:9000]
                 if len(cms_clean) > len(out):
-                    return cms_clean
+                    out = cms_clean
+        if bid:
+            # 通用正文提取会丢弃短行。复用本次下载的 HTML 找回公告里的联系人及电话。
+            public = re.sub(r"<(header|footer|nav)\b[^>]*>.*?</\1\s*>", " ", text, flags=re.S | re.I)
+            out = alerts.bid_excerpt(out, 9000, source=alerts.plain(public))
         return out
     except Exception:
         return ""
@@ -3340,21 +3344,22 @@ def _enrich_single_project_item(it: dict, limits=None) -> bool:
                 elif info.get("authors"):
                     changed = True
         elif url and "news.google.com" not in url and not url.lower().endswith(".pdf"):
-            raw_ft = fetch_article_fulltext(url, timeout=12)
+            raw_ft = fetch_article_fulltext(url, timeout=12, bid=kind == "bid")
             ft = _clean_table_pipes(to_simplified_zh(raw_ft))
-            if len(ft) >= 140 and not EXCLUDED_ITEM_RE.search(ft):
-                it["full_text"] = ft[:6500]
+            usable = len(ft) >= 140 or (kind == "bid" and alerts.bid_contact_block(ft))
+            if usable and not EXCLUDED_ITEM_RE.search(ft):
+                it["full_text"] = alerts.bid_excerpt(ft, 6500) if kind == "bid" else ft[:6500]
                 if kind == "bid":
                     supplier = alerts.bid_supplier(ft)
-                    m_buy = re.search(r"(?:采购人|采购单位)(?:名称)?[：:\s]+([^\n；;，,]{2,32})", ft)
+                    buyer = alerts.bid_buyer(ft)
                     amount = alerts.bid_amount(ft, alerts.is_bid_result(it.get("title", ""), url))
                     number = alerts.bid_number(ft)
                     m_gov = re.search(r"(https?://(?:www\.)?ccgp(?:-[a-z]+)?\.gov\.cn/[^\s<>\"']+)", ft)
                     proj.update(alerts.bid_dates(ft))
                     if supplier and not proj.get("supplier"):
                         proj["supplier"] = supplier
-                    if m_buy and not proj.get("buyer"):
-                        proj["buyer"] = m_buy.group(1).strip()
+                    if buyer and not proj.get("buyer"):
+                        proj["buyer"] = buyer
                     if amount and not proj.get("amount"):
                         proj["amount"] = amount
                     if number and not proj.get("number"):
@@ -3377,7 +3382,13 @@ def _enrich_single_project_item(it: dict, limits=None) -> bool:
 
     if changed:
         # 用真实正文重新生成精炼简体中文与重点标粗摘要（保留原有备注作为兜底）
-        if len((it.get("full_text") or "").strip()) >= 90:
+        if kind == "bid" and alerts.bid_contact_block(it.get("full_text") or ""):
+            # 联系段可能是唯一可读正文。列表只用项目要素，不从联系段摘取摘要。
+            note = alerts.bid_summary(proj) or "请在公告详情中核对采购要求和时间安排。"
+            it["sum"] = note
+            it["ai"] = {**(it.get("ai") or {}), "card_summary": note, "tldr": note,
+                        "abstract_zh": it["full_text"], "model": "公开来源摘要"}
+        elif len((it.get("full_text") or "").strip()) >= 90:
             ai_obj = _build_local_zh_summary(it)
             it["ai"] = ai_obj
             if ai_obj.get("tldr"):

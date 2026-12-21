@@ -144,6 +144,51 @@ def plain(raw):
     s = re.sub(r'<(script|style)\b.*?</\1>', ' ', raw, flags=re.S|re.I)
     return ' '.join(html.unescape(re.sub(r'<[^>]*>', ' ', s)).split())
 
+
+# 招采联系段常在长文末尾。只从当前公告取有明确标签的段落，不追访其他链接。
+_CONTACT_START = re.compile(
+    r'以下方式联系|(?:采购人|招标人|采购代理机构|招标代理机构)信息'
+    r'|(?:招标人|采购人|采购单位|采购代理机构|招标代理机构)\s*[：:]'
+    r'|项目联系方式|项目联系电话|采购单位联系方式|(?:项目|技术)?联系人\s*[：:]'
+)
+_CONTACT_END = re.compile(
+    r'相关附件|附件[：:\d]|同级政府采购|监督部门|监督投诉|监督电话|投诉电话|举报电话|廉政监督|纪检|质疑电话|质疑联系人|质疑联系方式|'
+    r'开户银行|开户行|(?:银行)?账[号户]|投标保证金|统一社会信用代码|身份证|'
+    r'下一篇|上一篇|网站地图|主办单位|版权所有|技术支持|网站维护|服务热线|备案号|Copyright', re.I)
+_CONTACT_VALUE = re.compile(
+    r'(?:联系方式|联系电话|电话|电子邮[箱件]|电子信箱|邮箱|联系人)(?:[（(]询问[）)])?'
+    r'[：:\s]+[^。；;\n]{0,65}?(?:(?<!\d)(?:\d{3,4}-\d{4}-\d{4}|\d{7,11})(?!\d)'
+    r'(?:\s*(?:转|[*#/-]|、)\s*\d{1,11}(?!\d))*|[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,})')
+
+
+def bid_contact_block(text):
+    """保留公告原有的角色和号码对应顺序，排除页脚、支付和监督信息。"""
+    for label in ('招标人', '采购人', '联系人', '电话', '地址', '名称', '电子邮箱', '招标代理机构', '采购代理机构'):
+        text = re.sub(r'[ \t　]*'.join(label), label, text)
+    for start in _CONTACT_START.finditer(text):
+        if re.search(r'(?:质疑|投诉|监督|举报|网站)\s*$', text[max(0, start.start()-8):start.start()]):
+            continue
+        part = _CONTACT_END.split(text[start.start():start.start()+1100], 1)[0]
+        matches = list(_CONTACT_VALUE.finditer(part))
+        if matches:
+            return part[:matches[-1].end()].strip()
+    return ''
+
+
+def bid_excerpt(text, limit, *, source=None):
+    """在原字数上限内为联系段留位，不额外写入列表字段。"""
+    head = text[:limit]
+    if source is None and len(text) <= limit:
+        return head
+    block = bid_contact_block(source if source is not None else text)
+    if not block or ''.join(block.split()) in ''.join(head.split()):
+        return head
+    if block in text:
+        head = head[:text.index(block)]
+    gap = '\n\n…\n\n' if len(text) > limit else '\n\n'
+    return (head[:limit-len(block)-len(gap)].rstrip() + gap + block).strip()
+
+
 def energy_links(page, ch='001002'):
     links = {}
     pat = r'<a\b[^>]*href=["\x27](/bidweb/001/' + re.escape(ch) + r'/\d+/\d{8}/[\w-]+\.html)["\x27][^>]*>(.*?)</a>'
@@ -215,6 +260,8 @@ def energy(get, decode, today, excluded, previous=()):
             is_pre = '/001001/' in u or '资格预审' in t
             origin = '央企资格预审/预告' if is_pre else '央企公开招标'
             meta.update(topics=topics, primary=u, checked=today.isoformat())
+            # 该来源已核验，后续不会再补抓详情。正文包只补公开联系段。
+            meta['_body'] = bid_contact_block(text) or bid_summary(meta)
             hits.append(((day.isoformat(), t, '国能 e 招', u, 'bid', origin), meta))
         except Exception:
             errors += 1
@@ -325,6 +372,16 @@ def bid_number(text):
     m = re.search(r'(?:项目(?:代理)?|招标)编号[：:\s]+'
                   r'([A-Za-z0-9\[\]/_-]{5,}(?:[（(](?:第\d+次|[A-Za-z0-9/_-]+)[）)])?|[\u4e00-\u9fff]{1,8}第\d+号)', text)
     return m[1] if m else ''
+
+
+def bid_buyer(text):
+    """仅取机构名称，网页表格展平时不把地址、联系人等相邻字段写进索引。"""
+    m = re.search(r'(?:采购人(?:信息)?|采购单位|招标人)(?:[：:\s]*名\s*称)?[：:\s]+'
+                  r'([^\s；;，,。:：]{2,64})', text)
+    if not m:
+        return ''
+    name = re.split(r'(?:采购单位)?(?:地址|联系人|联系方式|联系电话|电话|邮箱)|代理机构|项目联系人', m[1])[0]
+    return name if len(name) >= 2 and not re.search(r'@|\d{7}', name) else ''
 
 
 def bid_supplier(text):
@@ -517,14 +574,13 @@ def ccgp(get, decode, today, excluded, previous=(), sleep_fn=time.sleep):
             run.success()
             if excluded.search(text) or is_bid_noise(title, text):
                 continue
-            m_buy = re.search(r'(?:采购人(?:信息)?|采购单位)(?:[：:\s]*名称)?[：:\s]+([^\s；;，,。]{3,32})', text)
             fields = dict(number=bid_number(text), amount=bid_amount(text, is_res),
-                          buyer=m_buy[1] if m_buy else '', supplier=bid_supplier(text) if is_res else '')
+                          buyer=bid_buyer(text), supplier=bid_supplier(text) if is_res else '')
             meta.update({k: v for k, v in fields.items() if v})
             topics = bid_topics(def_topics, title, text[:3500])
             meta.update(topics=topics, primary=lk, checked=today.isoformat())
             meta['summary'] = bid_summary(meta)
-            meta['_body'] = text[:4800]
+            meta['_body'] = bid_excerpt(text, 4800)
             hits.append(((day_iso, title, '中国政府采购网', lk, 'bid', '中国政府采购网'), meta))
         except Exception:
             if run.failure():
@@ -626,8 +682,7 @@ def zcy_intentions(today, excluded, previous=(), http_fn=None, sleep_fn=time.sle
                 continue
             buyer = (dd.get('author') or '').strip()
             if not buyer:
-                m_b = re.search(r'采购单位[：:\s]+([^\s；;，,。]{3,32})', text)
-                buyer = m_b[1].strip() if m_b else ''
+                buyer = bid_buyer(text)
             topics = bid_topics(def_topics, title, text[:2500])
             web_url = f"{ZCY_BASE}/site/detail?parentId=600007&articleId={urllib.parse.quote(aid)}"
             meta = dict(topics=topics, primary=web_url, checked=today.isoformat())
@@ -647,7 +702,7 @@ def zcy_intentions(today, excluded, previous=(), http_fn=None, sleep_fn=time.sle
                 parts.append('预计采购时间：' + plan_ym)
             if parts:
                 meta['summary'] = ' ｜ '.join(parts) + '（采购意向公示，通常提前 1–4 周发布）。'
-            meta['_body'] = text[:4500]
+            meta['_body'] = bid_excerpt(text, 4500)
             hits.append(((day_iso, title, '浙江政采云 · 采购意向', web_url, 'bid', '政府采购意向公示'), meta))
         except Exception:
             if run.failure():

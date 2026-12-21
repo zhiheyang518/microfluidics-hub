@@ -147,6 +147,100 @@ class LocalDeskTests(unittest.TestCase):
         self.assertEqual(p.evaluate("[S.items[0].title,S.items[0].ai.abstract_zh,S.items[0].src]"),
                          ["Source title", "仅见于正文的中文术语", "公开期刊"])
 
+    def test_bid_contacts_from_agenda_and_mobile_reader(self):
+        self.open()
+        p = self.page
+        p.evaluate("""()=>{
+          const body='项目联系人 项目专员 项目联系电话 010-12345678转123 采购单位 示例大学 '+
+            '采购单位地址 示例路 采购单位联系方式 采购办 010-23456789 代理机构名称 示例代理公司 '+
+            '代理机构地址 示例路 代理机构联系方式 010-3456-7890/1234 contact@'+'example.org 附件1';
+          S.items=[normItem({id:'demo',date:cnDay(),col:'company',title:'分析仪采购公告',
+            full_text:body,url:'https://example.org/mirror',
+            project:{kind:'bid',primary:'https://example.org/notice',buyer:'示例大学',
+              supplier:'示例供应商',topics:['mof'],fileEnd:agDay(2),deadline:agDay(7)}})];
+          S.mode='morning'; render();
+        }""")
+        p.locator('.ag-row [data-act="proj-read"]').first.click()
+        contacts = p.locator(".bid-contacts")
+        contacts.wait_for()
+        self.assertEqual(contacts.locator(".bid-contact-head a").get_attribute("href"),
+                         "https://example.org/notice")
+        self.assertEqual(contacts.locator('a[href^="tel:"]').evaluate_all(
+            'nodes=>nodes.map(n=>n.getAttribute("href"))'),
+            ['tel:01012345678', 'tel:01023456789', 'tel:01034567890'])
+        self.assertEqual(contacts.locator('a[href^="mailto:"]').count(), 1)
+        text = contacts.inner_text()
+        for field in ('项目专员', '转123', '采购办', '示例大学', '示例代理公司', '/1234'):
+            self.assertIn(field, text)
+        self.assertNotIn('示例供应商', text)
+        self.assertIn('示例供应商', p.locator('.pj-d-grid').inner_text())
+        for width in (320, 390, 821, 1366):
+            p.set_viewport_size({"width": width, "height": 820})
+            self.assertTrue(contacts.evaluate("""n=>[n,...n.querySelectorAll('div'),n.closest('.read-scroll')]
+              .every(x=>x.clientWidth>0 && x.scrollWidth<=x.clientWidth+1)"""), width)
+
+    def test_daily_bid_role_labels_and_inquiry(self):
+        self.open()
+        result = self.page.evaluate("""()=>{
+          const project={kind:'bid'};
+          const company=bidContactRows({project,full_text:'招标人：示例电站 地址：示例路 联系人：采购专员 电话：010-12345678 '+
+            '招标代理机构：示例公司 联系人：代理专员 电话：010-23456789转123 监督电话：010-34567890'});
+          const intention=bidContactRows({project,full_text:'采购意向 预计采购月份 2027年01月 联系人：项目组 联系电话：010-12345678'});
+          return {company,intention};
+        }""")
+        self.assertEqual(result['company'], [
+            {'role':'采购单位', 'org':'示例电站', 'value':'采购专员 010-12345678'},
+            {'role':'代理机构', 'org':'示例公司', 'value':'代理专员 010-23456789转123'},
+        ])
+        self.assertEqual(result['intention'][0]['value'], '项目组 010-12345678')
+
+    def test_bid_contacts_keep_buyer_and_agency_separate(self):
+        self.open()
+        result = self.page.evaluate(r"""()=>{
+          const sample={project:{kind:'bid',buyer:'示例学校'},full_text:
+            '采购单位联系方式 010-12345678 代理机构名称 示例代理公司 代理机构地址 示例路 '+
+            '代理机构联系方式 010-23456789 一、项目编号 示例 '+
+            '1.采购人信息 名 称：示例学校 地 址：示例路 项目联系人（询问）：采购专员 '+
+            '项目联系方式（询问）：010-12345678 质疑联系方式：010-55555555 '+
+            '2.采购代理机构信息 名称：示例代理公司 地址：示例路 项目联系人（询问）：其他专员 '+
+            '项目联系方式（询问）：010-33333333 监督投诉电话：010-44444444'};
+          return bidContactRows(sample);
+        }""")
+        self.assertEqual(result, [
+            {'role': '采购单位', 'org': '示例学校', 'value': '采购专员 010-12345678'},
+            {'role': '代理机构', 'org': '示例代理公司', 'value': '010-23456789'},
+        ])
+
+    def test_bid_contacts_use_only_the_current_notice(self):
+        self.open()
+        result = self.page.evaluate(r"""()=>{
+          const it=normItem({id:'bid',url:'https://example.org/bid',_has_body:true,
+            project:{kind:'bid',buyer:'示例大学'},notes:'电话：010-11111111',ai:{abstract_zh:'电话：010-22222222'}});
+          S._bodiesLoaded=false;
+          const loading=renderBidContacts(it);
+          S._bodyFailure=true;
+          const failed=renderBidContacts(it);
+          S._bodiesLoaded=true;
+          it.full_text='监督投诉电话：010-33333333\n银行账号：1234567890123456\n传真：010-44444444';
+          const missing=renderBidContacts(it);
+          it.full_text='联系方式：项目组 010-55555555*123\n电话：010-55555555*123\n传真：010-66666666';
+          const before=JSON.stringify(it);
+          const detail=renderBidContacts(it);
+          return {loading,failed,missing,detail,same:before===JSON.stringify(it),
+            other:renderProjectDossier({...it,project:{kind:'paper'}})};
+        }""")
+        self.assertIn('正在加载', result['loading'])
+        self.assertIn('加载失败', result['failed'])
+        self.assertIn('示例大学', result['missing'])
+        self.assertIn('暂无电话或邮箱', result['missing'])
+        self.assertIn('https://example.org/bid', result['missing'])
+        self.assertNotIn('tel:', result['missing'])
+        self.assertEqual(result['detail'].count('tel:'), 1)
+        self.assertIn('tel:01055555555"', result['detail'])
+        self.assertIn('公告咨询', result['detail'])
+        self.assertNotIn('bid-contacts', result['other'])
+        self.assertTrue(result['same'])
+
     def test_reading_layout_and_original_on_small_screens(self):
         self.open()
         p = self.page

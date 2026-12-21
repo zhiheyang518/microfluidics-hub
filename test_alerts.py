@@ -51,6 +51,63 @@ class AlertsTest(unittest.TestCase):
         self.assertEqual(hits[0][1]['fileStart'],'2026-12-15 10:00')
         self.assertNotIn('reviewChange',hits[0][1])
 
+    def test_monthly_intention_and_long_notice_keep_contact_tail(self):
+        contact = '项目联系人：采购专员 电话：010-12345678转123'
+        long_body = '微流控设备采购公告 招标文件要求 ' * 470 + contact + ' 监督电话：010-45678901'
+        for limit in (4500, 4800, 6500):
+            text = alerts.bid_excerpt(long_body, limit)
+            self.assertIn(contact, text)
+            self.assertLessEqual(len(text), limit)
+            self.assertNotIn('监督电话', text)
+            self.assertEqual(alerts.bid_excerpt(text, limit), text)
+        for invalid in ('投诉联系人：示例 电话：010-12345678', '采购人信息 开户行：示例 电话：010-12345678',
+                        '项目编号：12345678 附件1', '项目联系人 联系电话 预计采购时间 2027年1月'):
+            self.assertFalse(alerts.bid_contact_block(invalid))
+
+    def test_energy_contacts_stay_in_daily_body_not_in_index(self):
+        path = '/bidweb/001/001002/001002001/20261215/b.html'
+        def get(url, timeout):
+            if url.endswith(path):
+                return ('招标范围 储能消防设备 投标人资格 投标截止时间2026-12-28 10:00 '
+                        '招 标 人：示例电站 地 址：示例路 联 系 人：采购专员 电 话：010-12345678 '
+                        '招标代理机构：示例公司 联系人：代理专员 电话：010-23456789转123 '
+                        '开户行：示例 账号：1234567890123456')
+            return f'<a href="{path}">储能电站公开招标</a>'
+        now = dt.datetime(2026, 12, 16, tzinfo=fetcher.project_sources.CN)
+        hits, _ = alerts.energy(get, str, now.date(), re.compile('排除样例'))
+        record, meta = hits[0]
+        item = fetcher.project_sources.make_item(record, fetcher.stable_id, now, meta)
+        self.assertIn('招标人：示例电站', item['full_text'])
+        self.assertIn('代理专员', item['full_text'])
+        self.assertNotIn('账号', item['full_text'])
+        item['ai'] = fetcher.normalize_reader_ai(item)
+        files = {}
+        with patch.object(fetcher, '_write_data', side_effect=files.__setitem__), \
+                patch.object(fetcher, 'load_companies', return_value=[]), \
+                patch.object(fetcher, 'load_events', return_value=[]), patch.object(fetcher.Path, 'mkdir'):
+            fetcher.save_all_data([item], {}, {}, update_opml=False)
+        self.assertNotIn('采购专员', files[fetcher.ITEMS_INDEX_JSON])
+        self.assertNotIn('010-23456789', files[fetcher.ITEMS_INDEX_JSON])
+        self.assertIn('010-23456789转123', json.loads(files[fetcher.ITEMS_BODIES_JSON])[item['id']]['f'])
+        self.assertIn('010-12345678', files[fetcher.ITEMS_JS])
+
+    def test_short_university_contact_reuses_download(self):
+        html = ('<p>微流控设备采购公告</p><p>采购人：示例大学</p><p>项目联系人：采购专员</p><p>电话：010-12345678</p>'
+                '<footer>电话：010-34567890</footer>')
+        item = dict(id='demo', title='微流控设备采购公告', url='https://example.org/notice',
+                    project={'kind':'bid'}, ai={})
+        with patch.object(fetcher, 'http_get', return_value=html.encode()) as get, \
+                patch.object(fetcher, 'html_to_paragraphs', return_value='微流控设备采购公告'):
+            self.assertTrue(fetcher._enrich_single_project_item(item))
+            get.assert_called_once()
+        self.assertIn('采购专员', item['full_text'])
+        self.assertIn('010-12345678', item['full_text'])
+        self.assertNotIn('010-34567890', item['full_text'])
+        self.assertEqual(item['project']['buyer'], '示例大学')
+        self.assertNotIn('采购专员', item['sum'])
+        self.assertNotIn('010-12345678', item['ai']['card_summary'])
+        self.assertEqual(alerts.bid_buyer('采购人信息 名 称：示例大学地址：示例路 联系电话：010-12345678'), '示例大学')
+
     def test_energy_partial_failure_is_visible(self):
         path = '/bidweb/001/001002/001002001/20261215/notice.html'
         def get(url, timeout):
@@ -255,12 +312,13 @@ class AlertsTest(unittest.TestCase):
                 return '<div class="vT-srch-result-list">共找到0条记录</div>'
             visited.append(url)
             return ('微流控设备采购公告 采购单位：示例大学 预算金额（万元）：人民币52 '
-                    '投标截止时间：2026年12月24日 10:00 ' + '微流控设备参数 ' * 12)
+                    '投标截止时间：2026年12月24日 10:00 ' + '微流控设备参数 ' * 800 + '项目联系人：采购组 电话：010-12345678')
         hits, log = alerts.ccgp(get, str, dt.date(2026, 12, 16), re.compile('排除样例'),
                                 previous=skipped + active, sleep_fn=lambda _: None)
         self.assertEqual(log['status'], 'ok')
         self.assertTrue(0 < len(visited) <= 6)
         self.assertTrue(set(visited) <= {row['url'] for row in active})
+        self.assertTrue(all('010-12345678' in meta['_body'] for _, meta in hits))
         self.assertEqual(len(hits), len(visited))
         self.assertEqual(hits[0][1]['deadline'], '2026-12-24 10:00')
         self.assertEqual(hits[0][1]['amount'].replace(' ', ''), '预算52万元')
@@ -336,7 +394,7 @@ class AlertsTest(unittest.TestCase):
             if 'articleId=a1' in url:
                 return {'result': {'data': {
                     'author': '示例大学',
-                    'content': '<p>采购单位 示例大学 预算金额（元） 850000.00 预计采购时间 2027年01月 采购需求概况 微流控合成仪 1套</p><p>预算金额（万元） 20</p>',
+                    'content': '<p>采购单位 示例大学 预算金额（元） 850000.00 预计采购时间 2027年01月 采购需求概况 微流控合成仪 1套</p><p>预算金额（万元） 20</p>' + '<p>技术要求说明</p>' * 800 + '<p>联系人：采购组 联系电话：010-12345678</p>',
                 }}}
             return {'result': {'data': {
                 'author': '示例大学',
@@ -347,6 +405,7 @@ class AlertsTest(unittest.TestCase):
         self.assertEqual(log['status'], 'ok')
         self.assertEqual(len(hits), 1)
         self.assertEqual(hits[0][1]['buyer'], '示例大学')
+        self.assertIn('010-12345678', hits[0][1]['_body'])
         self.assertIn('2027-01', hits[0][1]['credit'])
         self.assertEqual(hits[0][1]['planMonth'], '2027-01')
         self.assertEqual(hits[0][1]['amount'].replace(' ', ''), '预算850000.00元')

@@ -550,6 +550,20 @@ body.ai-open .lg-dock{opacity:0;pointer-events:none;transform:translate(-50%,14p
 .pj-d-cell.time strong{color:var(--rose)}
 .pj-d-hint{padding:10px 13px;border-radius:10px;background:var(--accent-soft);border:1px solid var(--accent-border);border-left:3px solid var(--accent);font-size:12.5px;line-height:1.65;color:var(--ink-2)}
 .pj-d-hint strong{color:var(--ink)}
+.bid-contacts{background:var(--card-bg);border:1px solid var(--hairline);border-radius:11px;padding:11px 13px;display:grid;gap:8px;min-width:0;font-size:13px;line-height:1.6;color:var(--ink-2)}
+.bid-contact-head,.bid-contact-head strong{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.bid-contact-head{justify-content:space-between;color:var(--ink)}
+.bid-contact-head .icon{color:var(--accent);width:15px;height:15px}
+.bid-contact-head a,.bid-contacts .muted{font-size:12px}
+.bid-contact-row{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:8px;padding-top:8px;border-top:1px solid var(--hairline-soft)}
+.bid-contact-row>span{color:var(--muted)}
+.bid-contact-row>div{overflow-wrap:anywhere}
+.bid-contact-row b{display:block;color:var(--ink);font-weight:600}
+.bid-contact-row a{color:var(--accent);font-weight:550;font-variant-numeric:tabular-nums;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){
+  .bid-contact-row{grid-template-columns:minmax(0,1fr);gap:2px}
+  .bid-contact-row>span{font-size:12px}
+}
 .pj-d-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--hairline)}
 .pj-note-tag{display:inline-flex;align-items:center;gap:4px;font-size:11.4px;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:7px;padding:2px 8px;margin-top:2px}
 .pj-note-btn{height:26px;width:28px;padding:0;display:inline-grid;place-items:center;border-radius:7px;border:1px solid var(--hairline);background:var(--page-bg);color:var(--muted);font-size:11.5px;cursor:pointer;transition:border-color .14s,color .14s,background-color .14s}
@@ -2309,6 +2323,107 @@ function projectFactsHTML(it){
   }
   return chips.length?`<div class="pj-facts-wrap">${chips.slice(0,5).join('')}</div>`:'';
 }
+// 仅在阅读招采详情时解析本条公告，不把联系人写回索引、跟进记录或分享卡片。
+const bidChannel=/[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}(?![a-z0-9])|(?<![\da-z-])(?<dial>(?:\+?86[- ]?)?(?:1[3-9]\d{9}|(?:\(?0\d{2,3}\)?[- ]?|(?<=86-)\d{2,3}-)?[1-9]\d{2,3}[- ]?\d{4}))(?!\d)(?:\s*(?:转(?:分机)?|分机|[*#-])\s*\d{1,6}(?!\d))?/gi;
+function bidContactText(raw){
+  // 只取联系字段到最后一个号码或邮箱，不跨到附件、监督、投诉或付款信息。
+  const text=raw.split(/\n|附件|保证金|银行|金额|预算|报价|统一社会信用代码|身份证|采购单位|代理机构名称|采购需求|采购项目|项目名称|地址|传真|监督|投诉|质疑|开户|账[户号]|项目编号|项目概况|[一二三四五六七八九十]+、|https?:\/\//)[0].trim();
+  const match=[...text.matchAll(bidChannel)].at(-1);
+  if(!match||/[<>]|\d{14,}/.test(text))return '';
+  const end=match.index+match[0].length;
+  const ext=text.slice(end).match(/^(?:\s*[、/]\s*\d{2,6}(?!\d))+/)?.[0]||'';
+  return (text.slice(0,end)+ext).replace(/^联系人[：: ]*/,'');
+}
+function bidContactLinks(text){
+  let out='',pos=0;
+  for(const m of text.matchAll(bidChannel)){
+    const raw=m[0],mail=raw.includes('@');
+    // 分机和并列短号保留在原文中，只拨总机。
+    const number=mail?'':m.groups.dial.replace(/[^\d+]/g,'');
+    const href=mail?'mailto:'+raw:'tel:'+number.replace(/^86(?=\d{10,11}$)/,'+86');
+    out+=esc(text.slice(pos,m.index))+'<a data-stop="1" href="'+esc(href)+'">'+esc(raw)+'</a>';
+    pos=m.index+raw.length;
+  }
+  return out+esc(text.slice(pos));
+}
+function bidContactRows(it){
+  const text=(it.project.bodyUnverified?'':it.full_text||'').normalize('NFKC').replace(/\r\n?/g,'\n').replace(/[^\S\n]+/g,' ')
+    .replace(/联 *系 *人/g,'联系人').replace(/电 *话/g,'电话').replace(/名 *称/g,'名称')
+    .replace(/(^|[\s。;])((?:招标|采购)(?:人|代理机构)) *: */g,'$1$2信息 名称:');
+  const take=(s,re)=>(s.match(re)?.[1]||'').trim();
+  const rows=[];
+  const add=(role,org,value)=>{
+    if(org||value)rows.push({role,org,value});
+  };
+  // 政采网的概要表可能展平在同一行，也可能逐字段换行。
+  const name=take(text,/项目联系人[ :]+([^\n:]{1,80}?)(?= *项目联系电话| *电话:|\n|$)/);
+  const phone=take(text,/项目联系电话[ :]+([^\n]{1,110}?)(?= *采购单位|\n|$)/);
+  const buyer=take(text,/采购单位联系方式[ :]+([^\n]{1,140}?)(?= *(?:采购)?代理机构|\n|$)/);
+  const agent=take(text,/(?:采购|招标)?代理机构名称[ :]+([^\n:]{2,80}?)(?= *(?:采购)?代理机构|\n|$)/);
+  const agency=take(text,/(?:采购|招标)?代理机构联系方式[ :]+([^\n]{1,180})/);
+  const section=(role)=>{
+    const part=text.split(role,2)[1]||'';
+    return part.split(/(?:采购|招标)?代理机构信息|项目联系方式(?!\(询问\))|同级政府采购|监督部门/)[0].slice(0,360);
+  };
+  const buySection=section(/采购人信息|招标人信息/);
+  const agentSection=section(/(?:采购|招标)?代理机构信息/);
+  const org=s=>take(s,/名称[ :]+([^\n:]{2,72}?)(?= *地 *址| *联系| *邮 *编|\n|$)/);
+  const inquiry=s=>{
+    s=s.split(/质疑|监督|投诉|传真号码|开户银行/)[0];
+    const who=take(s,/(?:项目)?联系人(?:\(询问\))?[ :]+([^\n:]{1,50}?)(?= *(?:项目)?联系(?:方式|电话)| *电话|\n|$)/);
+    const how=take(s,/(?:联系方式|联系电话|电话)(?:\(询问\))?[ :]+([^\n]{1,135})/);
+    const email=take(s,/(?:电子邮[件箱]|电子信箱|邮箱)[ :]+([\w.+-]+@[\w.-]+\.[a-zA-Z]{2,})/);
+    return bidContactText([who,how,email&&!how.includes(email)?email:''].filter(Boolean).join(' '));
+  };
+  // 有的概要只给号码。仅当同一角色的询问段也列出该号码时，才补上姓名。
+  const detail=(summary,part)=>{
+    const value=bidContactText(summary),full=inquiry(part);
+    if(!value)return full;
+    return value.match(bidChannel)?.[0]===value&&full.endsWith(' '+value)?full:value;
+  };
+  const purchaser=it.project.buyer||org(buySection)||take(text,/(?:采购单位|采购人|招标人)[ :]+([^\n:]{2,64}?)(?= *采购单位地址| *行政区域| *地址|\n|$)/);
+  const agencyName=agent||org(agentSection)||take(text,/(?:招标|采购)代理机构: *([^\n:]{2,64}?)(?= *联系| *地址|\n|$)/);
+  const project=phone?bidContactText([name,phone].filter(Boolean).join(' ')):
+    inquiry(text.split(/项目联系方式(?!\(询问\))/)[1]||take(text,/(项目联系人: *[^\n]{1,75}\s*电话: *[^\n]{1,110})/));
+  add(name?'项目联系人':'项目咨询','',project||(/^[\p{Script=Han}、, ·]{2,50}$/u.test(name)?name:''));
+  add('采购单位',purchaser,detail(buyer,buySection));
+  if(!purchaser&&/(?:大学|学院|研究院|研究所)$/.test(it.src))add('发布单位',it.src,'');
+  add('代理机构',agencyName,detail(agency,agentSection));
+  // 部分单位只公布了联系行，没有标注归属。保留原有对应关系，不猜测所属机构。
+  if(!rows.some(r=>r.value.match(bidChannel))){
+    const seen=new Set();
+    const general=text.replace(/ +(?=(?:项目|技术)?联系人:)/g,'\n').split(/(?:投诉|监督|质疑)(?:受理|管理)?(?:部门|机构|单位)[:\s]/)[0];
+    for(const m of general.matchAll(/(?:^|\n)(?:\d+[.、] *)?((?:技术|项目)?联系人: *[^\n]{1,60}?(?:\n+|[，, ]+))?(?:联系方式|联系电话|电话|电子信箱|电子邮箱): *([^\n]{1,125})/g)){
+      const raw=bidContactText((m[1]||'').trim()+' '+m[2]);
+      if(!raw)continue;
+      const fields=[...raw.matchAll(bidChannel)].map(x=>x[0]);
+      const fresh=fields.filter(x=>!seen.has(x));
+      if(!fresh.length)continue;
+      for(const channel of fresh)seen.add(channel);
+      add('公告咨询','',fresh.length===fields.length?raw:fresh.join('、'));
+    }
+  }
+  return rows;
+}
+function renderBidContacts(it){
+  const pending=it._has_body&&!it.full_text&&!S._bodiesLoaded;
+  const rows=bidContactRows(it),primary=safeUrl(it.project.primary),url=primary||safeUrl(it.url);
+  const repost=/转载/.test(it.project.origin||'');
+  const hint=pending?(S._bodyFailure?'公告正文加载失败，请重试或核对原文。':'正在加载公告联系方式…'):
+    !rows.some(row=>row.value.match(bidChannel))?'本页暂无电话或邮箱，请查阅公告原文。':
+    repost?'信息来自转载，请以原公告为准。':'';
+  return `<section class="bid-contacts" aria-label="招采联系方式">
+    <div class="bid-contact-head">
+      <strong>${icon('phone')} 联系方式</strong>
+      ${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${repost&&!primary?'查看转载页':'核对公告原文'} ↗</a>`:''}
+    </div>
+    ${rows.map(({role,org,value})=>`<div class="bid-contact-row">
+      <span>${role}</span>
+      <div>${org?`<b>${esc(org)}</b>`:''}${bidContactLinks(value)}</div>
+    </div>`).join('')}
+    ${hint?`<div class="muted">${hint}</div>`:''}
+  </section>`;
+}
 function renderProjectDossier(it){
   const p=it.project||{};
   const kindMap={industry:[0,1],bid:[0,2],paper:[0,3],patent:[0,4],funding:[0,5]};
@@ -2316,7 +2431,7 @@ function renderProjectDossier(it){
   const topics=(Array.isArray(p.topics)?p.topics:[]).filter(t=>projectTopics[t]);
   const mark=track.marks.get(it.id);
   const cells=[];
-  if(p.buyer)cells.push(['采购单位',p.buyer,'']);
+  if(p.kind!=='bid'&&p.buyer)cells.push(['采购单位',p.buyer,'']);
   if(p.supplier)cells.push(['中标/成交供应商',p.supplier,'']);
   if(p.amount){
     const val=p.amount.replace(/(\d+\.\d*?)0+(?=\s*万?元)/g,'$1').replace(/\.(?=\s*万?元)/g,'');
@@ -2341,8 +2456,8 @@ function renderProjectDossier(it){
   const links=[];
   if(p.kind==='bid')links.push(followButton('bid',it.id));
   if(safeUrl(p.resolved_url))links.push(`<a class="pl-btn" href="${esc(p.resolved_url)}" target="_blank" rel="noopener noreferrer">${icon('globe')} 核对报道 ↗</a>`);
-  if(safeUrl(it.url))links.push(`<a class="pl-btn" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${icon(p.kind==='patent'?'file':'ext')} ${p.kind==='patent'?'谷歌专利说明书 ↗':p.kind==='bid'?'查看原始招采公告 ↗':'打开来源链接 ↗'}</a>`);
-  if(safeUrl(p.primary))links.push(`<a class="pl-btn" href="${esc(p.primary)}" target="_blank" rel="noopener noreferrer">${icon('building')} 原发布页 ↗</a>`);
+  if(safeUrl(it.url)&&(p.kind!=='bid'||(safeUrl(p.primary)&&p.primary!==it.url)))links.push(`<a class="pl-btn" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${icon(p.kind==='patent'?'file':'ext')} ${p.kind==='patent'?'谷歌专利说明书 ↗':p.kind==='bid'?'查看转载页 ↗':'打开来源链接 ↗'}</a>`);
+  if(p.kind!=='bid'&&safeUrl(p.primary))links.push(`<a class="pl-btn" href="${esc(p.primary)}" target="_blank" rel="noopener noreferrer">${icon('building')} 原发布页 ↗</a>`);
   if(p.kind==='bid')links.push(`<a class="pl-btn" href="https://www.ccgp.gov.cn/" target="_blank" rel="noopener noreferrer">${icon('search')} 政采网核验 ↗</a>`);
   if(p.kind==='patent')links.push(`<a class="pl-btn" href="https://pss-system.cponline.cnipa.gov.cn/" target="_blank" rel="noopener noreferrer">${icon('search')} 国知局专利检索 ↗</a>`);
   if(p.kind==='industry'||p.kind==='funding')links.push(`<a class="pl-btn" href="https://www.baidu.com/s?wd=${encodeURIComponent(zhTitle(it))}" target="_blank" rel="noopener noreferrer">${icon('search')} 搜索相关报道 ↗</a>`);
@@ -2358,6 +2473,7 @@ function renderProjectDossier(it){
         ${['有用','待核','无关'].map(v=>`<button aria-pressed="${v===mark}" data-act="proj-mark" data-v="${v}" data-id="${esc(it.id)}">${v}</button>`).join('')}
       </div>
     </div>
+    ${p.kind==='bid'?renderBidContacts(it):''}
     ${cells.length?`<div class="pj-d-grid">${cells.map(([k,v,cls])=>`<div class="pj-d-cell ${cls}"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('')}</div>`:''}
     ${hintTopic?`<div class="pj-d-hint"><strong>${esc(projectTopics[hintTopic][0])} · 核验要点：</strong>${esc(projectHints[hintTopic])}</div>`:''}
     <div class="pj-d-links">${links.join('')}${relHTML}</div>
