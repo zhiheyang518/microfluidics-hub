@@ -162,7 +162,10 @@ def prepare(snapshot, incoming, log, now):
         if fetcher._bid_key(it) in accepted and (it.get('ai') or {}).get('model') == '公开来源摘要':
             it['ai'] = fetcher.normalize_reader_ai(it)
     changed = [it for it in rows if it != before.get(it['id'])]
-    if not changed:
+    # 上次有未完成的查询时，一次完整复核可解除公网警告。后续相同结果不重复发布。
+    recovered = log['status'] == 'ok' and any(
+        s['source'] == LABEL and s['status'] == 'warn' for s in meta['sources'])
+    if not changed and not recovered:
         return {}, 0, 0
     for it in changed:
         if (it.get('project') or {}).get('kind') != 'bid':
@@ -171,6 +174,8 @@ def prepare(snapshot, incoming, log, now):
     summary = dict(source=LABEL, url='https://www.ccgp.gov.cn/', status=log['status'],
                    count=len(accepted), scanned=log['scanned'], failed=log['failed'])
     summary.update(added=added, updated=len(changed) - added)
+    if log.get('retried'):
+        summary.update(retried=log['retried'], recovered=log['recovered'])
     if log['failed'] or log.get('rejected'):
         summary['error'] = '部分查询或公告未通过核验，保留原有公告'
     updated = dict(meta, total_items=len(rows), project_fetch=now.isoformat(timespec='seconds'),
@@ -235,6 +240,8 @@ def sync(remote, publish, now):
     report = {'time': now.isoformat(timespec='seconds'), 'status': log['status'],
               'scanned': log['scanned'], 'failed': log['failed'], 'accepted': len(incoming),
               'rejected': log.get('rejected', 0), 'added': 0, 'updated': 0, 'published': False}
+    if log.get('retried'):
+        report.update(retried=log['retried'], recovered=log['recovered'])
     if log.get('error'):
         report['reason'] = log['error']
     for attempt in range(3):

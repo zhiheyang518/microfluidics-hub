@@ -2,6 +2,7 @@
 import datetime as dt
 import gzip
 import html
+import http.client
 import json
 import re
 import socket
@@ -10,6 +11,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import deque
 from itertools import zip_longest
 from urllib.parse import urljoin
 
@@ -446,12 +448,25 @@ class _ThrottledPage(ValueError):
     """政采站点以正常状态码返回访问频率提示页。"""
 
 
+class _IncompleteSearchPage(ValueError):
+    """检索页没有可解析的列表，也没有明确的零结果信息。"""
+
+
+def _retryable_search(exc):
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code in (502, 504) and not (exc.headers or {}).get('Retry-After')
+    reason = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+    return isinstance(reason, (TimeoutError, ConnectionError, http.client.IncompleteRead,
+                               _IncompleteSearchPage))
+
+
 class _SourceRun:
     """区分有效空列表和无效响应。列表与详情共用本轮的连续失败次数。"""
     def __init__(self, source, url):
         self.source = source
         self.url = url
         self.scanned = self.failed = self.streak = 0
+        self.retried = self.recovered = 0
 
     def success(self, rows=0):
         self.scanned += rows
@@ -466,6 +481,8 @@ class _SourceRun:
     def finish(self, hits):
         log = dict(source=self.source, url=self.url, scanned=self.scanned,
                    count=len(hits), failed=self.failed, status='ok')
+        if self.retried:
+            log.update(retried=self.retried, recovered=self.recovered)
         if self.failed:
             log['status'] = 'warn'
             note = ('连续 2 次无有效响应，本轮已熔断，请检查海外IP访问限制或网络状态'
@@ -548,11 +565,22 @@ def ccgp(get, decode, today, excluded, previous=(), sleep_fn=time.sleep):
     hits = []
     run = _SourceRun('项目追踪 · 中国政府采购网检索', 'https://www.ccgp.gov.cn/')
     req_idx = 0
-    for kw, stype, max_pg, def_topics, must_pat in CCGP_KEYWORDS:
+    # 零散的超时或残缺列表留到其他词查完后再补一次。拒绝访问和限流不补查。
+    queue = deque((kw, mode, range(1, pages + 1), topics, pattern, False)
+                  for kw, mode, pages, topics, pattern in CCGP_KEYWORDS)
+    remaining = 2
+    restricted = False
+    while queue:
+        kw, stype, pages, def_topics, must_pat, retry = queue.popleft()
+        if retry and restricted:
+            break
         candidates = {}
-        for pg in range(1, max_pg + 1):
+        for pg in pages:
             if req_idx > 0:
-                sleep_fn(2.6)
+                sleep_fn(12 if retry else 2.6)
+            if retry:
+                run.retried += 1
+                run.failed -= 1  # 同一页只计最终失败，不重复累计。
             req_idx += 1
             q_url = (
                 f"{CCGP_SEARCH}?searchtype={stype}&page_index={pg}&bidSort=0&buyerName=&projectId="
@@ -568,8 +596,13 @@ def ccgp(get, decode, today, excluded, previous=(), sleep_fn=time.sleep):
                 )
                 blocks = [b for b in blocks if CCGP_LINK.fullmatch(b[0])]
                 if not blocks and not re.search(r'(?:共找到|共计|共)\s*0\s*条|未找到相关公告', plain(html_s)):
-                    raise ValueError('未识别到检索结果')
+                    if re.search(r'验证码|请求验证|访问受限|安全验证|拒绝访问|Access Denied|Captcha', html_s, re.I):
+                        restricted = True
+                        raise ValueError('检索需要验证')
+                    raise _IncompleteSearchPage()
                 run.success(len(blocks))
+                if retry:
+                    run.recovered += 1
                 # 先排除已收录及重复链接，旧公告只走独立复查配额。
                 for lk, tt, rest in blocks:
                     key = ccgp_key(lk)
@@ -583,6 +616,11 @@ def ccgp(get, decode, today, excluded, previous=(), sleep_fn=time.sleep):
             except Exception as exc:
                 if run.failure(exc):
                     return run.finish(hits)
+                if isinstance(exc, _ThrottledPage) or getattr(exc, 'code', None) in (401, 403, 429):
+                    restricted = True
+                if not restricted and not retry and remaining and _retryable_search(exc):
+                    queue.append((kw, stype, (pg,), def_topics, must_pat, True))
+                    remaining -= 1
         # 每词先选 4 条。强相关原公告和更正可候补，不能提前占掉其他词的名额。
         ranked = sorted(candidates.values(), key=lambda row: row[3])
         batch = ranked[:4]

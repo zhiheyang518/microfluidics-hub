@@ -112,6 +112,16 @@ class SupplementTests(unittest.TestCase):
         remote.commit.assert_not_called()
         remote.push.assert_not_called()
 
+    def test_recovery_updates_only_stale_warning_once(self):
+        rows = incoming(notice())
+        base = unpack(sync.prepare(snapshot(), rows, dict(LOG, failed=1, status='warn'), NOW)[0])
+        files, added, updated = sync.prepare(base, rows, LOG, NOW)
+        clean = unpack(files)
+        self.assertEqual((added, updated), (0, 0))
+        self.assertEqual(clean['items'], base['items'])
+        self.assertEqual(clean['meta']['sources'][-1]['status'], 'ok')
+        self.assertEqual(sync.prepare(clean, rows, LOG, NOW), ({}, 0, 0))
+
     def test_retry_merges_against_latest_without_refetching(self):
         remote = unittest.mock.Mock()
         remote.head.side_effect = ['first', 'second']

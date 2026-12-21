@@ -352,6 +352,67 @@ class AlertsTest(unittest.TestCase):
             self.assertIn(expected, log['error'])
             self.assertNotIn('私有标记', str(log))
 
+    def test_ccgp_recovers_only_failed_search_pages_after_the_other_terms(self):
+        link = 'https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261217_123.htm'
+        delays, seen = [], []
+        def get(url, **kwargs):
+            if url == link:
+                return '项目编号：TEST-123 采购人：示例学校 投标截止时间：2027年1月10日 10:00'
+            seen.append(url)
+            if len(seen) == 1:
+                raise ConnectionResetError()
+            if len(seen) == 3:
+                return '<html></html>'
+            if url == seen[0]:
+                return f'<li><a href="{link}">器官芯片采购公告</a></li>'
+            return '共找到0条记录'
+        terms = [('器官芯片', 1, 1, ['equip'], '器官芯片'), *alerts.CCGP_KEYWORDS[:3]]
+        with patch.object(alerts, 'CCGP_KEYWORDS', terms):
+            rows, log = alerts.ccgp(get, str, dt.date(2026, 12, 21), re.compile('排除样例'), sleep_fn=delays.append)
+        self.assertEqual((len(seen), seen[-2:]), (6, [seen[0], seen[2]]))
+        self.assertEqual(delays[-2:], [12, 12])
+        self.assertEqual((log['status'], log['failed'], log['retried'], log['recovered']), ('ok', 0, 2, 2))
+        self.assertEqual([record[3] for record, _ in rows], [link])
+
+    def test_ccgp_does_not_retry_access_restrictions_or_permanent_errors(self):
+        for error in (403, 429, '您的访问过于频繁', '请求验证', '验证码'):
+            calls = []
+            def get(url, **kwargs):
+                calls.append(url)
+                if len(calls) != 1:
+                    return '共计0条'
+                if isinstance(error, int):
+                    raise urllib.error.HTTPError(url, error, '', {}, None)
+                return error
+            with patch.object(alerts, 'CCGP_KEYWORDS', alerts.CCGP_KEYWORDS[:2]):
+                _, log = alerts.ccgp(get, str, dt.date(2026, 12, 21), re.compile('排除样例'), sleep_fn=lambda _: None)
+            self.assertEqual((len(calls), log['status'], log['failed']), (2, 'warn', 1))
+            self.assertNotIn('retried', log)
+
+    def test_ccgp_rate_limit_cancels_queued_retries(self):
+        calls = []
+        def get(url, **kwargs):
+            calls.append(url)
+            if len(calls) == 1:
+                raise TimeoutError()
+            if len(calls) == 3:
+                raise urllib.error.HTTPError(url, 429, '', {}, None)
+            return '共找到0条'
+        with patch.object(alerts, 'CCGP_KEYWORDS', alerts.CCGP_KEYWORDS[:4]):
+            _, log = alerts.ccgp(get, str, dt.date(2026, 12, 21), re.compile('排除样例'), sleep_fn=lambda _: None)
+        self.assertEqual((len(calls), log['failed']), (4, 2))
+        self.assertNotIn('retried', log)
+
+    def test_ccgp_transient_failure_stays_bounded(self):
+        calls = []
+        def get(url, **kwargs):
+            calls.append(url)
+            return '共计0条' if len(calls) % 2 == 0 and len(calls) <= 6 else ''
+        with patch.object(alerts, 'CCGP_KEYWORDS', alerts.CCGP_KEYWORDS[:6]):
+            _, log = alerts.ccgp(get, str, dt.date(2026, 12, 21), re.compile('排除样例'), sleep_fn=lambda _: None)
+        self.assertEqual((len(calls), log['failed'], log['retried'], log['recovered']), (8, 3, 2, 0))
+        self.assertIn('熔断', log['error'])
+
     def test_overseas_circuit_breakers(self):
         today, excluded = dt.date(2026, 12, 16), re.compile('排除样例')
         for site in ('ccgp', 'zcy'):
