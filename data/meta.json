@@ -1,7 +1,7 @@
 {
   "last_fetch": "2026-12-21T14:17:48",
   "project_fetch": "2026-12-21T14:17:48+08:00",
-  "total_items": 962,
+  "total_items": 967,
   "new_items": 1,
   "ai_summarized": 0,
   "zh_translated": 1,
@@ -1390,6 +1390,49 @@
       "count": 0,
       "status": "ok",
       "scanned": 1
+    },
+    {
+      "source": "项目追踪 · 中国政府采购网检索（设备专项补抓）",
+      "url": "https://www.ccgp.gov.cn/",
+      "scanned": 4,
+      "count": 4,
+      "failed": 0,
+      "status": "ok"
+    },
+    {
+      "source": "项目追踪 · 华北电力大学 · 货物采购",
+      "url": "https://zcc.ncepu.edu.cn/hwcggg/index.htm",
+      "status": "ok",
+      "count": 0,
+      "scanned": 20
+    },
+    {
+      "source": "项目追踪 · 太原理工大学 · 校内采购",
+      "url": "https://cgzb.tyut.edu.cn/xxgk/xjtycg/cggg.htm",
+      "status": "ok",
+      "count": 0,
+      "scanned": 15
+    },
+    {
+      "source": "项目追踪 · 太原理工大学 · 政府采购",
+      "url": "https://cgzb.tyut.edu.cn/xxgk/zfcg/cggg.htm",
+      "status": "ok",
+      "count": 0,
+      "scanned": 15
+    },
+    {
+      "source": "项目追踪 · 上海电机学院 · 设备采购",
+      "url": "https://zbb.sdju.edu.cn/sbl/list.htm",
+      "status": "ok",
+      "count": 1,
+      "scanned": 14
+    },
+    {
+      "source": "项目追踪 · 上海电机学院 · 设备结果",
+      "url": "https://zbb.sdju.edu.cn/sbl_4617/list.htm",
+      "status": "ok",
+      "count": 1,
+      "scanned": 14
     }
   ],
   "rate_limits": {
