@@ -10,7 +10,10 @@ if ($existing -and (-not $Update -or $existing.State -eq 'Running')) {
     throw 'Task exists. Review the installed task and use -Update only while it is idle.'
 }
 
-$git = (Get-Command git.exe -CommandType Application).Source
+$git = (Get-Command git.exe -CommandType Application | Select-Object -First 1).Source
+if (-not (Test-Path -LiteralPath $git -PathType Leaf)) { throw 'No Git executable found.' }
+& $git --version | Out-Null
+if ($LASTEXITCODE -ne 0) { throw 'Could not start Git.' }
 $python = & uv run --offline --no-project python -I -B -c 'import sys;print(sys.executable)'
 if ($LASTEXITCODE -ne 0) { throw 'A local Python 3.11+ runtime is required.' }
 $pythonw = Join-Path (Split-Path -Parent $python) 'pythonw.exe'
@@ -40,6 +43,7 @@ $archive = (Resolve-Path -LiteralPath $archive).Path
 if ($LASTEXITCODE -ne 0) { throw 'The pinned program failed its startup test.' }
 $action = New-ScheduledTaskAction -Execute $pythonw -WorkingDirectory $PSScriptRoot -Argument (
     '-I -B "{0}" --publish --git "{1}"' -f $archive,$git)
+if (-not $action.Arguments.Contains(('--git "{0}"' -f $git))) { throw 'Unexpected task command line.' }
 $principal = New-ScheduledTaskPrincipal -UserId ([System.Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
 $triggers = @(
     New-ScheduledTaskTrigger -Daily -At '10:20'
