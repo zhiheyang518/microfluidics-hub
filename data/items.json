@@ -17447,7 +17447,7 @@
       "year": "2026",
       "doi": "",
       "arxiv_id": "2612.12272",
-      "upvotes": 0
+      "upvotes": 1
     },
     "ai": {
       "model": "HuggingFace Daily",
@@ -25138,6 +25138,48 @@
     "source_type": "openalex",
     "created": 1796712722877,
     "updated": 1796712722877
+  },
+  {
+    "id": "item_58dae001e0b8",
+    "date": "2026-11-14",
+    "fetched_date": "2026-12-21",
+    "col": "ai",
+    "title": "TurboReflect: Infrastructure Optimization for Efficient Agentic Reflection",
+    "sum": "我们提出了 TurboReflect，这是一种免训练、与模型无关的系统，可以将每个反射程序作为一个单元进行加速。",
+    "full_text": "Agentic reflection improves the reliability of large language models (LLMs) by chaining generation, feedback, and refinement stages over a shared context, while multiplying their inference cost. However, efficient agentic reflection faces two coupled challenges: inference engines run each stage as an independent request, causing redundant prefill of the shared context, and accelerating redundant decoding under KV cache quantization incurs deployment-dependent verification time over this context that can cancel its gains. We propose TurboReflect, a training-free, model-agnostic system that accelerates each reflection program as one unit. For the first challenge, program-level context reuse resumes each later stage from its predecessor's KV cache in place, KV cache quantization fits more resident contexts, and locality-aware prefill-decode (P/D) disaggregation favors the instance that holds each stage's context, within a relative decode-latency budget δ. For the second, adaptive draft length sets draft lengths from verification times measured on the deployment. Evaluated on offline batches over an internal agentic benchmark, LongBench-Internal, across four models spanning latent, grouped-query, and hybrid attention, TurboReflect reduces cost by up to 3.1x and decode latency by up to 5.2x relative to vLLM, and reduces cost by up to 2.7x even when vLLM enables its native speculative decoding, KV cache quantization, and P/D disaggregation, while preserving overall task performance.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers",
+    "url": "https://huggingface.co/papers/2612.27680",
+    "pdf_url": "https://arxiv.org/pdf/2612.27680.pdf",
+    "code_url": "https://github.com/Artificer-AI-Lab/TurboReflect",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Ruixuan An, Zeyu Zhang, Xinxin Tang, Dong Gong",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.27680",
+      "upvotes": 0
+    },
+    "ai": {
+      "title_zh": "TurboReflect：高效智能体反射的基础设施优化",
+      "abstract_zh": "智能体反射通过在共享上下文中链接生成、反馈和细化阶段来提高大语言模型 (LLM) 的可靠性，同时增加其推理成本。然而，高效的智能体反射面临两个相互关联的挑战：推理引擎将每个阶段作为独立的请求运行，导致共享上下文的冗余预填充，并且在 KV 缓存量化下加速冗余解码会导致在此上下文上产生依赖于部署的验证时间，从而抵消其增益。我们提出了 TurboReflect，这是一种免训练、与模型无关的系统，可以将每个反射程序作为一个单元进行加速。对于第一个挑战，程序级上下文重用从其前身的 KV 缓存中恢复每个后续阶段，KV 缓存量化适合更多驻留上下文，并且局部感知预填充解码 (P/D) 分解有利于在相对解码延迟预算 δ 内保存每个阶段上下文的实例。对于第二个，自适应草稿长度根据部署上测量的验证时间设置草稿长度。\n\n通过内部智能体基准 LongBench-Internal 的离线批次评估，涵盖潜在、分组查询和混合注意力的四种模型，TurboReflect 相对于 vLLM 可以将成本降低高达 3.1 倍，解码延迟降低高达 5.2 倍，即使 vLLM 启用其本机推测解码、KV 缓存量化和 P/D 分解，成本也可以降低高达 2.7 倍，同时保持整体任务性能。",
+      "tldr": "我们提出了 TurboReflect，这是一种免训练、与模型无关的系统，可以将每个反射程序作为一个单元进行加速。",
+      "card_summary": "我们提出了 TurboReflect，这是一种免训练、与模型无关的系统，可以将每个反射程序作为一个单元进行加速。",
+      "model": "自动中文编译"
+    },
+    "source_type": "huggingface",
+    "created": 1797833707084,
+    "updated": 1797833707084
   },
   {
     "id": "item_578e30089bc6",

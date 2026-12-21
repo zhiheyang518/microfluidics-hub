@@ -1,10 +1,10 @@
 {
-  "last_fetch": "2026-12-21T13:58:41",
-  "project_fetch": "2026-12-21T13:58:41+08:00",
-  "total_items": 961,
-  "new_items": 14,
+  "last_fetch": "2026-12-21T14:17:48",
+  "project_fetch": "2026-12-21T14:17:48+08:00",
+  "total_items": 962,
+  "new_items": 1,
   "ai_summarized": 0,
-  "zh_translated": 14,
+  "zh_translated": 1,
   "ai_errors": [],
   "llm_ready": false,
   "briefing": {
@@ -119,7 +119,7 @@
     ],
     "mode": "structured_synthesis",
     "model": "本地资料整理",
-    "generated_at": "2026-12-21T13:58:40"
+    "generated_at": "2026-12-21T14:17:48"
   },
   "daily_summary": [
     {
@@ -650,16 +650,16 @@
       "week": "2026-W46",
       "span": "11-09 ~ 11-15",
       "counts": {
-        "total": 10,
+        "total": 11,
         "company": 1,
         "funding": 0,
         "patent": 0,
         "clinical": 0,
         "paper": 9,
         "tool": 0,
-        "ai": 0
+        "ai": 1
       },
-      "overview": "本周共收录 10 条资料。其中企业、融资与专利动态 1 条，临床试验 0 项，论文与专题 9 篇，开源工具 0 个，人工智能与行业资讯 0 条。",
+      "overview": "本周共收录 11 条资料。其中企业、融资与专利动态 1 条，临床试验 0 项，论文与专题 9 篇，开源工具 0 个，人工智能与行业资讯 1 条。",
       "highlights": [
         {
           "id": "item_4bbd69967959",
@@ -700,6 +700,14 @@
           "src": "Zenodo (CERN European Organization for Nuclear Research)",
           "title": "从阿尔茨海默病的分子机制到 ApoE 靶向治疗候选物的实验验证",
           "summary": "阿尔茨海默病 (AD) 是痴呆症的主要原因，也是一个日益严重的全球社会经济问题[1]。 此外，所提出的可扩展工作流程将计算药物发现和日益复杂的生物模型中的实验验证联系起来，有可能加速新型 AD 疗法的识别。"
+        },
+        {
+          "id": "item_58dae001e0b8",
+          "col": "ai",
+          "date": "2026-11-14",
+          "src": "HuggingFace Daily Papers",
+          "title": "TurboReflect：高效智能体反射的基础设施优化",
+          "summary": "我们提出了 TurboReflect，这是一种免训练、与模型无关的系统，可以将每个反射程序作为一个单元进行加速。"
         }
       ]
     },
@@ -859,11 +867,6 @@
       "count": 2
     },
     {
-      "source": "RSS: Micromachines（开放获取微流控期刊）",
-      "status": "ok",
-      "count": 6
-    },
-    {
       "source": "RSS: arXiv AI for Science",
       "status": "ok",
       "count": 6
@@ -884,14 +887,19 @@
       "count": 0
     },
     {
+      "source": "RSS: MOF与微球设备招采动态（中文）",
+      "status": "ok",
+      "count": 0
+    },
+    {
       "source": "RSS: 量子位 QbitAI",
       "status": "ok",
       "count": 8
     },
     {
-      "source": "RSS: MOF与微球设备招采动态（中文）",
+      "source": "RSS: Micromachines（开放获取微流控期刊）",
       "status": "ok",
-      "count": 0
+      "count": 6
     },
     {
       "source": "ClinicalTrials.gov 临床试验",
@@ -1157,7 +1165,7 @@
       "url": "https://news.google.com/rss/search?q=%E4%BA%8C%E6%B0%A7%E5%8C%96%E7%A1%85%E5%BE%AE%E7%90%83&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 38
+      "scanned": 40
     },
     {
       "source": "项目追踪 · 产业应用 · 导电微球",
@@ -1171,7 +1179,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E7%90%83+%E9%87%8F%E4%BA%A7&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 1,
-      "scanned": 66
+      "scanned": 64
     },
     {
       "source": "项目追踪 · 产业应用 · 各向异性导电膜 国产化",
@@ -1192,7 +1200,7 @@
       "url": "https://news.google.com/rss/search?q=%E9%87%91%E5%B1%9E%E6%9C%89%E6%9C%BA%E6%A1%86%E6%9E%B6+%E4%BA%A7%E4%B8%9A%E5%8C%96&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 1,
-      "scanned": 55
+      "scanned": 53
     },
     {
       "source": "项目追踪 · 产业应用 · 微反应器 产业化",
@@ -1234,14 +1242,14 @@
       "url": "https://news.google.com/rss/search?q=%E5%85%A8%E6%B0%9F%E5%B7%B1%E9%85%AE+%E6%8B%9B%E6%A0%87&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 17
+      "scanned": 16
     },
     {
       "source": "项目追踪 · 采购招标 · 储能 消防 招标",
       "url": "https://news.google.com/rss/search?q=%E5%82%A8%E8%83%BD+%E6%B6%88%E9%98%B2+%E6%8B%9B%E6%A0%87&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 51
+      "scanned": 46
     },
     {
       "source": "项目追踪 · 采购招标 · 碳捕集 吸附 招标",
@@ -1276,7 +1284,7 @@
       "url": "https://news.google.com/rss/search?q=%E7%90%83%E5%BD%A2%E7%A1%85%E5%BE%AE%E7%B2%89+%E4%BD%8E%E9%98%BF%E5%B0%94%E6%B3%95&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 9
+      "scanned": 8
     },
     {
       "source": "项目追踪 · 专利 · 全氟己酮 微胶囊 专利",
@@ -1384,6 +1392,15 @@
       "scanned": 1
     }
   ],
-  "rate_limits": {},
+  "rate_limits": {
+    "news.google.com": {
+      "requests": 34,
+      "http_429": 4,
+      "retries": 4,
+      "recovered": 4,
+      "skipped": 0,
+      "stopped": ""
+    }
+  },
   "push_results": []
 }
