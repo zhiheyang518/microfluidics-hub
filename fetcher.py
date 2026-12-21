@@ -2917,15 +2917,20 @@ def save_all_data(items: list[dict], meta: dict, cfg: dict, *, events: list[dict
     write_events = events is not None
     if not write_events:
         events = load_events()
-    js_payload = json.dumps({"items": items, "meta": meta, "companies": companies, "events": events}, ensure_ascii=False)
-    if EXCLUDED_ITEM_RE.search(js_payload):
-        raise ValueError("发布数据未通过内容检查")
+    bundle = public_bundle(items, meta, companies, events)
     if update_opml:
         save_opml(cfg)
     if write_events:
         _write_data(EVENTS_JSON, json.dumps(events, ensure_ascii=False, indent=2))
-    _write_data(ITEMS_JSON, json.dumps(items, ensure_ascii=False, indent=2))
-    _write_data(META_JSON, json.dumps(meta, ensure_ascii=False, indent=2))
+    for path, payload in bundle.items():
+        _write_data(path, payload)
+
+
+def public_bundle(items: list[dict], meta: dict, companies: list[dict], events: list[dict]) -> dict[Path, str]:
+    """从同一份快照生成公开数据，不读取本机配置、公司或日历。"""
+    js_payload = json.dumps({"items": items, "meta": meta, "companies": companies, "events": events}, ensure_ascii=False)
+    if EXCLUDED_ITEM_RE.search(js_payload):
+        raise ValueError("发布数据未通过内容检查")
     # 拆分首屏轻量索引（剔除长正文与长译文，首屏体积瘦身 ~75%）+ 按需加载正文包
     slim_items: list[dict] = []
     bodies: dict[str, dict] = {}
@@ -2952,10 +2957,13 @@ def save_all_data(items: list[dict], meta: dict, cfg: dict, *, events: list[dict
                     b["a"] = az
                 bodies[it["id"]] = b
         slim_items.append(s_it)
-    _write_data(ITEMS_INDEX_JSON, json.dumps(slim_items, ensure_ascii=False, separators=(",", ":")))
-    _write_data(ITEMS_BODIES_JSON, json.dumps(bodies, ensure_ascii=False, separators=(",", ":")))
-    # 同步生成 JS 包装文件，确保直接双击 index.html (file://) 时无 CORS 限制也能加载真实数据、企业库与会议日历
-    _write_data(ITEMS_JS, f"window.__DESK_DATA__ = {js_payload};\n")
+    return {
+        ITEMS_JSON: json.dumps(items, ensure_ascii=False, indent=2),
+        META_JSON: json.dumps(meta, ensure_ascii=False, indent=2),
+        ITEMS_INDEX_JSON: json.dumps(slim_items, ensure_ascii=False, separators=(",", ":")),
+        ITEMS_BODIES_JSON: json.dumps(bodies, ensure_ascii=False, separators=(",", ":")),
+        ITEMS_JS: f"window.__DESK_DATA__ = {js_payload};\n",
+    }
 
 
 class PublicFilter:

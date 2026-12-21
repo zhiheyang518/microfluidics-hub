@@ -10,6 +10,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from itertools import zip_longest
 from urllib.parse import urljoin
 
 DATE = re.compile(r'(20\d\d)\s*[-年/.]\s*(\d{1,2})\s*[-月/.]\s*(\d{1,2})\s*日?(?:\s*(上午|下午)?\s*(\d{1,2})\s*[:：点时]\s*(\d{1,2})\s*分?(?:\s*\d{1,2}\s*秒)?)?')
@@ -441,6 +442,10 @@ CCGP_KEYWORDS = [
     ('纳米粒度仪', 1, 1, ['silica', 'beads'], r'纳米粒度|微球|二氧化硅|Zeta|粒径'),
 ]
 
+class _ThrottledPage(ValueError):
+    """政采站点以正常状态码返回访问频率提示页。"""
+
+
 class _SourceRun:
     """区分有效空列表和无效响应。列表与详情共用本轮的连续失败次数。"""
     def __init__(self, source, url):
@@ -452,7 +457,8 @@ class _SourceRun:
         self.scanned += rows
         self.streak = 0
 
-    def failure(self):
+    def failure(self, exc):
+        self.reason = _fetch_error(exc, '政采')
         self.failed += 1
         self.streak += 1
         return self.streak >= 2
@@ -462,8 +468,9 @@ class _SourceRun:
                    count=len(hits), failed=self.failed, status='ok')
         if self.failed:
             log['status'] = 'warn'
-            log['error'] = ('连续 2 次无有效响应，本轮已熔断（可能为海外IP限制、限流或网络异常）'
-                            if self.streak >= 2 else '部分检索或详情未能获取，稍后可重试')
+            note = ('连续 2 次无有效响应，本轮已熔断，请检查海外IP访问限制或网络状态'
+                    if self.streak >= 2 else '部分检索或详情未能获取')
+            log['error'] = f'{note}（{self.reason}）'
         return hits, log
 
 
@@ -490,9 +497,12 @@ def ccgp_key(url):
     return url.split('://', 1)[1].lower()
 
 
+CCGP_DAYS = 25
+
+
 def _ccgp_watch(previous, today, excluded):
     watch = {}
-    for it in sorted(previous, key=lambda x: (x.get('project') or {}).get('checked') or ''):
+    for it in previous:
         p = it.get('project') or {}
         title, link = it.get('title') or '', ccgp_url(it)
         if (p.get('kind', 'bid') != 'bid' or p.get('closedByNotice') or not title or not link
@@ -500,14 +510,19 @@ def _ccgp_watch(previous, today, excluded):
                 or p.get('planMonth') or '采购意向' in title or excluded.search(title)):
             continue
         try:
-            if dt.date.fromisoformat(p.get('deadline', '')[:10]) < today:
+            if p.get('deadline'):
+                if dt.date.fromisoformat(p['deadline'][:10]) < today:
+                    continue
+            elif not 0 <= (today - dt.date.fromisoformat(it.get('date') or '')).days <= CCGP_DAYS:
                 continue
         except (TypeError, ValueError):
             continue
-        watch[ccgp_key(link)] = (link, title, p.get('topics') or [], False, it.get('date') or today.isoformat())
-        if len(watch) >= 6:
-            break
-    return watch
+        watch.setdefault(ccgp_key(link), it)
+    # 同日核验的链接按天轮换，优先复查最久未核验的公告。
+    rows = list(watch.values())
+    offset = today.toordinal() % max(1, len(rows))
+    rows = rows[offset:] + rows[:offset]
+    return sorted(rows, key=lambda it: (it.get('project') or {}).get('checked') or '')[:6]
 
 
 def _ccgp_get(get, decode, url, timeout=18):
@@ -517,19 +532,24 @@ def _ccgp_get(get, decode, url, timeout=18):
         if 'headers' not in str(exc):
             raise
         raw = get(url, timeout=timeout)
-    return decode_page(raw, decode)
+    page = decode_page(raw, decode)
+    if re.search(r'访问过于频繁|频繁访问[!！]', plain(page[:5000])):
+        raise _ThrottledPage()
+    return page
 
 
 def ccgp(get, decode, today, excluded, previous=(), sleep_fn=time.sleep):
     """按关键词检索中国政府采购网近 25 天公开招标/磋商/谈判及近期结果，过滤临床医疗噪声，自动解析领标与投标截止时间。"""
-    start_s = (today - dt.timedelta(days=25)).strftime('%Y:%m:%d')
+    start_s = (today - dt.timedelta(days=CCGP_DAYS)).strftime('%Y:%m:%d')
     end_s = today.strftime('%Y:%m:%d')
-    candidates = {}
+    previous = tuple(previous)
+    known = {ccgp_key(ccgp_url(it)) for it in previous}
+    batches = []
     hits = []
     run = _SourceRun('项目追踪 · 中国政府采购网检索', 'https://www.ccgp.gov.cn/')
     req_idx = 0
     for kw, stype, max_pg, def_topics, must_pat in CCGP_KEYWORDS:
-        taken = 0
+        candidates = {}
         for pg in range(1, max_pg + 1):
             if req_idx > 0:
                 sleep_fn(2.6)
@@ -550,44 +570,62 @@ def ccgp(get, decode, today, excluded, previous=(), sleep_fn=time.sleep):
                 if not blocks and not re.search(r'(?:共找到|共计|共)\s*0\s*条|未找到相关公告', plain(html_s)):
                     raise ValueError('未识别到检索结果')
                 run.success(len(blocks))
-                # 优先挑选非结果类（在招/磋商/更正）条目，避免单关键词吃光配额
-                parsed = []
-                for lk, tt, rest in blocks[:15]:
+                # 先排除已收录及重复链接，旧公告只走独立复查配额。
+                for lk, tt, rest in blocks:
+                    key = ccgp_key(lk)
+                    if key in known or key in candidates:
+                        continue
                     title = re.sub(r'(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])', '', plain(tt))
                     snippet = plain(rest)
                     if excluded.search(title + ' ' + snippet) or not _search_candidate(title, snippet, must_pat):
                         continue
-                    is_res = is_bid_result(title, lk)
-                    parsed.append((is_res, lk, title))
-                parsed.sort(key=lambda x: x[0])
-                for is_res, lk, title in parsed:
-                    if taken >= 4:
-                        break
-                    key = ccgp_key(lk)
-                    if key not in candidates:
-                        candidates[key] = (lk, title, def_topics, is_res, None)
-                        taken += 1
-            except Exception:
-                if run.failure():
+                    candidates[key] = (lk, title, def_topics, is_bid_result(title, lk), None)
+            except Exception as exc:
+                if run.failure(exc):
                     return run.finish(hits)
+        # 每词先选 4 条。强相关原公告和更正可候补，不能提前占掉其他词的名额。
+        ranked = sorted(candidates.values(), key=lambda row: row[3])
+        batch = ranked[:4]
+        known.update(ccgp_key(row[0]) for row in batch)
+        for row in ranked[4:]:
+            title = row[1]
+            if not row[3] and (CORE_TITLE_KEEP.search(title) or
+                               any(re.search(pattern, title) for _, pattern in EQUIPMENT_SEARCHES)):
+                batch.append(row)
+        batches.append(batch)
 
-    # 未截标旧公告单独保留复查配额，同一链接只取一次。
-    ordered = _ccgp_watch(previous, today, excluded)
-    for key, candidate in sorted(candidates.items(), key=lambda kv: kv[1][3])[:18]:
-        ordered.setdefault(key, candidate)
-    for i, (lk, title, def_topics, is_res, original_day) in enumerate(ordered.values()):
+    # 按轮次合并，候补可能也在其他词的前 4 条内。结果公告只用剩余名额。
+    fresh = {}
+    for group in zip_longest(*batches):
+        for row in group:
+            if row:
+                fresh.setdefault(ccgp_key(row[0]), row)
+    selected = sorted(fresh.values(), key=lambda row: row[3])[:18]
+    ordered = [row for row in selected if not row[3]]
+    for it in _ccgp_watch(previous, today, excluded):
+        ordered.append((ccgp_url(it), it['title'], (it.get('project') or {}).get('topics') or [], False, it))
+    ordered.extend(row for row in selected if row[3])
+    for i, (lk, title, def_topics, is_res, original) in enumerate(ordered):
         if i > 0:
             sleep_fn(1.5)
         m_day = re.search(r'/t(20\d\d)(\d\d)(\d\d)_', lk)
-        day_iso = f"{m_day[1]}-{m_day[2]}-{m_day[3]}" if m_day else original_day or today.isoformat()
+        day_iso = f"{m_day[1]}-{m_day[2]}-{m_day[3]}" if m_day else (original or {}).get('date') or today.isoformat()
         try:
             text = plain(_ccgp_get(get, decode, lk, timeout=18))
             if not re.search(r'项目编号|采购单位|投标|采购公告|采购人|预算金额|最高限价|中标|成交|响应文件|截止时间', text):
                 raise ValueError('未识别到公告详情')
             meta = bid_dates(text) if not is_res else {}
-            if original_day and not meta.get('deadline'):
-                # 复查遇到残缺页时沿用旧记录，不得刷新核验日期或抹去原截止时间。
-                raise ValueError('复查未取得截止时间')
+            if original:
+                # 复查只接受完整的截止信息，不用残缺页覆盖已知日期或精确时点。
+                prior = original.get('project') or {}
+                for field in ('deadline', 'fileEnd', 'fileStart'):
+                    old = prior.get(field) or ''
+                    current = meta.get(field) or ''
+                    if old and (not current or (':' in old and ':' not in current)):
+                        raise ValueError('复查未取得完整截止信息')
+                if not meta.get('deadline'):
+                    run.success()
+                    continue
             run.success()
             if excluded.search(text) or is_bid_noise(title, text):
                 continue
@@ -595,14 +633,14 @@ def ccgp(get, decode, today, excluded, previous=(), sleep_fn=time.sleep):
                           buyer=bid_buyer(text), supplier=bid_supplier(text) if is_res else '')
             meta.update({k: v for k, v in fields.items() if v})
             topics = bid_topics(def_topics, title, text[:3500])
-            if not topics and not original_day:
+            if not topics and not original:
                 continue
             meta.update(topics=topics, primary=lk, checked=today.isoformat())
             meta['summary'] = bid_summary(meta)
             meta['_body'] = bid_excerpt(text, 4800)
             hits.append(((day_iso, title, '中国政府采购网', lk, 'bid', '中国政府采购网'), meta))
-        except Exception:
-            if run.failure():
+        except Exception as exc:
+            if run.failure(exc):
                 break
     return run.finish(hits)
 
@@ -678,8 +716,8 @@ def zcy_intentions(today, excluded, previous=(), http_fn=None, sleep_fn=time.sle
                 if '采购意向' not in title:
                     title = '采购意向 · ' + title
                 candidates.setdefault(aid, (day.isoformat(), title, def_topics))
-        except Exception:
-            if run.failure():
+        except Exception as exc:
+            if run.failure(exc):
                 return run.finish(hits)
 
     for i, (aid, (day_iso, title, def_topics)) in enumerate(list(candidates.items())[:10]):
@@ -726,8 +764,8 @@ def zcy_intentions(today, excluded, previous=(), http_fn=None, sleep_fn=time.sle
                 meta['summary'] = ' ｜ '.join(parts) + '（采购意向公示，通常提前 1–4 周发布）。'
             meta['_body'] = bid_excerpt(text, 4500)
             hits.append(((day_iso, title, '浙江政采云 · 采购意向', web_url, 'bid', '政府采购意向公示'), meta))
-        except Exception:
-            if run.failure():
+        except Exception as exc:
+            if run.failure(exc):
                 break
     return run.finish(hits)
 
@@ -756,18 +794,22 @@ def _event_origin(url):
     return ''
 
 
-def _event_fetch_error(exc):
+def _fetch_error(exc, site='会展'):
     # 只允许固定文案和数字状态码进入公开数据，异常原文可能包含完整请求信息。
+    if isinstance(exc, _ThrottledPage):
+        return '政采网站提示访问频繁'
     if isinstance(exc, urllib.error.HTTPError) and type(exc.code) is int and 100 <= exc.code <= 599:
-        return 'HTTP 429 请求受限' if exc.code == 429 else f'HTTP {exc.code} 会展页面请求失败'
+        return 'HTTP 429 请求受限' if exc.code == 429 else f'HTTP {exc.code} {site}页面请求失败'
+    if isinstance(exc, (ValueError, KeyError, TypeError)):
+        return f'{site}页面内容不完整或格式异常'
     reason = exc.reason if isinstance(exc, urllib.error.URLError) else exc
     if isinstance(reason, TimeoutError):
-        return '会展页面请求超时'
+        return f'{site}页面请求超时'
     if isinstance(reason, socket.gaierror):
-        return '会展网站域名解析失败'
+        return f'{site}网站域名解析失败'
     if isinstance(reason, ssl.SSLError):
-        return '会展页面 TLS 连接失败'
-    return '会展页面网络请求失败'
+        return f'{site}页面 TLS 连接失败'
+    return f'{site}页面网络请求失败'
 
 
 def discover(events, get, decode, today):
@@ -782,7 +824,7 @@ def discover(events, get, decode, today):
         try:
             raw = get(last['url'], timeout=10)
         except Exception as exc:
-            log.update(status='error', error=_event_fetch_error(exc))
+            log.update(status='error', error=_fetch_error(exc))
             continue
         try:
             text = re.sub(r'\s+', '', plain(decode_page(raw, decode))) if raw else ''

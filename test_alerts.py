@@ -339,6 +339,19 @@ class AlertsTest(unittest.TestCase):
         self.assertEqual(alerts.bid_supplier(title + '无有效报价，代理机构：示例公司'), '')
         self.assertEqual(alerts.bid_supplier(row), '')
 
+    def test_ccgp_error_reason_does_not_echo_block_page_or_exception(self):
+        for value, expected in [('您的访问过于频繁 私有标记', '访问频繁'),
+                                (TimeoutError('私有标记'), '超时'),
+                                (urllib.error.HTTPError('https://example.org', 403, '私有标记', {}, None), 'HTTP 403')]:
+            def get(*args, **kwargs):
+                if isinstance(value, Exception):
+                    raise value
+                return value
+            _, log = alerts.ccgp(get, str, dt.date(2026, 12, 21), re.compile('排除样例'), sleep_fn=lambda _: None)
+            self.assertEqual(log['failed'], 2)
+            self.assertIn(expected, log['error'])
+            self.assertNotIn('私有标记', str(log))
+
     def test_overseas_circuit_breakers(self):
         today, excluded = dt.date(2026, 12, 16), re.compile('排除样例')
         for site in ('ccgp', 'zcy'):
@@ -383,6 +396,94 @@ class AlertsTest(unittest.TestCase):
         self.assertEqual(len(hits), len(visited))
         self.assertEqual(hits[0][1]['deadline'], '2026-12-24 10:00')
         self.assertEqual(hits[0][1]['amount'].replace(' ', ''), '预算52万元')
+
+    def test_ccgp_seen_links_use_only_rotating_watch_quota(self):
+        base = 'https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261214_'
+        links = [base + str(i) + '.htm' for i in range(12)]
+        title = '微流控设备采购公告'
+        prior = [dict(title=title, url=url, date='2026-12-14',
+                      project=dict(kind='bid', topics=['equip'], deadline='2026-12-24')) for url in links[:8]]
+        # 检索结果中夹杂已入库的旧链接、协议不同的转载及重复项。
+        page = ''.join(f'<li><a href="{url}">{title}</a></li>' for url in
+                       [links[0].replace('https:', 'http:'), *links, links[-1]])
+        visited = []
+        def get(url, **kwargs):
+            if url.startswith(alerts.CCGP_SEARCH):
+                return page
+            visited.append(url)
+            return '采购单位：示例大学 投标截止时间：2026年12月24日 10:00'
+        watches = []
+        for day in (16, 17):
+            visited.clear()
+            hits, log = alerts.ccgp(get, str, dt.date(2026, 12, day), re.compile('排除样例'),
+                                    previous=prior, sleep_fn=lambda _: None)
+            self.assertEqual((log['status'], len(visited), len(hits)), ('ok', 10, 10))
+            self.assertEqual(visited[:4], links[8:])
+            self.assertEqual(len(set(visited)), 10)
+            watches.append(set(visited[4:]))
+        self.assertNotEqual(*watches)
+        self.assertTrue(set.union(*watches) <= set(links[:8]))
+
+    def test_ccgp_round_robin_prioritizes_new_notices_over_results(self):
+        base = 'https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261214_'
+        keywords = [(f'kw{i}', 1, 1, ['equip'], '微流控') for i in range(6)]
+        visited = []
+        def get(url, **kwargs):
+            if url.startswith(alerts.CCGP_SEARCH):
+                group = re.search(r'kw=(kw\d)', url)[1]
+                labels = ['中标公告', '成交公告', '更正公告', '采购公告', '招标公告', '磋商公告']
+                return ''.join(f'<li><a href="{base}{group}_{i}.htm">微流控{label}</a></li>'
+                               for i, label in enumerate(labels))
+            visited.append(re.search(r'_(kw\d)_', url)[1])
+            return '采购单位：示例大学 投标截止时间：2026年12月24日'
+        with patch.object(alerts, 'CCGP_KEYWORDS', keywords):
+            hits, log = alerts.ccgp(get, str, dt.date(2026, 12, 16), re.compile('排除样例'), sleep_fn=lambda _: None)
+        self.assertEqual((log['status'], len(hits)), ('ok', 18))
+        self.assertEqual(visited, [kw[0] for kw in keywords] * 3)
+        self.assertEqual(sum('更正' in row[1] for row, _ in hits), 6)
+        self.assertFalse(any(alerts.is_bid_result(row[1]) for row, _ in hits))
+
+    def test_ccgp_extra_focused_bids_take_spare_slots_before_awards(self):
+        base = 'https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261214_'
+        keywords = [(f'kw{i}', 1, 1, ['equip'], '微流控|微反实验装置|吸附') for i in range(5)]
+        visited = []
+        def get(url, **kwargs):
+            if url.startswith(alerts.CCGP_SEARCH):
+                group = int(re.search(r'kw=kw(\d)', url)[1])
+                labels = ['微流控中标公告'] * 4 if group else [
+                    *['微流控采购公告'] * 4, '微流控采购更正公告', '微反实验装置招标公告', '吸附采购公告']
+                rows = ''.join(f'<li><a href="{base}{group}{i}.htm">{label}</a></li>' for i, label in enumerate(labels))
+                if group == 1:
+                    mirror = base.replace('https:', 'http:') + '04.htm'
+                    rows += f'<li><a href="{mirror}">微流控采购更正公告</a></li>'
+                return rows
+            visited.append(alerts.ccgp_key(url))
+            return '采购单位：示例大学 投标截止时间：2026年12月24日'
+        with patch.object(alerts, 'CCGP_KEYWORDS', keywords):
+            hits, _ = alerts.ccgp(get, str, dt.date(2026, 12, 16), re.compile('排除样例'), sleep_fn=lambda _: None)
+        self.assertEqual((len(visited), len(set(visited)), len(hits)), (18, 18, 18))
+        self.assertEqual({row[1] for row, _ in hits[:6]}, {'微流控采购公告', '微流控采购更正公告', '微反实验装置招标公告'})
+        self.assertTrue(all(alerts.is_bid_result(row[1]) for row, _ in hits[6:]))
+
+    def test_ccgp_watch_fills_recent_cutoffs_without_downgrading_dates(self):
+        def prior(i, **fields):
+            link = f'https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261214_{i}.htm'
+            return dict(url=link, title='微流控设备采购公告', date='2026-12-14', project=dict(kind='bid', **fields))
+        recent = prior(1)
+        expired = dict(prior(2), date='2026-10-01')
+        for old in (prior(3, deadline='2026-12-24 10:00'),
+                    prior(4, deadline='2026-12-24', fileEnd='2026-12-19')):
+            visited = []
+            def get(url, **kwargs):
+                if url.startswith(alerts.CCGP_SEARCH):
+                    return '共找到0条记录'
+                visited.append(url)
+                return '采购单位：示例大学 投标截止时间：2026年12月24日'
+            hits, log = alerts.ccgp(get, str, dt.date(2026, 12, 16), re.compile('排除样例'),
+                                    previous=[recent, expired, old], sleep_fn=lambda _: None)
+            self.assertEqual(set(visited), {recent['url'], old['url']})
+            self.assertEqual((log['status'], log['failed']), ('warn', 1))
+            self.assertEqual([(r[3], p['deadline']) for r, p in hits], [(recent['url'], '2026-12-24')])
 
     def test_ccgp_requires_context_in_detail(self):
         titles = ['气体灭火系统采购公告', '气体灭火设备采购公告', '办公区气体灭火管网施工工程采购公告']
