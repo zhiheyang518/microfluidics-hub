@@ -448,6 +448,10 @@ class _ThrottledPage(ValueError):
     """政采站点以正常状态码返回访问频率提示页。"""
 
 
+class _VerificationPage(ValueError):
+    """政采网站要求人工验证或限制访问。"""
+
+
 class _IncompleteSearchPage(ValueError):
     """检索页没有可解析的列表，也没有明确的零结果信息。"""
 
@@ -539,7 +543,11 @@ def _ccgp_watch(previous, today, excluded):
     rows = list(watch.values())
     offset = today.toordinal() % max(1, len(rows))
     rows = rows[offset:] + rows[:offset]
-    return sorted(rows, key=lambda it: (it.get('project') or {}).get('checked') or '')[:6]
+    # 老版本曾收录过无匹配方向的宽词公告，先复核有赛道的项目。
+    def priority(it):
+        project = it.get('project') or {}
+        return project.get('topics') == [], project.get('checked') or ''
+    return sorted(rows, key=priority)[:6]
 
 
 def _ccgp_get(get, decode, url, timeout=18):
@@ -553,6 +561,29 @@ def _ccgp_get(get, decode, url, timeout=18):
     if re.search(r'访问过于频繁|频繁访问[!！]', plain(page[:5000])):
         raise _ThrottledPage()
     return page
+
+
+def _ccgp_blocks(page):
+    # 部分列表在标题外还有容器。仅接受同一列表项内的正式公告链接。
+    blocks = []
+    for row in re.findall(r'<li\b[^>]*>(.*?)</li>', page, re.S | re.I):
+        for anchor in re.finditer(r'<a\b[^>]*?\shref\s*=\s*["\x27]([^"\x27]+)["\x27][^>]*>(.*?)</a>', row, re.S | re.I):
+            link = html.unescape(anchor[1]).strip()
+            if link.startswith('//'):
+                link = urljoin(CCGP_SEARCH, link)
+            link = link.split('#', 1)[0].split('?', 1)[0]
+            if CCGP_LINK.fullmatch(link) and plain(anchor[2]):
+                blocks.append((link, anchor[2], row[anchor.end():]))
+                break
+    if not blocks:
+        visible = plain(page)
+        if re.search(r'(?:共找到|共计|共)\s*0\s*条|未找到相关公告', visible):
+            return []
+        # 正常的列表页也可能含有验证脚本，不能将脚本中的字样当成验证提示。
+        if re.search(r'验证码|请求验证|访问受限|安全验证|拒绝访问|Access Denied|Captcha', visible, re.I):
+            raise _VerificationPage()
+        raise _IncompleteSearchPage()
+    return blocks
 
 
 def ccgp(get, decode, today, excluded, previous=(), sleep_fn=time.sleep):
@@ -589,17 +620,7 @@ def ccgp(get, decode, today, excluded, previous=(), sleep_fn=time.sleep):
             )
             try:
                 html_s = _ccgp_get(get, decode, q_url, timeout=18)
-                blocks = re.findall(
-                    r'<li\b[^>]*>\s*<a[^>]+href=["\x27]([^"\x27]+)["\x27][^>]*>(.*?)</a>(.*?)</li>',
-                    html_s,
-                    re.S | re.I,
-                )
-                blocks = [b for b in blocks if CCGP_LINK.fullmatch(b[0])]
-                if not blocks and not re.search(r'(?:共找到|共计|共)\s*0\s*条|未找到相关公告', plain(html_s)):
-                    if re.search(r'验证码|请求验证|访问受限|安全验证|拒绝访问|Access Denied|Captcha', html_s, re.I):
-                        restricted = True
-                        raise ValueError('检索需要验证')
-                    raise _IncompleteSearchPage()
+                blocks = _ccgp_blocks(html_s)
                 run.success(len(blocks))
                 if retry:
                     run.recovered += 1
@@ -616,7 +637,7 @@ def ccgp(get, decode, today, excluded, previous=(), sleep_fn=time.sleep):
             except Exception as exc:
                 if run.failure(exc):
                     return run.finish(hits)
-                if isinstance(exc, _ThrottledPage) or getattr(exc, 'code', None) in (401, 403, 429):
+                if isinstance(exc, (_ThrottledPage, _VerificationPage)) or getattr(exc, 'code', None) in (401, 403, 429):
                     restricted = True
                 if not restricted and not retry and remaining and _retryable_search(exc):
                     queue.append((kw, stype, (pg,), def_topics, must_pat, True))
@@ -643,9 +664,10 @@ def ccgp(get, decode, today, excluded, previous=(), sleep_fn=time.sleep):
     for it in _ccgp_watch(previous, today, excluded):
         ordered.append((ccgp_url(it), it['title'], (it.get('project') or {}).get('topics') or [], False, it))
     ordered.extend(row for row in selected if row[3])
-    for i, (lk, title, def_topics, is_res, original) in enumerate(ordered):
-        if i > 0:
+    for lk, title, def_topics, is_res, original in ordered:
+        if req_idx:
             sleep_fn(1.5)
+        req_idx += 1
         m_day = re.search(r'/t(20\d\d)(\d\d)(\d\d)_', lk)
         day_iso = f"{m_day[1]}-{m_day[2]}-{m_day[3]}" if m_day else (original or {}).get('date') or today.isoformat()
         try:
@@ -836,6 +858,10 @@ def _fetch_error(exc, site='会展'):
     # 只允许固定文案和数字状态码进入公开数据，异常原文可能包含完整请求信息。
     if isinstance(exc, _ThrottledPage):
         return '政采网站提示访问频繁'
+    if isinstance(exc, _VerificationPage):
+        return '政采网站要求验证或访问受限'
+    if isinstance(exc, _IncompleteSearchPage):
+        return '政采检索页没有可核验的列表或空结果提示'
     if isinstance(exc, urllib.error.HTTPError) and type(exc.code) is int and 100 <= exc.code <= 599:
         return 'HTTP 429 请求受限' if exc.code == 429 else f'HTTP {exc.code} {site}页面请求失败'
     if isinstance(exc, (ValueError, KeyError, TypeError)):

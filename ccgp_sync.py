@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -79,8 +80,14 @@ def index_has_contact(item):
     return CONTACT.search(json.dumps(slim, ensure_ascii=False))
 
 
+def _pause(seconds):
+    # 定时补抓无交互延迟要求，同一网站前后两次请求至少间隔十秒。
+    time.sleep(max(10, seconds))
+
+
 def collect(previous, now):
-    records, log = alerts.ccgp(official_get, projects.unpack, now.date(), fetcher.EXCLUDED_ITEM_RE, previous)
+    records, log = alerts.ccgp(official_get, projects.unpack, now.date(), fetcher.EXCLUDED_ITEM_RE,
+                              previous, sleep_fn=_pause)
     tracked = {p['number'].strip().casefold() for it in previous
                if (p := it.get('project') or {}).get('kind') == 'bid' and p.get('number')}
     incoming = []

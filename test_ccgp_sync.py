@@ -58,6 +58,17 @@ class SupplementTests(unittest.TestCase):
         self.assertIn(b'010-12345678', files['data/items-bodies.json'])
         self.assertEqual(sync.prepare(result, rows, LOG, NOW), ({}, 0, 0))
 
+    def test_min_interval_includes_first_detail_and_respects_longer_backoff(self):
+        query = '<li><a href="' + URL + '">微流控采购公告</a></li>'
+        with patch.object(sync.alerts, 'CCGP_KEYWORDS', [('微流控', 1, 1, ['equip'], '微流控')]), \
+                patch.object(sync, 'official_get', side_effect=[query, '采购单位：示例学校 采购内容：微流控设备']), \
+                patch.object(sync.time, 'sleep') as pause:
+            records, _ = sync.collect([], NOW)
+            self.assertEqual(len(records), 1)
+            pause.assert_called_once_with(10)
+            sync._pause(12)
+            pause.assert_called_with(12)
+
     def test_redirect_must_keep_the_same_notice(self):
         redirect = sync.OfficialRedirect()
         old = sync.urllib.request.Request(URL.replace('https:', 'http:'))

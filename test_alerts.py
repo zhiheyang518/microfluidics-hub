@@ -352,6 +352,22 @@ class AlertsTest(unittest.TestCase):
             self.assertIn(expected, log['error'])
             self.assertNotIn('私有标记', str(log))
 
+    def test_ccgp_wrapped_title_and_verification_page(self):
+        path = '//www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261217_123.htm'
+        page = ('<li><a href="https://example.org/">说明</a>'
+                f'<h3><a href = "{path}?ref=home#top"><b>微流控</b>设备采购</a></h3>采购单位</li>'
+                '<li><a href="https://www.ccgp.gov.cn.example.org/cggg/test.htm">不可信来源</a></li>')
+        rows = alerts._ccgp_blocks(page)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0][0], 'http:' + path)
+        self.assertIn('微流控', rows[0][1])
+        self.assertIn('采购单位', rows[0][2])
+        with self.assertRaises(alerts._IncompleteSearchPage):
+            alerts._ccgp_blocks('<script>验证码</script>共找到1条')
+        with self.assertRaises(alerts._VerificationPage):
+            alerts._ccgp_blocks('请输入验证码')
+        self.assertEqual(alerts._ccgp_blocks('<script>验证码</script>共找到0条'), [])
+
     def test_ccgp_recovers_only_failed_search_pages_after_the_other_terms(self):
         link = 'https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261217_123.htm'
         delays, seen = [], []
@@ -370,7 +386,7 @@ class AlertsTest(unittest.TestCase):
         with patch.object(alerts, 'CCGP_KEYWORDS', terms):
             rows, log = alerts.ccgp(get, str, dt.date(2026, 12, 21), re.compile('排除样例'), sleep_fn=delays.append)
         self.assertEqual((len(seen), seen[-2:]), (6, [seen[0], seen[2]]))
-        self.assertEqual(delays[-2:], [12, 12])
+        self.assertEqual(delays[-3:], [12, 12, 1.5])
         self.assertEqual((log['status'], log['failed'], log['retried'], log['recovered']), ('ok', 0, 2, 2))
         self.assertEqual([record[3] for record, _ in rows], [link])
 
