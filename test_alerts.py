@@ -4,9 +4,12 @@ import gzip
 import json
 import re
 import shutil
+import socket
+import ssl
 import subprocess
 import threading
 import unittest
+import urllib.error
 from contextlib import ExitStack
 from unittest.mock import patch
 
@@ -100,12 +103,74 @@ class AlertsTest(unittest.TestCase):
         self.assertEqual(logs[0]['status'], 'ok')
         self.assertEqual((events[-1]['start_date'], events[-1]['end_date']), ('2026-12-30', '2027-01-02'))
 
+    def test_ipb_failure_diagnostics_are_public_and_isolated(self):
+        marker = 'sample-marker'
+        url = f'https://{marker}@example.org/schedule?opt={marker}'
+        cases = [
+            (urllib.error.HTTPError(url, 429, marker, {}, None), 'HTTP 429'),
+            (urllib.error.HTTPError(url, 503, marker, {}, None), 'HTTP 503'),
+            (TimeoutError(marker), '超时'),
+            (urllib.error.URLError(TimeoutError(marker)), '超时'),
+            (urllib.error.URLError(socket.gaierror(marker)), '域名'),
+            (urllib.error.URLError(ssl.SSLError(marker)), 'TLS'),
+            (urllib.error.URLError(marker), '网络'),
+            (RuntimeError(marker), '请求失败'),
+            (b'\x1f\x8b', '解码'),
+            (b'', '正文为空'),
+            ('<script>sample-marker</script>', '正文为空'),
+            ('sample-marker 上海世博展览馆', '会展名称'),
+            ('sample-marker 粉体', '场馆'),
+        ]
+        for response, expected in cases:
+            with self.subTest(expected=expected):
+                def get(link, timeout):
+                    if link != url:
+                        return '电池技术交流会 深圳国际会展中心 2027年5月6-8日'
+                    if isinstance(response, Exception):
+                        raise response
+                    return response
+
+                ipb = dict(id='ev_ipb_2027', url=url, start_date='2027-08-02', end_date='2027-08-04',
+                           checked='2026-12-01', archived=False)
+                other = dict(id='ev_cibf_2027', url='https://example.org', start_date='2027-05-06', end_date='2027-05-08')
+                events = [ipb.copy(), other]
+                log, following = alerts.discover(events, get, bytes.decode, dt.date(2026, 12, 16))
+                self.assertEqual((log['status'], log['count'], log['url']), ('error', 0, 'https://example.org/'))
+                self.assertIn(expected, log['error'])
+                self.assertNotIn(marker, json.dumps(log))
+                self.assertEqual(events, [ipb, other])
+                self.assertEqual((following['status'], other['checked']), ('ok', '2026-12-16'))
+
+    def test_ipb_date_diagnostics(self):
+        for dates, count, expected in [('2027年2月30-31日', 0, '未识别'),
+                                       ('2027年8月6-8日', 1, '冲突'),
+                                       ('2027年8月2-4日 2027年8月6-8日', 2, '多个')]:
+            with self.subTest(dates=dates):
+                events = [dict(id='ev_ipb_2027', url='https://example.org', start_date='2027-08-02', end_date='2027-08-04')]
+                page = '粉体 上海世博展览馆 ' + dates
+                log, = alerts.discover(events, lambda *a, **kw: page, str, dt.date(2026, 12, 16))
+                self.assertEqual((log['status'], log['scanned'], log['count']), ('warn', count, 0))
+                self.assertIn(expected, log['error'])
+                self.assertNotIn('checked', events[0])
+
+    def test_bead_search_requires_evidence_for_material(self):
+        for keywords in (alerts.CCGP_KEYWORDS, alerts.ZCY_KEYWORDS):
+            self.assertEqual(next(row[-2] for row in keywords if row[0] == '微球'), ['beads'])
+        for text, expected in [('普通微球', []), ('PS 微球', ['ps']), ('导电粒子', ['ps']),
+                               ('二氧化硅微球', ['silica']), ('球形硅微粉', ['silica'])]:
+            with self.subTest(text=text):
+                self.assertEqual(alerts.bid_topics(['beads'], text, ''), ['beads', *expected])
+
     def test_gas_fire_context(self):
         for title in ('银行气体灭火改造工程成交公告', '办公区气体灭火管网施工工程采购',
                       '图书馆气体灭火系统气瓶检测充装', '气体灭火设备采购公告'):
             with self.subTest(title=title):
                 self.assertTrue(alerts.is_bid_noise(title))
                 self.assertIsNone(re.search(alerts.TOPICS['cap'], title, re.I))
+        for title in ('银行气体灭火改造工程', '配电柜消防气瓶充装项目', '医院七氟丙烷检测',
+                      '储能柜气体灭火管网施工工程', '气体灭火系统钢瓶检验'):
+            self.assertTrue(alerts.is_bid_noise(title, '现场配电柜'))
+            self.assertNotIn('cap', alerts.bid_topics(['cap'], title, '现场配电柜'))
         for scene in ('全氟己酮', 'FK-5-1-12', '灭火微囊', '灭火贴片', '储能', '锂电', '电池包', '配电柜'):
             title = scene + '气体灭火设备采购公告'
             with self.subTest(title=title):
@@ -131,6 +196,30 @@ class AlertsTest(unittest.TestCase):
             with self.subTest(text=text):
                 amount = alerts.bid_amount(text, is_result='中标' in text)
                 self.assertEqual(amount.replace(' ', '').replace(',', ''), expected)
+
+    def test_corrected_budget_never_uses_obsolete_amount(self):
+        for text in ('更正前：预算金额：34万元；更正后：预算金额：20万元',
+                     '原预算金额（万元）：34，更正后预算金额（万元）：20',
+                     '预算金额：34万元。现更正为：预算金额：20万元'):
+            self.assertEqual(alerts.bid_amount(text), '预算 20 万元')
+        self.assertEqual(alerts.bid_amount('更正前：预算金额：34万元；更正后：详见附件'), '')
+
+    def test_plan_table_pairs_one_project_with_its_month_and_amount(self):
+        table = ('<table><tr><th>采购项目名称</th><th>预算金额（万元）</th><th>预计采购时间</th></tr>'
+                 '<tr><td>家具</td><td>90</td><td>2026年12月</td></tr>'
+                 '<tr><td>微流控芯片</td><td>15.2</td><td>2027年1月</td></tr></table>')
+        self.assertEqual(alerts.intention_fields(table, '微流控芯片采购意向'), ('2027-01', '预算 15.2 万元'))
+        self.assertEqual(alerts.intention_fields(table, '采购意向'), ('', ''))
+        self.assertEqual(alerts.intention_fields('采购项目名称：家具；预算金额（万元）：82；预计采购时间：2026-12；'
+                                                 '采购项目名称：微球；预算金额（元）：50000；预计采购时间：2027-03',
+                                                 '微球采购意向'), ('2027-03', '预算 50000 元'))
+        self.assertEqual(alerts.intention_fields('预计采购时间 2027-13'), ('', ''))
+        self.assertEqual(alerts.bid_amount('最高投标限价（人民币）：2.5亿元'), '最高限价 2.5 亿元')
+        self.assertEqual(alerts.bid_amount('总成交金额 ￥178.21 万元（人民币）', True), '成交 178.21 万元')
+        for text in ('预算金额（元）：25万元', '预算金额（元）：12 345', '预算金额（万元）：2027年1月',
+                     '预算金额（元）：15万', '预算金额：约2套', '预算金额（万元）：10%'):
+            with self.subTest(text=text):
+                self.assertEqual(alerts.bid_amount(text), '')
 
     def test_overseas_circuit_breakers(self):
         today, excluded = dt.date(2026, 12, 16), re.compile('排除样例')
@@ -202,6 +291,38 @@ class AlertsTest(unittest.TestCase):
         self.assertEqual(log['failed'], 3)
         self.assertEqual(log['status'], 'warn')
 
+    def test_invalid_lists_and_incomplete_watch_do_not_refresh(self):
+        today, excluded = dt.date(2026, 12, 16), re.compile('排除样例')
+        for source in ('ccgp', 'zcy'):
+            calls, waits = [], []
+            def blocked(*args, **kwargs):
+                calls.append(1)
+                if source == 'ccgp':
+                    return '<li><a href="/login">请求验证</a></li>'
+                return {'result': {'data': {'data': [{'title': '请求验证'}]}}}
+            if source == 'ccgp':
+                hits, log = alerts.ccgp(blocked, str, today, excluded, sleep_fn=waits.append)
+            else:
+                hits, log = alerts.zcy_intentions(today, excluded, http_fn=blocked, sleep_fn=waits.append)
+            self.assertEqual((len(calls), len(waits), hits, log['status']), (2, 1, [], 'warn'))
+            self.assertIn('熔断', log['error'])
+
+        link = 'http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261213_123.htm'
+        prior = dict(title='微流控设备采购公告', url='https://example.org/1',
+                     project=dict(kind='bid', primary=link, deadline='2026-12-24'))
+        visited = []
+        def get(url, **kwargs):
+            if url.startswith(alerts.CCGP_SEARCH):
+                return '共找到0条记录'
+            visited.append(url)
+            return '项目编号：ABC-123 采购单位：示例大学'
+        hits, log = alerts.ccgp(get, str, today, excluded, previous=[prior, dict(prior, project={
+            'kind': 'bid', 'primary': link.replace('http:', 'https:'), 'deadline': '2026-12-24'})],
+            sleep_fn=lambda _: None)
+        self.assertEqual(len(visited), 1)
+        self.assertEqual(alerts.ccgp_key(visited[0]), alerts.ccgp_key(link))
+        self.assertEqual((hits, log['status'], log['failed']), ([], 'warn', 1))
+
     def test_zcy_intentions(self):
         ts_recent = int(dt.datetime(2026, 12, 5, 10, 0, tzinfo=dt.timezone(dt.timedelta(hours=8))).timestamp() * 1000)
         def fake_http(url, payload=None, timeout=12):
@@ -252,6 +373,34 @@ class AlertsTest(unittest.TestCase):
                 self.assertEqual(bool(original['project'].get('closedByNotice')),
                                  suffix not in ('更正公告', '澄清公告', '延期公告'))
 
+    def test_legacy_plan_and_primary_result_review(self):
+        def bid(title, **fields):
+            return dict(title=title, date='2026-12-01', project=dict(kind='bid', number='a-123', **fields))
+        plan = bid('设备采购意向', credit='预计采购时间 2027-01（提前备标意向）', reviewChange=True)
+        original = bid('设备公开招标', deadline='2027-01-02 9:00')
+        original['full_text'] = '预算金额（万元）：人民币12'
+        notice = bid('设备采购', primary='https://example.org/cjgg/1', reviewChange=True)
+        notice['full_text'] = '总成交金额 ￥11 万元'
+        notice['date'] = '2026-12-28'
+        notice['project']['number'] = ' A-123 '
+        change = bid('采购更正公告', reviewChange=True)
+        change['full_text'] = '结果类型：废标'
+        expired = bid('领标已结束', fileEnd='2027-01-01 9:00', reviewChange=True)
+        standalone = bid('设备招标公告', inlineChange=True, reviewChange=True)
+        standalone['project'].pop('number')
+        now = dt.datetime(2027, 1, 1, 10)
+        rows = [plan, original, notice, change, expired, standalone]
+        fetcher.update_bid_reviews(rows, now)
+        self.assertEqual(plan['project']['planMonth'], '2027-01')
+        self.assertEqual(original['project']['amount'], '预算 12 万元')
+        self.assertEqual(notice['project']['amount'], '成交 11 万元')
+        self.assertEqual([x for x in rows if x['project'].get('reviewChange')], [original])
+        self.assertTrue(original['project']['closedByNotice'])
+        self.assertTrue(change['project']['closedByNotice'])
+        fetcher.update_bid_reviews([original], now)
+        self.assertNotIn('reviewChange', original['project'])
+        self.assertNotIn('closedByNotice', original['project'])
+
     @unittest.skipUnless(shutil.which('node'), '需要 Node 校验前端状态')
     def test_bid_status_china_month_boundary(self):
         html = (fetcher.ROOT / 'index.html').read_text(encoding='utf-8')
@@ -277,10 +426,20 @@ assert.equal(status('2027-01-31T16:00Z'),'result');
 row.title='采购澄清公告';
 row.project.deadline='2027-01-31 14:00';
 assert.equal(status('2027-01-31T16:00Z'),'closed');
+row.title='设备采购';
+row.project={deadline:'2027-02-01 9:30',fileEnd:'2027-02-01 9:00'};
+assert.equal(status('2027-02-01T00:30Z'),'open');
+assert.equal(status('2027-02-01T01:30Z'),'closed');
+for(const [path,expected] of [['cjgg','result'],['fbgg','closed'],['gzgg','change']]){
+  row.project.primary='https://example.org/'+path+'/1';
+  assert.equal(status('2027-02-01T00:30Z'),expected);
+}
 """
         subprocess.run(['node', '-'], input=js.encode(), check=True)
 
     def test_rss_signal_filter(self):
+        for text in ('thermoforming', 'thermof-123', 'xxmofs', 'mof.gov.cn', 'www.mof.gov.cn'):
+            self.assertFalse(fetcher._rss_signal(text, ['mof', 'mofs', 'mof-']))
         feeds = json.loads(fetcher.CONFIG_PATH.read_text(encoding='utf-8'))['sources']['rss_feeds']
         for keyword, titles, wanted in [
             ('zif-8', ['thermoforming 采购', '访问 mof.gov.cn 采购', 'MOF-801 采购',
@@ -293,6 +452,27 @@ assert.equal(status('2027-01-31T16:00Z'),'closed');
                 rows, log = fetcher.fetch_single_rss(dict(feed, fetch_fulltext=False))
             self.assertEqual(log['status'], 'ok')
             self.assertEqual([x['title'] for x in rows], [titles[i] for i in wanted])
+
+    def test_same_title_different_links_and_reposted_watch(self):
+        sources = fetcher.project_sources
+        title = '示例大学微流控实验设备公开招标公告'
+        base = 'https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261210_'
+        links = [base + '1.htm', base + '2.htm', base.replace('https:', 'http:') + '1.htm']
+        hits = [(('2026-12-10', title, '政采网', url, 'bid', '中国政府采购网'),
+                 dict(checked='2026-12-16', primary=url, deadline='2026-12-23')) for url in links]
+        with patch.multiple(sources, LISTS=[], NEWS=[], EXTRA_NEWS=[]), \
+                patch.object(alerts, 'energy', return_value=([], {})), \
+                patch.object(alerts, 'ccgp', return_value=(hits, {})), \
+                patch.object(alerts, 'zcy_intentions', return_value=([], {})):
+            incoming, _ = sources.collect(None, fetcher.stable_id, re.compile('排除样例'))
+        self.assertEqual(len(incoming), 2)
+        old = dict(id='prior', title=title, url='https://example.org/reprint', notes='保留',
+                   project=dict(kind='bid', primary=links[-1], deadline='2026-12-20'))
+        merged, added = fetcher.merge_items([old], incoming)
+        self.assertEqual((len(merged), added), (2, 1))
+        updated = next(x for x in merged if x['id'] == 'prior')
+        self.assertEqual(updated['project']['deadline'], '2026-12-23')
+        self.assertEqual(updated['notes'], '保留')
 
     def test_watch_updates_public_summary_without_losing_user_fields(self):
         def row(text, **fields):
@@ -322,6 +502,23 @@ assert.equal(status('2027-01-31T16:00Z'),'closed');
                     fn(*args)
             write.assert_not_called()
 
+    def test_read_failure_does_not_simulate_empty_data(self):
+        for payload in ('{', '{}', '[null]'):
+            with patch.object(fetcher.Path, 'read_text', return_value=payload), self.assertRaises(ValueError):
+                fetcher.load_items()
+        with patch.object(fetcher.Path, 'read_text', side_effect=PermissionError), self.assertRaises(PermissionError):
+            fetcher.load_items()
+        with patch.object(fetcher.Path, 'read_text', return_value='[]'):
+            self.assertEqual(fetcher.load_items(), [])
+
+    def test_refresh_rejects_stale_url_and_filtered_bid(self):
+        one = dict(id='a', url='https://example.org/1', title='展示')
+        two = dict(id='b', title='办公楼气体灭火气瓶检测充装', project=dict(kind='bid'))
+        new = dict(one, url='https://example.org/2', notes='保留')
+        rows = fetcher._merge_during_refresh([one, two], [dict(one, full_text='旧地址正文')],
+                                             [new, dict(two, star=True)])
+        self.assertEqual(rows, [new])
+
     def test_refresh_reconciles_concurrent_edits(self):
         lock = threading.Lock()
         old = [dict(id='one', title='原条目', notes='', star=False), dict(id='two', title='待删除')]
@@ -329,7 +526,7 @@ assert.equal(status('2027-01-31T16:00Z'),'closed');
         def source(*args):
             self.assertFalse(lock.locked())
             return [], []
-        def enrich(items, max_items):
+        def enrich(items, max_items, **kwargs):
             self.assertFalse(lock.locked())
             items[0]['full_text'] = '新正文'
         def save(items, meta, cfg, **kw):

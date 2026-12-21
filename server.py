@@ -33,6 +33,11 @@ import fetcher  # noqa: E402
 
 FETCH_LOCK = threading.Lock()
 DATA_LOCK = threading.Lock()
+EDIT_TYPES = {
+    "col": str, "date": str, "title": str, "sum": str, "full_text": str, "src": str, "url": str,
+    "ai": dict, "notes": str, "star": bool, "read": bool, "done": bool,
+}
+SUMMARY_FIELDS = ("id", "title", "url", "full_text", "sum", "src", "date", "paper", "ai")
 PUBLIC_DATA = {
     "/data/items.json", "/data/items-index.json", "/data/items-bodies.json", "/data/items.js",
     "/data/meta.json", "/data/companies.json", "/data/events.json", "/data/feeds.opml",
@@ -58,8 +63,10 @@ def _run_refresh(*, do_ai: bool, do_push: bool, daily: bool = False) -> dict | N
 def _public_socket(host: str, port: int, timeout: int) -> socket.socket:
     # 检查全部解析结果，再直接连接已检查的地址，避免在连接时二次解析域名。
     addresses = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
-    for _, _, _, _, addr in addresses:
+    for family, _, _, _, addr in addresses:
         ip = ipaddress.ip_address(addr[0])
+        if family not in (socket.AF_INET, socket.AF_INET6) or getattr(ip, "scope_id", None):
+            raise ValueError("不支持的目标地址")
         if (not ip.is_global or ip.is_multicast or ip.is_reserved
                 or isinstance(ip, ipaddress.IPv6Address) and (ip.is_site_local or ip.sixtofour or ip.teredo)):
             raise ValueError("目标地址非公网单播地址")
@@ -86,6 +93,9 @@ def _fetch_public_article(url: str, timeout: int = 15) -> str:
                 or parts.port == 0 or any(ord(ch) < 32 for ch in url)):
             raise ValueError("无效的原文链接")
         host = parts.hostname.encode("idna").decode("ascii")
+        if (host.rstrip(".").lower().split(".")[-1] in ("localhost", "local", "internal")
+                or any(ch.isspace() or ch in "/\\@%?#" for ch in host)):
+            raise ValueError("无效的原文域名")
         secure = parts.scheme == "https"
         port = parts.port or (443 if secure else 80)
         path = urllib.parse.urlunsplit(("", "", parts.path or "/", parts.query, ""))
@@ -115,6 +125,17 @@ def _fetch_public_article(url: str, timeout: int = 15) -> str:
                 return ""
         return fetcher.parse_article_fulltext(raw)
     return ""
+
+
+def _summary_conflict(current: dict | None, expected: dict) -> bool:
+    """仅比较推理所需字段和原有摘要，允许同时编辑星标、已读与批注。"""
+    if current is None:
+        return True
+    for key in SUMMARY_FIELDS:
+        empty = {} if key in ("paper", "ai") else ""
+        if (current.get(key) or empty) != (expected.get(key) or empty):
+            return True
+    return False
 
 
 def sanitize_config_for_ui(cfg: dict) -> dict:
@@ -178,6 +199,14 @@ class DeskHandler(SimpleHTTPRequestHandler):
         return json.loads(raw.decode("utf-8"))
 
     def do_GET(self) -> None:
+        if not self.path.startswith("/api/"):
+            return super().do_GET()
+        try:
+            self._get_api()
+        except (OSError, ValueError):
+            self._send_json({"ok": False, "error": "读取本地数据失败，请检查文件格式与访问权限"}, 500)
+
+    def _get_api(self) -> None:
         parsed = urllib.parse.urlsplit(self.path)
         path = parsed.path
 
@@ -229,7 +258,7 @@ class DeskHandler(SimpleHTTPRequestHandler):
             self.wfile.write(opml)
             return
 
-        super().do_GET()
+        self._send_json({"ok": False, "error": "未知接口"}, 404)
 
     def send_head(self):
         # GET 和 HEAD 共用解码后的静态资源白名单，不暴露目录索引或本地配置。
@@ -251,6 +280,20 @@ class DeskHandler(SimpleHTTPRequestHandler):
                         for p in path.split("/")[1:])):
             target = Path(self.translate_path(self.path)).resolve()
             if target.is_relative_to(ROOT / path.split("/")[1]) and not target.is_dir():
+                if path in PUBLIC_DATA:
+                    # 写入期间不读取半份 JSON，复制完快照再释放锁并发送。
+                    try:
+                        with DATA_LOCK:
+                            raw = target.read_bytes()
+                    except OSError:
+                        self.send_error(HTTPStatus.NOT_FOUND, "Not found")
+                        return None
+                    self.send_response(HTTPStatus.OK)
+                    self.send_header("Content-Type", self.guess_type(str(target)))
+                    self.send_header("Content-Length", str(len(raw)))
+                    self.send_header("Cache-Control", "no-store")
+                    self.end_headers()
+                    return io.BytesIO(raw)
                 return super().send_head()
         self.send_error(HTTPStatus.FORBIDDEN, "Forbidden")
         return None
@@ -258,22 +301,45 @@ class DeskHandler(SimpleHTTPRequestHandler):
     def do_POST(self) -> None:
         parsed = urllib.parse.urlsplit(self.path)
         path = parsed.path
+        # 浏览器跨站提交不能修改本机配置或触发抓取。无 Origin 的本机 API 调用不受影响。
+        origin = self.headers.get("Origin")
+        if origin and origin.lower() not in {f"{scheme}://{self.headers.get('Host', '').lower()}" for scheme in ("http", "https")}:
+            self._send_json({"ok": False, "error": "仅允许同源请求"}, 403)
+            return
         try:
             body = self._read_json()
-        except Exception as e:
-            self._send_json({"ok": False, "error": f"JSON 解析失败: {e}"}, 400)
+            if not isinstance(body, dict):
+                raise ValueError
+        except (ValueError, RecursionError):
+            self._send_json({"ok": False, "error": "请求体必须为 JSON 对象"}, 400)
             return
 
         try:
             if path == "/api/items/sync":
                 items = body.get("items")
-                deleted_ids = set(body.get("deleted_ids") or [])
-                if not isinstance(items, list):
-                    self._send_json({"ok": False, "error": "items 必须为数组"}, 400)
+                deleted = body.get("deleted_ids", [])
+                if (not isinstance(items, list) or not all(isinstance(it, dict) for it in items)
+                        or not isinstance(deleted, list) or not all(isinstance(i, str) for i in deleted)):
+                    self._send_json({"ok": False, "error": "条目和删除编号列表格式无效"}, 400)
                     return
+                edits = body.get("edits")
+                if "edits" in body and (not isinstance(edits, dict) or any(
+                        not isinstance(fields, list) or not all(isinstance(k, str) for k in fields)
+                        for fields in edits.values())):
+                    self._send_json({"ok": False, "error": "修改字段列表格式无效"}, 400)
+                    return
+                if edits is not None and any(
+                        not isinstance(it[key], kind)
+                        for it in items for key, kind in EDIT_TYPES.items()
+                        if key in it and key in edits.get(str(it.get("id")), ())):
+                    self._send_json({"ok": False, "error": "修改字段类型错误"}, 400)
+                    return
+                deleted_ids = set(deleted)
                 with DATA_LOCK:
                     cfg = fetcher.load_config()
                     disk_items = fetcher.load_items()
+                    # 仅识别原抓取记录的稳定 ID，避免旧标签页复活已清理论文，手动新增仍可保存。
+                    removed_papers = {fetcher.stable_id(doi) for doi in fetcher.excluded_paper_dois(cfg)}
                     disk_map = {str(x.get("id")): x for x in disk_items if x.get("id")}
                     merged_map: dict[str, dict] = {}
                     # 先保留磁盘上的最新条目（除非被显式删除），避免旧标签页误覆盖新抓取的正文与 AI 摘要
@@ -286,12 +352,23 @@ class DeskHandler(SimpleHTTPRequestHandler):
                             continue
                         inc.pop("_has_body", None)
                         cur = merged_map.get(iid)
-                        if not cur and (inc.get("project") or {}).get("checked"):
-                            # 陈旧标签页不应恢复已清理或已删除的抓取记录。
+                        fields = edits.get(iid, ()) if edits is not None else ()
+                        if edits is not None and not cur and "create" not in fields:
+                            # 其他标签页已删除的项目不能通过过期快照恢复。
+                            continue
+                        if not cur and (iid in removed_papers or (inc.get("project") or {}).get("checked")
+                                        or fetcher._bid_noise(inc)):
                             continue
                         if not cur:
                             merged_map[iid] = inc
+                        elif edits is not None:
+                            # 只接受页面明确修改的字段，允许清空批注和取消星标。
+                            changes = {k: inc[k] for k in fields if k in EDIT_TYPES and k in inc and cur.get(k) != inc[k]}
+                            if changes:
+                                cur.update(changes)
+                                cur["updated"] = int(dt.datetime.now().timestamp() * 1000)
                         else:
+                            # 兼容未携带 edits 的旧页面。
                             inc_u = int(inc.get("updated") or 0)
                             cur_u = int(cur.get("updated") or 0)
                             if inc_u > cur_u:
@@ -337,7 +414,8 @@ class DeskHandler(SimpleHTTPRequestHandler):
                     # 抓取返回后可能已有同步写入，响应的条目和统计使用同一份快照。
                     items = fetcher.load_items()
                     meta = fetcher.load_meta() or meta
-                self._send_json({"ok": True, "meta": meta, "items": items})
+                    events = fetcher.load_events()
+                self._send_json({"ok": True, "meta": meta, "items": items, "events": events})
                 return
 
             if path == "/api/fetch-fulltext":
@@ -346,7 +424,13 @@ class DeskHandler(SimpleHTTPRequestHandler):
                 if item_id:
                     with DATA_LOCK:
                         target = next((x for x in fetcher.load_items() if x.get("id") == item_id), None)
+                    if not target:
+                        self._send_json({"ok": False, "error": "条目已移除，请刷新"}, 404)
+                        return
                 url = str(body.get("url") or (target or {}).get("url") or "").strip()
+                if target and url != str(target.get("url") or "").strip():
+                    self._send_json({"ok": False, "error": "条目链接已变更，请刷新"}, 409)
+                    return
                 if not url:
                     self._send_json({"ok": False, "error": "该条目没有可抓取的原文链接"}, 400)
                     return
@@ -367,41 +451,65 @@ class DeskHandler(SimpleHTTPRequestHandler):
                     summary = fetcher._build_local_zh_summary(candidate)
                     with DATA_LOCK:
                         items = fetcher.load_items()
-                        for x in items:
-                            if x.get("id") == item_id and x.get("url") == target.get("url"):
-                                x["full_text"] = candidate["full_text"]
-                                if x.get("ai") == target.get("ai"):
-                                    x["ai"] = ai_updated = summary
-                                x["updated"] = int(dt.datetime.now().timestamp() * 1000)
-                                fetcher.save_all_data(items, fetcher.load_meta(), fetcher.load_config())
-                                break
+                        current = next((x for x in items if x.get("id") == item_id), None)
+                        conflict = current is None or any(
+                            current.get(k) != target.get(k) for k in ("url", "title", "full_text"))
+                        if not conflict:
+                            text = current["full_text"] = candidate["full_text"]
+                            if current.get("ai") == target.get("ai"):
+                                current["ai"] = ai_updated = summary
+                            current["updated"] = int(dt.datetime.now().timestamp() * 1000)
+                            fetcher.save_all_data(items, fetcher.load_meta(), fetcher.load_config())
+                    if conflict:
+                        self._send_json({"ok": False, "error": "条目已更新或移除，未覆盖现有正文"}, 409)
+                        return
                 self._send_json({"ok": True, "full_text": text, "ai": ai_updated, "length": len(text)})
                 return
 
             if path == "/api/ai/summarize":
+                item_id = body.get("id")
+                supplied = body.get("item")
+                if supplied is not None and not isinstance(supplied, dict):
+                    self._send_json({"ok": False, "error": "条目格式错误"}, 400)
+                    return
                 with DATA_LOCK:
                     cfg = fetcher.load_config()
-                item_id = body.get("id", "")
-                item = body.get("item")
-                if not item and item_id:
-                    with DATA_LOCK:
-                        items = fetcher.load_items()
-                        item = next((x for x in items if x.get("id") == item_id), None)
+                    # 仅传 item 可对本地草稿做临时精读，不写入库。
+                    item = next((x for x in fetcher.load_items() if x.get("id") == item_id), None) if item_id else supplied
+                if item_id and (item is None or (supplied is not None and _summary_conflict(item, supplied))):
+                    self._send_json({"ok": False, "error": "条目已变更或移除，请刷新后重试"}, 409)
+                    return
                 if not item:
                     self._send_json({"ok": False, "error": "未找到目标条目"}, 404)
                     return
-                ai_res = fetcher.summarize_item_with_llm(item, cfg)
+                prompt = dict(item)
+                if not (prompt.get("full_text") or prompt.get("sum")) and prompt.get("url"):
+                    # 避免模型摘要在正文为空时走未校验的通用下载路径。
+                    try:
+                        prompt["full_text"] = _fetch_public_article(str(prompt["url"]))
+                    except ValueError:
+                        self._send_json({"ok": False, "error": "仅支持公开的 HTTP(S) 原文链接"}, 400)
+                        return
+                    except (OSError, EOFError, zlib.error, http.client.HTTPException):
+                        prompt["full_text"] = ""
+                    if not prompt["full_text"] or fetcher.EXCLUDED_ITEM_RE.search(prompt["full_text"]):
+                        self._send_json({"ok": False, "error": "原文不可用，请补充摘要或正文"}, 422)
+                        return
+                ai_res = fetcher.summarize_item_with_llm(prompt, cfg)
                 if item_id:
                     with DATA_LOCK:
                         items = fetcher.load_items()
-                        for x in items:
-                            if x.get("id") == item_id:
-                                x["ai"] = ai_res
-                                if ai_res.get("tldr"):
-                                    x["sum"] = ai_res["tldr"]
-                                x["updated"] = int(dt.datetime.now().timestamp() * 1000)
-                                break
-                        fetcher.save_all_data(items, fetcher.load_meta(), fetcher.load_config())
+                        current = next((x for x in items if x.get("id") == item_id), None)
+                        conflict = _summary_conflict(current, item)
+                        if not conflict:
+                            current["ai"] = ai_res
+                            if ai_res.get("tldr"):
+                                current["sum"] = ai_res["tldr"]
+                            current["updated"] = int(dt.datetime.now().timestamp() * 1000)
+                            fetcher.save_all_data(items, fetcher.load_meta(), fetcher.load_config())
+                    if conflict:
+                        self._send_json({"ok": False, "error": "推理期间条目已变更，未覆盖原有内容"}, 409)
+                        return
                 self._send_json({"ok": True, "ai": ai_res})
                 return
 
@@ -525,6 +633,8 @@ class DeskHandler(SimpleHTTPRequestHandler):
                 return
 
             self._send_json({"ok": False, "error": f"未知接口: {path}"}, 404)
+        except (OSError, json.JSONDecodeError):
+            self._send_json({"ok": False, "error": "读写或网络请求失败，请检查本地文件及网络状态"}, 500)
         except Exception as e:
             self._send_json({"ok": False, "error": str(e)}, 500)
 

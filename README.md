@@ -31,6 +31,7 @@
 
 ### 方式二：GitHub Actions + GitHub Pages 零成本托管
 将整个 `信息咨询台` 目录内容推到你的 GitHub 仓库后，在仓库 `Settings → Secrets and variables → Actions` 按需添加以下 Secrets 即可每日自动抓取、精读、推送并更新网页：
+- `OPENALEX_API_KEY`（可选）。配置后使用 [OpenAlex 账户额度](https://help.openalex.org/api/authentication/)，未配置时使用匿名额度。本地可设置同名环境变量。请勿把密钥写入公开配置或查询地址。
 - `LLM_API_KEY`、`LLM_BASE_URL`（如 `https://api.deepseek.com/v1`）、`LLM_MODEL`（如 `deepseek-chat`）
 - `FEISHU_WEBHOOK` / `WECOM_WEBHOOK`
 - `SMTP_HOST`、`SMTP_PORT`、`SMTP_USER`、`SMTP_PASS`、`SMTP_TO`

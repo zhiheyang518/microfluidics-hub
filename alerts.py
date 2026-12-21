@@ -4,8 +4,10 @@ import gzip
 import html
 import json
 import re
+import socket
 import ssl
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from urllib.parse import urljoin
@@ -67,14 +69,16 @@ CAP_FIRE = r'消防|灭火|火灾防控|热失控'
 CAP_RE = rf'{CAP_AGENT}|(?:{CAP_SCENE}).{{0,40}}(?:{CAP_FIRE})|(?:{CAP_FIRE}).{{0,40}}(?:{CAP_SCENE})'
 GAS_FIRE = re.compile(r'气体(?:自动)?灭火|自动灭火装置|七氟丙烷')
 GAS_WORK = re.compile(
-    r'(?:气瓶|钢瓶|瓶组|灭火剂).{0,14}(?:检测|检验|充装|充填|年检)|(?:检测|充装).{0,10}(?:气瓶|钢瓶)'
-    r'|气体(?:自动)?灭火.{0,30}(?:施工工程|改造工程|管网施工|检测更新)|七氟丙烷.{0,16}(?:检测|检验|充装)'
+    r'(?:气瓶|钢瓶|瓶组|灭火剂|储瓶|七氟丙烷).{0,16}(?:检测|检验|充装|充填|年检|补充加压)'
+    r'|(?:检测|检验|充装|充填).{0,10}(?:气瓶|钢瓶|瓶组|储瓶)'
+    r'|气体(?:自动)?灭火.{0,30}(?:施工工程|改造工程|管网(?:施工|改造)|检测更新)'
+    r'|(?:办公楼|大楼|银行|医院|图书馆).{0,30}(?:气体灭火|钢瓶|气瓶|管网).{0,16}(?:施工|改造|工程)'
 )
 TOPICS = {
     'cap': CAP_RE,
     'mof': MOF_RE + r'|碳捕集|CCUS|二氧化碳捕集|多孔.{0,10}(?:材料|吸附|矿物|框架)|气体吸附|比表面积|微孔分析|吸附分析仪|分子筛',
-    'ps': r'聚苯乙烯微球|导电微球|导电金球|各向异性导电膜',
-    'silica': r'球形硅微粉|二氧化硅微球|硅胶微球|纳米粒度',
+    'ps': r'聚苯乙烯微球|(?<![A-Za-z])PS\s*微球|导电粒子|导电微球|导电金球|各向异性导电膜',
+    'silica': r'球形硅微粉|二氧化硅微球|硅球|硅胶微球|纳米粒度',
     'beads': r'单分散微球|微球制备|微球制造|色谱填料|纳米粒度',
 }
 
@@ -89,13 +93,16 @@ NOISE_BID_RE = re.compile(
 )
 
 
+def _gas_noise(evidence):
+    return bool(GAS_WORK.search(evidence) or (GAS_FIRE.search(evidence) and not re.search(CAP_RE, evidence, re.I)))
+
+
 def is_bid_noise(title, snippet=''):
-    """过滤医院通用临床医疗设备、环卫/森林防灭火/实训教学等非工业研发噪声公告。"""
+    """气体灭火须有具体应用证据。其他研发设备不因正文提到通用消防要求被移除。"""
     t = title or ''
     evidence = t + ' ' + (snippet or '')[:4000]
-    if GAS_FIRE.search(t) or (not CORE_TITLE_KEEP.search(t) and GAS_FIRE.search(evidence)):
-        if GAS_WORK.search(evidence) or not re.search(CAP_RE, evidence, re.I):
-            return True
+    if GAS_WORK.search(t) or ((GAS_FIRE.search(t) or not CORE_TITLE_KEEP.search(t)) and _gas_noise(evidence)):
+        return True
     if CORE_TITLE_KEEP.search(t):
         return False
     return bool(NOISE_BID_RE.search(t + ' ' + (snippet or '')[:240]))
@@ -106,6 +113,8 @@ def bid_topics(defaults, title, text):
     topics = [topic for topic in defaults if topic != 'cap']
     evidence = title + ' ' + text
     for topic, pattern in TOPICS.items():
+        if topic == 'cap' and _gas_noise(evidence):
+            continue
         if topic not in topics and re.search(pattern, evidence, re.I):
             topics.append(topic)
     return topics
@@ -113,11 +122,11 @@ def bid_topics(defaults, title, text):
 
 def is_bid_result(title, url=''):
     return bool(re.search(r'中标|中选|成交|结果(?:更正)?(?:公告|公示)|合同公告|终止|流标|废标|撤销|失败公告|取消', title or '')
-                or re.search(r'/(?:zbgg|cjgg|fbgg|htgg)/', url or ''))
+                or re.search(r'/(?:zbgg|cjgg|fbgg|htgg)/', url or '', re.I))
 
 
 def is_bid_change(title, url=''):
-    return bool(re.search(r'更正|延期|变更|澄清|补充公告|暂停', title or '') or '/gzgg/' in (url or ''))
+    return bool(re.search(r'更正|延期|变更|澄清|补充公告|暂停', title or '') or '/gzgg/' in (url or '').lower())
 
 
 def decode_page(raw, decode):
@@ -126,7 +135,7 @@ def decode_page(raw, decode):
     if raw.startswith(b'\x1f\x8b'):
         raw = gzip.decompress(raw)
     try:
-        return decode(raw)
+        return raw.decode('utf-8-sig') if decode is str else decode(raw)
     except UnicodeDecodeError:
         return raw.decode('gb18030', errors='replace')
 
@@ -165,7 +174,8 @@ def energy(get, decode, today, excluded, previous=()):
                     break
     broad_re = r'储能电站|电化学储能|储能系统|碳捕集|CCUS|全氟己酮|吸附|分子筛'
     candidates = [(u, t) for u, t in links.items()
-                  if not is_bid_noise(t) and (any(re.search(p, t, re.I) for p in TOPICS.values()) or re.search(broad_re, t, re.I))]
+                  if (GAS_FIRE.search(t) and not GAS_WORK.search(t))
+                  or (not is_bid_noise(t) and (any(re.search(p, t, re.I) for p in TOPICS.values()) or re.search(broad_re, t, re.I)))]
     candidates.sort(key=lambda x: not any(re.search(p, x[1], re.I) for p in TOPICS.values()))
     # 列表翻页后仍需复查近期项目，避免领标期限内失去跟踪。
     watch = {it['url']: it['title'] for it in previous
@@ -177,7 +187,7 @@ def energy(get, decode, today, excluded, previous=()):
             day = dt.datetime.strptime(u.split('/')[-2], '%Y%m%d').date()
         except ValueError:
             continue
-        if not 0 <= (today - day).days <= 35 or excluded.search(t) or is_bid_noise(t):
+        if not 0 <= (today - day).days <= 35 or excluded.search(t) or (is_bid_noise(t) and not GAS_FIRE.search(t)):
             continue
         try:
             text = plain(decode_page(get(u, timeout=10), decode))
@@ -188,7 +198,7 @@ def energy(get, decode, today, excluded, previous=()):
                 continue
             anchor = '招标范围' if '招标范围' in text else '采购范围'
             scope = re.split(r'投标人资格|资格要求|业绩要求', text.split(anchor, 1)[1])[0][:4000]
-            topics = [k for k, p in TOPICS.items() if re.search(p, t + ' ' + scope, re.I)]
+            topics = bid_topics([], t, scope)
             if not topics or is_bid_noise(t, scope):
                 continue
             meta = bid_dates(text)
@@ -201,7 +211,7 @@ def energy(get, decode, today, excluded, previous=()):
             if num:
                 meta['number'] = num[1]
             if re.search(r'变更公告\s*(?!\s*暂无)[^\s]|终止公告\s*[\d【]', text[:340]):
-                meta['inlineChange'] = meta['reviewChange'] = True
+                meta['inlineChange'] = True
             is_pre = '/001001/' in u or '资格预审' in t
             origin = '央企资格预审/预告' if is_pre else '央企公开招标'
             meta.update(topics=topics, primary=u, checked=today.isoformat())
@@ -217,18 +227,18 @@ def energy(get, decode, today, excluded, previous=()):
 
 
 def plan_month(text):
-    m = re.search(r'预计采购时间(?:[（(]填写到月[)）])?[：:\s]*(20\d\d)\s*[年/.-]\s*(\d{1,2})(?!\d)', text)
+    m = re.search(r'预计采购(?:时间|月份)(?:\s*[（(]填写到月[)）])?[：:\s]*(20\d\d)\s*[年/.-]\s*(\d{1,2})(?!\d)', text)
     return f'{m[1]}-{int(m[2]):02d}' if m and 1 <= int(m[2]) <= 12 else ''
 
 
 # 同一次匹配限定表头单位、金额和行内单位，避免从其他采购行借用单位。
 AMOUNT_RE = re.compile(
-    r'(?P<label>预算总?金额|总预算金额|最高(?:投标)?限价|报价总额不得超过|总?(?:中标(?:[（(]成交[）)])?|成交)总?金额)'
+    r'(?P<label>预算总?金额|总预算金额|采购预算(?:金额)?|最高(?:投标)?限价|报价总额不得超过|总?(?:中标(?:[（(]成交[）)])?|成交)总?金额)'
     r'(?:\s*[（(]如有[）)])?[：:\s为]*'
-    r'(?:[（(]?\s*(?:人民币\s*)?(?P<head>万元|元)\s*[）)]?)?'
+    r'(?:[（(]?\s*(?:人民币[：:，,\s]*)?(?P<head>亿元|万元|元)\s*[）)]?)?'
     r'[：:\s｜|]*(?P<currency>[（(]?人民币[）)]?|[￥¥])?[：:\s￥¥]*'
-    r'(?P<value>\d+(?:[,，]\d{3})*(?:\.\d+)?)(?![\d.]|[,，]\d)'
-    r'(?:\s*[（(]?\s*(?P<tail>万\s*元|万人民币|元)\s*[）)]?)?'
+    r'(?P<value>\d+(?:[,，]\d{3})*(?:\.\d+)?)(?![\d.]|[,，]\d|\s*(?:年|月|日|个|套|项|台|/\d))'
+    r'(?:\s*[（(]?\s*(?P<tail>[万亿]\s*(?:元|人民币)|元)\s*[）)]?)?'
 )
 
 
@@ -236,28 +246,79 @@ def bid_amount(text, is_result=False):
     """优先取结果总额或正文预算，避免误用代理费阶梯、分项金额和更正前的预算。"""
     choices = []
     body_start = text.find('一、项目基本情况')
+    revision = re.compile(r'(?:更正|变更|调整|修改)(前|后)|现(?:更正|变更|调整)为')
     for m in AMOUNT_RE.finditer(text):
+        lead = text[max(0, m.start() - 80):m.start()]
+        if re.search(r'原(?:公告(?:中|的|中的)?)?[：:\s]*$', lead):
+            continue
+        changes = list(revision.finditer(lead))
+        if changes and changes[-1][1] == '前':
+            continue
         label = m['label']
         award = '中标' in label or '成交' in label
         if award != is_result:
             continue
         if re.match(r'\s*(?:[（(]含[)）])?\s*(?:以下|以上|以内|部分|[%％]|[-~～至]\s*\d)', text[m.end():]):
             continue
-        unit = '万元' if (m['tail'] or '').startswith('万') else m['tail']
+        # 未识别的量级或数字被标签拆开时，不能把前半段当作人民币元。
+        if not m['tail'] and re.match(r'\s*(?:[万亿千百]|\d{1,3}\b)', text[m.end():]):
+            continue
+        unit = m['tail'][0] + '元' if m['tail'] and m['tail'] != '元' else m['tail']
         if unit and m['head'] and unit != m['head']:
             continue
         unit = unit or m['head'] or ('元' if m['currency'] else '')
         if not unit:
             continue
         if award:
-            prefix, rank = '中标', 0 if '总' in label else 1
+            prefix = '成交' if '中标' not in label else '中标'
+            rank = 0 if '总' in label else 1
         elif '预算' in label:
             prefix = '预算'
             rank = 0 if '总' in label else (1 if m.start() >= body_start else 2)
         else:
             prefix, rank = '最高限价', 3
-        choices.append((rank, f"{prefix} {m['value']} {unit}"))
+        # 明示的修订值优先于公告概要中沿用的旧预算。
+        choices.append(((not changes, rank), f"{prefix} {m['value']} {unit}"))
     return min(choices, key=lambda pair: pair[0])[1] if choices else ''
+
+
+def intention_fields(content, title=''):
+    """横表按行配对列名和金额、月份。多项目无唯一匹配时，不借用首行预算或月份。"""
+    records = []
+    header = None
+    for row in re.findall(r'<tr\b[^>]*>(.*?)</tr\s*>', content, re.I | re.S):
+        cells = [plain(c) for c in re.findall(r'<t[dh]\b[^>]*>(.*?)</t[dh]\s*>', row, re.I | re.S)]
+        if not cells:
+            continue
+        labels = [re.sub(r'\s+', '', c) for c in cells]
+        if (not any(re.match(r'[￥¥0-9]', c) for c in cells)
+                and any(c.startswith('预计采购') and not plan_month(c) for c in labels)
+                and any('预算金额' in c or '采购预算' in c for c in labels)):
+            header = labels
+            continue
+        if not header or len(cells) != len(header):
+            continue
+        fields = list(zip(header, cells))
+        name = next((v for k, v in fields if '项目名称' in k or '标的名称' in k), '')
+        data = '；'.join(k + '：' + v for k, v in fields if k.startswith(('预计采购', '预算金额', '采购预算')))
+        month, amount = plan_month(data), bid_amount(data)
+        if (name or month or amount) and not re.match(r'^(?:合计|总计)', name or cells[0]):
+            records.append((name, month, amount))
+    if header:
+        chosen = [rec for rec in records if rec[0] and rec[0] in title] or records
+        return chosen[0][1:] if len(chosen) == 1 else ('', '')
+    # 对纵表和段落保留行边界，空预算行不能将下一行序号或年月识别成金额。
+    text = plain(re.sub(r'</(?:tr|p)\s*>', '；', content, flags=re.I))
+    sections = re.split(r'采购项目名称[：:\s]+', text)
+    if len(sections) > 2:
+        relevant = [part for part in sections[1:] if part.split('；')[0].strip() in title]
+        if len(relevant) != 1:
+            return '', ''
+        text = relevant[0]
+    elif len(re.findall(r'预计采购(?:时间|月份)', text)) > 1:
+        # 纯文本失去表格的行列边界，不能把不同采购意向拼为一条。
+        return '', ''
+    return plan_month(text), bid_amount(text)
 
 
 def bid_number(text):
@@ -302,7 +363,7 @@ CCGP_KEYWORDS = [
     ('比表面积', 2, 1, ['mof'], r'比表面积|孔隙度|微孔分析|气体吸附|\bBET\b|' + MOF_RE),
     ('碳捕集', 2, 1, ['mof'], r'碳捕集|CCUS|二氧化碳捕集|吸附.{0,10}二氧化碳'),
     ('微流控', 1, 1, ['equip'], r'微流控|微液滴|器官芯片|微通道|微反应'),
-    ('微球', 1, 1, ['beads', 'silica', 'ps'], r'微球|单分散|微胶囊|球形硅|导电粒子|色谱填料'),
+    ('微球', 1, 1, ['beads'], r'微球|单分散|微胶囊|球形硅|导电粒子|色谱填料'),
     ('纳米粒度仪', 1, 1, ['silica', 'beads'], r'纳米粒度|微球|二氧化硅|Zeta|粒径'),
 ]
 
@@ -339,24 +400,37 @@ def _search_candidate(title, snippet, must_pat):
     return not is_bid_noise(title, snippet) and re.search(must_pat, title + ' ' + snippet, re.I)
 
 
-CCGP_LINK = re.compile(r'https?://(?:[a-z0-9-]+\.)*ccgp\.gov\.cn/cggg/[\w./-]+', re.I)
+CCGP_LINK = re.compile(
+    r'https?://(?:[a-z0-9-]+\.)*ccgp\.gov\.cn/cggg/(?:[\w-]+/)*[\w-]+\.html?', re.I)
+
+
+def ccgp_url(it):
+    primary = (it.get('project') or {}).get('primary')
+    return next((u for u in (primary, it.get('url')) if ccgp_key(u)), '')
+
+
+def ccgp_key(url):
+    """将同一公告的 HTTP 与 HTTPS 链接归一化，非政采详情链接返回空字符串。"""
+    if not isinstance(url, str) or not CCGP_LINK.fullmatch(url):
+        return ''
+    return url.split('://', 1)[1].lower()
 
 
 def _ccgp_watch(previous, today, excluded):
     watch = {}
     for it in sorted(previous, key=lambda x: (x.get('project') or {}).get('checked') or ''):
         p = it.get('project') or {}
-        title, link = it.get('title') or '', it.get('url') or ''
-        if (p.get('kind', 'bid') != 'bid' or p.get('closedByNotice') or not title or not CCGP_LINK.fullmatch(link)
+        title, link = it.get('title') or '', ccgp_url(it)
+        if (p.get('kind', 'bid') != 'bid' or p.get('closedByNotice') or not title or not link
                 or is_bid_result(title, link) or is_bid_change(title, link)
-                or '采购意向' in title or excluded.search(title)):
+                or p.get('planMonth') or '采购意向' in title or excluded.search(title)):
             continue
         try:
             if dt.date.fromisoformat(p.get('deadline', '')[:10]) < today:
                 continue
         except (TypeError, ValueError):
             continue
-        watch[link] = (title, p.get('topics') or [], False, it.get('date') or today.isoformat())
+        watch[ccgp_key(link)] = (link, title, p.get('topics') or [], False, it.get('date') or today.isoformat())
         if len(watch) >= 6:
             break
     return watch
@@ -399,7 +473,7 @@ def ccgp(get, decode, today, excluded, previous=(), sleep_fn=time.sleep):
                     re.S | re.I,
                 )
                 blocks = [b for b in blocks if CCGP_LINK.fullmatch(b[0])]
-                if not blocks and '共找到' not in html_s and 'vT-srch-result-list' not in html_s:
+                if not blocks and not re.search(r'(?:共找到|共计|共)\s*0\s*条|未找到相关公告', plain(html_s)):
                     raise ValueError('未识别到检索结果')
                 run.success(len(blocks))
                 # 优先挑选非结果类（在招/磋商/更正）条目，避免单关键词吃光配额
@@ -415,8 +489,9 @@ def ccgp(get, decode, today, excluded, previous=(), sleep_fn=time.sleep):
                 for is_res, lk, title in parsed:
                     if taken >= 4:
                         break
-                    if lk not in candidates:
-                        candidates[lk] = (title, def_topics, is_res, None)
+                    key = ccgp_key(lk)
+                    if key not in candidates:
+                        candidates[key] = (lk, title, def_topics, is_res, None)
                         taken += 1
             except Exception:
                 if run.failure():
@@ -424,9 +499,9 @@ def ccgp(get, decode, today, excluded, previous=(), sleep_fn=time.sleep):
 
     # 未截标旧公告单独保留复查配额，同一链接只取一次。
     ordered = _ccgp_watch(previous, today, excluded)
-    for link, candidate in sorted(candidates.items(), key=lambda kv: kv[1][2])[:18]:
-        ordered.setdefault(link, candidate)
-    for i, (lk, (title, def_topics, is_res, original_day)) in enumerate(ordered.items()):
+    for key, candidate in sorted(candidates.items(), key=lambda kv: kv[1][3])[:18]:
+        ordered.setdefault(key, candidate)
+    for i, (lk, title, def_topics, is_res, original_day) in enumerate(ordered.values()):
         if i > 0:
             sleep_fn(1.5)
         m_day = re.search(r'/t(20\d\d)(\d\d)(\d\d)_', lk)
@@ -466,7 +541,7 @@ ZCY_KEYWORDS = [
     ('吸附', ['mof'], r'气体吸附|吸附分析|吸附材料|吸附仪|比表面积|碳捕集|微孔'),
     ('比表面积', ['mof'], r'比表面积|孔隙度|微孔分析|气体吸附|\bBET\b'),
     ('微流控', ['equip'], r'微流控|微液滴|器官芯片|微通道|微反应'),
-    ('微球', ['beads', 'silica', 'ps'], r'微球|单分散|微胶囊|球形硅|导电粒子|色谱填料'),
+    ('微球', ['beads'], r'微球|单分散|微胶囊|球形硅|导电粒子|色谱填料'),
 ]
 
 
@@ -483,7 +558,7 @@ def _zcy_http(url, payload=None, timeout=12):
     req = urllib.request.Request(url, data=data, headers=headers)
     ctx = ssl.create_default_context()
     with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
-        return json.loads(resp.read().decode('utf-8', errors='replace'))
+        return json.loads(decode_page(resp.read(), bytes.decode))
 
 
 def zcy_intentions(today, excluded, previous=(), http_fn=None, sleep_fn=time.sleep):
@@ -504,7 +579,8 @@ def zcy_intentions(today, excluded, previous=(), http_fn=None, sleep_fn=time.sle
                 12,
             )
             rows = res['result']['data']['data']
-            if not isinstance(rows, list):
+            if not isinstance(rows, list) or (rows and not any(
+                    isinstance(r, dict) and r.get('articleId') and r.get('title') for r in rows)):
                 raise ValueError('未识别到意向列表')
             run.success(len(rows))
             for row in rows:
@@ -543,7 +619,7 @@ def zcy_intentions(today, excluded, previous=(), http_fn=None, sleep_fn=time.sle
             if excluded.search(text) or is_bid_noise(title, text):
                 continue
             # 解析预计采购时间（如 2027年01月 / 2026年12月），已过期的往月意向不再当作待公告预警
-            plan_ym = plan_month(text)
+            plan_ym, amount = intention_fields(dd['content'], title)
             if plan_ym and plan_ym < cur_ym:
                 continue
             if not plan_ym and (today - dt.date.fromisoformat(day_iso)).days > 35:
@@ -552,7 +628,6 @@ def zcy_intentions(today, excluded, previous=(), http_fn=None, sleep_fn=time.sle
             if not buyer:
                 m_b = re.search(r'采购单位[：:\s]+([^\s；;，,。]{3,32})', text)
                 buyer = m_b[1].strip() if m_b else ''
-            amount = bid_amount(text)
             topics = bid_topics(def_topics, title, text[:2500])
             web_url = f"{ZCY_BASE}/site/detail?parentId=600007&articleId={urllib.parse.quote(aid)}"
             meta = dict(topics=topics, primary=web_url, checked=today.isoformat())
@@ -590,6 +665,34 @@ SERIES = {
     'ev_cibf': ('电池技术交流会','深圳国际会展中心','CIBF 国际电池技术交流会暨展览会'),
 }
 RANGE = re.compile(r'(20\d\d)年(\d{1,2})月(\d{1,2})日?(?:至|到|[-—~～])(?:(20\d\d)年)?(?:(\d{1,2})月)?(\d{1,2})日')
+
+
+def _event_origin(url):
+    # 诊断只显示来源站，不带用户信息、路径、查询参数或片段。
+    if isinstance(url, str):
+        try:
+            parts = urllib.parse.urlsplit(url)
+            if parts.scheme in ('http', 'https') and re.fullmatch(r'[a-z0-9.-]+', parts.hostname or ''):
+                return f'{parts.scheme}://{parts.hostname}/'
+        except ValueError:
+            pass
+    return ''
+
+
+def _event_fetch_error(exc):
+    # 只允许固定文案和数字状态码进入公开数据，异常原文可能包含完整请求信息。
+    if isinstance(exc, urllib.error.HTTPError) and type(exc.code) is int and 100 <= exc.code <= 599:
+        return 'HTTP 429 请求受限' if exc.code == 429 else f'HTTP {exc.code} 会展页面请求失败'
+    reason = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+    if isinstance(reason, TimeoutError):
+        return '会展页面请求超时'
+    if isinstance(reason, socket.gaierror):
+        return '会展网站域名解析失败'
+    if isinstance(reason, ssl.SSLError):
+        return '会展页面 TLS 连接失败'
+    return '会展页面网络请求失败'
+
+
 def discover(events, get, decode, today):
     logs = []
     for key,(name,venue,label) in SERIES.items():
@@ -597,13 +700,26 @@ def discover(events, get, decode, today):
         if not series:
             continue
         last = max(series,key=lambda e:e['start_date'])
-        log = dict(source='会议 · '+label,url=last['url'],count=0,status='ok')
+        log = dict(source='会议 · '+label, url=_event_origin(last.get('url')), count=0, status='ok')
         logs.append(log)
         try:
-            decoded = decode_page(get(last['url'], timeout=10), decode)
-            text = re.sub(r'\s+', '', plain(decoded))
-            if name not in text or venue not in text:
-                raise ValueError()
+            raw = get(last['url'], timeout=10)
+        except Exception as exc:
+            log.update(status='error', error=_event_fetch_error(exc))
+            continue
+        try:
+            text = re.sub(r'\s+', '', plain(decode_page(raw, decode))) if raw else ''
+        except Exception:
+            log.update(status='error', error='会展页面解压或解码失败')
+            continue
+        if not text:
+            log.update(status='error', error='会展页面正文为空')
+            continue
+        missing = [field for field, marker in (('会展名称', name), ('场馆', venue)) if marker not in text]
+        if missing:
+            log.update(status='error', error='页面缺少' + '和'.join(missing) + '标识')
+            continue
+        try:
             matches = set()
             for m in RANGE.finditer(text):
                 if venue not in text[max(0,m.start()-70):m.end()+70]:
@@ -618,13 +734,15 @@ def discover(events, get, decode, today):
                 if 0 <= (start-today).days <= 550 and 0 <= (finish-start).days <= 9:
                     matches.add((start.isoformat(),finish.isoformat()))
             log['scanned'] = len(matches)
-            if len(matches)!=1:
-                log['status']='warn'
+            if len(matches) != 1:
+                log.update(status='warn', error='场馆附近未识别到有效会期' if not matches else '匹配到多个候选会期，未更新')
                 continue
             begin,finish = matches.pop()
             if begin[:4] == last['start_date'][:4]:
                 last['dateConflict'] = (begin,finish)!=(last['start_date'],last['end_date'])
-                if not last['dateConflict']:
+                if last['dateConflict']:
+                    log.update(status='warn', error='会期与已有记录冲突，保留原日期待核实')
+                else:
                     last['checked']=today.isoformat()
             elif begin > last['end_date']:
                 events.append(dict(id=key+'_'+begin[:4],name=begin[:4]+' 年 '+label,
@@ -633,7 +751,7 @@ def discover(events, get, decode, today):
                     url=last['url'],source='主办方公开日程',checked=today.isoformat()))
                 log['count']=1
         except Exception:
-            log['status']='error'
+            log.update(status='error', error='会期解析或更新失败')
     for e in events:
         e['archived'] = e.get('end_date',e['start_date']) < today.isoformat()
     return logs

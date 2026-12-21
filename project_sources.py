@@ -1,8 +1,8 @@
 """公开项目来源。只解析列表中的公开元数据，正文不镜像。"""
 import datetime as dt
 import alerts
+from source_limits import SourceLimits, SourcePaused
 import email.utils
-import gzip
 import html
 import re
 import urllib.parse as url
@@ -54,9 +54,7 @@ def active_date(iso, today, days=365):
         return False
 
 def unpack(raw):
-    if raw.startswith(b'\x1f\x8b'):
-        raw=gzip.decompress(raw)
-    return raw.decode('utf-8-sig')
+    return alerts.decode_page(raw, str)
 
 def listing(raw, source, today):
     name, home, kind, path_pattern = source
@@ -136,7 +134,8 @@ def make_item(record,stable_id,now,extra=None):
                 ai={'title_zh':title,'card_summary':note,'abstract_zh':body or note,'model':'公开来源摘要'},
                 project=meta,created=stamp,updated=stamp)
 
-def collect(get,stable_id,excluded,previous=()):
+def collect(get,stable_id,excluded,previous=(),limits=None):
+    limits = limits or SourceLimits()
     now=dt.datetime.now(CN)
     today=now.date()
     items,logs=[],[]
@@ -144,7 +143,7 @@ def collect(get,stable_id,excluded,previous=()):
     def collect_one(name,link,parser):
         log={'source':'项目追踪 · '+name,'url':link,'status':'ok','count':0}
         try:
-            scanned,rows=parser(get(link,timeout=14))
+            scanned,rows=parser(limits.call(get,link,timeout=14))
             log['scanned']=scanned
             for record in rows:
                 key=re.sub(r'\W+','',record[1]).lower()
@@ -155,31 +154,28 @@ def collect(get,stable_id,excluded,previous=()):
                 seen.add(key)
                 items.append(make_item(record,stable_id,now))
                 log['count']+=1
+        except SourcePaused as exc:
+            log.update(status='warn', error=str(exc))
         except Exception as exc:
             log['status']='error'
             log['error']='请求失败，稍后再试' if isinstance(exc,OSError) else '列表格式或日期异常'
             if getattr(exc,'code',None):
                 log['error']='高校地域限制（483，国内网络可同步）' if exc.code==483 else ('请求未成功（%s）'%exc.code)
         logs.append(log)
-    hits, log = alerts.energy(get, unpack, today, excluded, previous)
-    logs.append(log)
-    for record, meta in hits:
-        items.append(make_item(record, stable_id, now, meta))
-        seen.add(re.sub(r'\W+', '', record[1]).lower())
-    ccgp_hits, ccgp_log = alerts.ccgp(get, unpack, today, excluded, previous)
-    logs.append(ccgp_log)
-    for record, meta in ccgp_hits:
-        key = re.sub(r'\W+', '', record[1]).lower()
-        if key not in seen:
+    # 核验源按公告链接去重。同题重招、不同批次的采购意向须各自保留。
+    verified = set()
+    def add_verified(hits, log):
+        logs.append(log)
+        for record, meta in hits:
+            key = alerts.ccgp_key(record[3]) or record[3]
+            if key in verified:
+                continue
+            verified.add(key)
+            seen.add(re.sub(r'\W+', '', record[1]).lower())
             items.append(make_item(record, stable_id, now, meta))
-            seen.add(key)
-    zcy_hits, zcy_log = alerts.zcy_intentions(today, excluded, previous)
-    logs.append(zcy_log)
-    for record, meta in zcy_hits:
-        key = re.sub(r'\W+', '', record[1]).lower()
-        if key not in seen:
-            items.append(make_item(record, stable_id, now, meta))
-            seen.add(key)
+    add_verified(*alerts.energy(get, unpack, today, excluded, previous))
+    add_verified(*alerts.ccgp(get, unpack, today, excluded, previous))
+    add_verified(*alerts.zcy_intentions(today, excluded, previous))
     for source in LISTS:
         collect_one(source[0],source[1],lambda raw:listing(raw,source,today))
     for kind,q in [('industry',term) for term in NEWS]+EXTRA_NEWS:

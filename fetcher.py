@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import project_sources
 import alerts
+from source_limits import SourceLimits, SourcePaused
 import functools
 import concurrent.futures
 from contextlib import nullcontext
@@ -21,6 +22,7 @@ import html
 import json
 import os
 import re
+import secrets
 import smtplib
 import ssl
 import sys
@@ -155,7 +157,10 @@ def http_get(url: str, timeout: int = 15, headers: dict | None = None) -> bytes:
     }
     if headers:
         req_headers.update(headers)
+    auth = req_headers.pop("Authorization", None)
     req = urllib.request.Request(url, headers=req_headers)
+    if auth:
+        req.add_unredirected_header("Authorization", auth)
     ctx = ssl.create_default_context()
     with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
         return resp.read()
@@ -165,6 +170,11 @@ def http_get_json(url: str, timeout: int = 15, headers: dict | None = None) -> A
     h = {"Accept": "application/json"}
     if headers:
         h.update(headers)
+    if url.startswith(("https://api.openalex.org/works?", "https://api.openalex.org/works/https://doi.org/",
+                       "https://api.openalex.org/authors?")):
+        key = os.getenv("OPENALEX_API_KEY", "").strip()
+        if key:
+            h["Authorization"] = "Bearer " + key
     raw = http_get(url, timeout=timeout, headers=h)
     return json.loads(raw.decode("utf-8", errors="replace"))
 
@@ -270,6 +280,84 @@ def normalize_chem_and_latex(text: str) -> str:
     return s
 
 
+_NATURE_NOTICE_RE = re.compile(
+    r"(?:Thank you for visiting nature\.com\.?|You are using a browser version with limited support for CSS\.?)"
+    r"|(?:For\s+)?the best experience,?\s*we recommend you use a more up to date browser"
+    r"(?:\s*\(or turn off compatibility mode in\s*Internet Explorer\))?\.?"
+    r"|(?:Internet Explorer\)\.\s*)?In the meantime,?\s*to ensure continued support,?\s*"
+    r"we are displaying the site without styles(?:\s+and JavaScript)?\.?"
+    r"|(?:\*{2})?(?:为(?:了)?获得最佳体验(?:\*{2})?[，,]\s*)?(?:我们)?建议您使用更新(?:版本)?的浏览器"
+    r"(?:[（(]或关闭\s*Internet Explorer\s*中的兼容模式[）)])?[。. ]?"
+    r"|(?:与此)?同时[，,]\s*为了确保持续的支持[，,]\s*我们[^。！？\n]{0,60}?网站"
+    r"(?:没有[^。！？\n]{0,50}?的风格)?[。，, ]?", re.I,
+)
+_MARKUP_RE = re.compile(
+    r"<!--.*?-->|<(script|style|noscript|iframe)\b[^>]*>.*?</\1\s*>"
+    r"|</?(?P<block>p|br|li|div|h[1-6]|section|article|tr|blockquote)(?:\s[^<>]*)?/?>"
+    r"|</?(?:[a-z][a-z0-9:.-]+|[abisu])(?:\s[^<>]*)?/?>", re.I | re.S,
+)
+_MATH_RE = re.compile(r"\$\$[^$]+\$\$|\$[^$\n]+\$|\\\(.*?\\\)|\\\[.*?\\\]", re.S)
+
+
+_READER_TAIL_RE = re.compile(
+    r"(?:Access Nature and \d+ other Nature Portfolio journals|Get Nature\+, our best-value"
+    r"|访问\s*Nature\s*和其他\s*\d+\s*种自然组合期刊|获取\s*Nature\+[，,]\s*我们最有价值"
+    r"|(?:Enjoying our latest content\?|喜欢我们的最新内容吗？)\s*(?:Log in or create an account|登录或创建帐户)"
+    r"|特别声明[：:]本文转载仅仅是出于传播信息的需要"
+    r"|(?:^|\n)\s*\.jie-con\s+\.jie-one\b[^{}]{0,120}\{)", re.I,
+)
+
+
+def clean_reader_text(text: str) -> str:
+    """清理网页噪声，保留段落、公式及不确定信息的核对标记。"""
+    s = (text or "").replace("\r\n", "\n").replace("\r", "\n").strip()
+    if not s:
+        return ""
+    for _ in range(3):
+        decoded = html.unescape(s)
+        if decoded == s:
+            break
+        s = decoded
+    s = re.sub(r"[\x00-\x08\x0b-\x0c\x0e-\x1f\u200b\ufeff]", "", s)
+    s = _READER_TAIL_RE.split(s, maxsplit=1)[0]
+
+    def strip_html(v: str) -> str:
+        v = re.sub(r"<(su[bp])>([0-9+\-=]+)</\1>", lambda m: m[2].translate(
+            _SUP_MAP if m[1].lower() == "sup" else _SUB_MAP), v, flags=re.I)
+        return _MARKUP_RE.sub(lambda m: "\n\n" if m["block"] else "", v)
+    if "<" in s:
+        # 脚本可以包含美元符号，先剔除，避免误识别成公式。
+        s = re.sub(r"<(script|style|noscript|iframe)\b[^>]*>.*?</\1\s*>", "", s, flags=re.I | re.S)
+        s = "".join(part if idx % 2 else strip_html(part)
+                    for idx, part in enumerate(re.split(f"({_MATH_RE.pattern})", s, flags=re.S)))
+    s = re.sub(r"[ \t\u00a0]+", " ", s)
+    s = _NATURE_NOTICE_RE.sub("", s)
+    # 抽取网页时留下的推荐列表和公共导航不是文章正文。
+    s = re.sub(r"(?:\n\n- [^\n]{4,230}20\d\d-\d\d-\d\d){2,}\s*$", "", s)
+    if "财政部唯一指定政府采购信息网络发布媒体" in s:
+        s = re.sub(r"^.{0,900}?财政部唯一指定政府采购信息网络发布媒体.{0,750}?【\s*打印\s*】\s*", "", s, count=1, flags=re.S)
+        s = re.sub(r"(?:相关公告\s*)?主办单位[：:]\s*中华人民共和国财政部国库司.*$", "", s, flags=re.S)
+    s = re.sub(r"(?<=\d)\ufffdC(?=\d)|(?<=fL)\ufffdC(?=nL)", "–", s)
+    s = s.replace("\ufffd", "〔缺字〕").replace("・", "·")
+    s = re.sub(r" *\n *", "\n", s.strip())
+    return to_simplified_zh(re.sub(r"\n{3,}", "\n\n", s))
+
+
+def _reader_body(text: str) -> str:
+    """去除题录头，避免把作者、出版日期或卷期号编入摘要。"""
+    body = clean_reader_text(text)
+    if re.match(r"^Publication date:.*?Source:", body, re.I | re.S):
+        parts = re.split(r"(?:^|\n)\s*Abstract\s*[:：]?\s*", body, maxsplit=1, flags=re.I)
+        return parts[-1] if len(parts) == 2 else ""
+    body = re.sub(r"^Micromachines\s+doi[:：]\s*\S+\s+Authors?[:：]\s*[^\n]+\n+",
+                  "", body, flags=re.I)
+    body = re.sub(r"^(?:Micromachines|微型机器)\s+doi[:：]\s*\S+\s+(?:作者|Authors?)[:：]\s*"
+                  r"(?:[^\s，。]{1,35}\s+){1,40}?(?=[\u3400-\u9fff]{4}|Abstract\b|This\b|We\b|The\b)",
+                  "", body, flags=re.I)
+    body = re.sub(r"^(?:[^\n]{1,25}发自\s*凹非寺\s*)?量子位\s*\|\s*公众号\s*QbitAI\s*", "", body, flags=re.I)
+    return body.strip().lstrip("。").strip()
+
+
 def clean_text(s: str) -> str:
     if not s:
         return ""
@@ -331,44 +419,73 @@ def _google_translate_chunk(text: str, timeout: int = 12) -> str:
     return ""
 
 
-def translate_en_to_zh(text: str, max_chars: int = 2200) -> str:
-    s = (text or "").strip()[:max_chars]
+def _foreign_prose(text: str) -> bool:
+    """保留术语和型号，识别短英文题目、日文段落及未翻译的英文正文。"""
+    if not text:
+        return False
+    if re.search(r"[\u3041-\u3096]{2,}", text):
+        return True
+    words = _MATH_RE.sub("", text)
+    if is_mostly_english(words):
+        return True
+    return bool(not re.search(r"[\u3400-\u9fff]", words) and re.search(r"[a-zA-Z]{3,}", words))
+
+
+def _translation_chunks(protected: str, size: int = 1450):
+    """按段落、句号、空格依次断开。个别超长句也要继续处理剩余部分。"""
+    while len(protected) > size:
+        end = protected.rfind("\n", 0, size)
+        if end < size // 2:
+            end = max((m.end() for m in re.finditer(r"[.!?]\s", protected[:size])), default=0)
+        if end < size // 2:
+            end = protected.rfind(" ", 0, size)
+        if end < size // 2:
+            end = size
+            for slot in re.finditer(r"XMATH\d+X", protected[:size + 25]):
+                if slot.start() < end < slot.end():
+                    end = slot.start()
+                    break
+        yield protected[:end].strip()
+        protected = protected[end:].strip()
+    if protected:
+        yield protected
+
+
+def translate_en_to_zh(text: str, max_chars: int | None = None) -> str:
+    """正文全量分段翻译。任何分段失败均保留原文另供核对，中文栏等下次重试。"""
+    s = clean_reader_text(text)
     if not s:
         return ""
-    if not is_mostly_english(s):
+    if not _foreign_prose(s):
         return to_simplified_zh(s)
+    if max_chars and len(s) > max_chars:
+        stops = [m.end() for m in re.finditer(r"[.!?](?=\s)", s[:max_chars])]
+        if stops:
+            s = s[:stops[-1]]
     math_slots: list[str] = []
-    def _save_math(m: re.Match) -> str:
-        idx = len(math_slots)
+
+    def save_math(m: re.Match) -> str:
         math_slots.append(m.group(0))
-        return f"XMATH{idx}X"
-    protected = re.sub(r"\$\$[^$]+\$\$|\$[^$\n]{1,260}\$|\\\([^)\n]{1,260}\\\)", _save_math, s)
+        return f"XMATH{len(math_slots) - 1}X"
 
-    chunks: list[str] = []
-    cur = ""
-    for part in re.split(r"(?<=[.!?。！？])\s+|\n+", protected):
-        if not part.strip():
-            continue
-        if len(cur) + len(part) + 1 <= 1500:
-            cur = f"{cur} {part}".strip()
-        else:
-            if cur:
-                chunks.append(cur)
-            cur = part[:1500]
-    if cur:
-        chunks.append(cur)
-
+    protected = _MATH_RE.sub(save_math, s)
     out = []
-    for ch in chunks:
+    for chunk in _translation_chunks(protected):
+        if not _foreign_prose(re.sub(r"XMATH\d+X", "", chunk)):
+            out.append(chunk)
+            continue
         try:
-            tr = _google_translate_chunk(ch, timeout=12)
-            out.append(tr or ch)
+            translated = _google_translate_chunk(chunk, timeout=12)
         except Exception:
-            out.append(ch)
+            return ""
+        if not translated or _foreign_prose(re.sub(r"XMATH\s*\d+\s*X", "", translated, flags=re.I)):
+            return ""
+        out.append(translated)
     joined = "\n\n".join(out).strip()
-    for idx, orig_math in enumerate(math_slots):
-        joined = re.sub(rf"\s*XMATH\s*{idx}\s*X\s*", lambda _m, v=orig_math: f" {v} ", joined, flags=re.I)
-    joined = re.sub(r"[ \t]{2,}", " ", joined)
+    for idx, formula in enumerate(math_slots):
+        joined, n = re.subn(rf"XMATH\s*{idx}\s*X", lambda _m: formula, joined, flags=re.I)
+        if n != 1:
+            return ""
     return normalize_chem_and_latex(to_simplified_zh(joined))
 
 
@@ -421,113 +538,190 @@ def highlight_key_points(text: str, max_bold: int = 5) -> str:
     return res
 
 
-def _build_local_zh_summary(item: dict) -> dict:
-    """无需大模型 API Key，自动完成简体中文翻译、公式清洗、结构化要点及带重点标粗的卡片摘要。"""
-    title = to_simplified_zh(item.get("title", ""))
-    item["title"] = title
-    if item.get("src"):
-        item["src"] = to_simplified_zh(item["src"])
-    if item.get("sum"):
-        item["sum"] = to_simplified_zh(item["sum"])
-    col = item.get("col", "paper")
-    raw_body = item.get("full_text") or item.get("sum") or ""
-    body = clean_article_paragraphs(raw_body, title) or raw_body
-    body = normalize_chem_and_latex(to_simplified_zh(body))
-    if item.get("full_text") and len(body) >= 40:
-        item["full_text"] = body
-    p = item.get("paper") or {}
+_TITLE_PENDING = "题名待译，请查阅原文"
+_BODY_PENDING = "暂时未能取得中文摘要，请查阅原文。"
+_CITATION_ONLY = "仅收录题录，摘要和结论请核对原文。"
+_READER_NOISE_RE = re.compile(
+    r"^(?:为(?:了)?获得最佳体验|访问\s*Nature\s*和其他|(?:微型机器|Micromachines)\s*doi"
+    r"|(?:.{0,25}发自\s*凹非寺\s*)?量子位\s*\|\s*公众号|聚焦“.+”，来自|Publication date:)"
+    r"|Internet Explorer|喜欢我们的最新内容吗|\.jie-con\b|登录或创建帐户|MYMEMORY WARNING"
+    r"|\x60{3}|├──|└──", re.I,
+)
+
+
+def _reader_sentences(body: str) -> list[str]:
+    parts = re.split(r"(?<=[。！？])\s*|\n+", body)
+    return [s for s in map(str.strip, parts) if len(s) >= 10
+            if not _READER_NOISE_RE.search(s) and not _foreign_prose(s)
+            and not re.search(r"https?://|〔缺字〕", s)
+            and not re.match(r"^(?:作者|来源|发布时间|点击|原题|本文来自|编辑|记者|责任编辑)[：: ]", s)]
+
+
+def _short_summary(sentences: list[str], fallback: str) -> str:
+    """优先用完整首句，避免截断数值、单位和公式。"""
+    for s in sentences:
+        if len(s) <= 175 and re.search(r"[。！？][”’）】]?$", s):
+            return s
+    for s in sentences:
+        if len(s) <= 175 and not s.endswith(("…", "...", "、", "，", "：", "；")):
+            return s
+    return fallback
+
+
+def _extract_reading_points(ai: dict, sentences: list[str]) -> None:
+    """只摘录有明确语义提示的完整句，避免直接把末句当作研究结果。"""
+    patterns = {
+        "problem": r"受限于|局限|问题|瓶颈|仍然|挑战|难以|困难|缺乏|低效|不足",
+        "method": r"我们(?:在此)?提出|采用|构建了|开发了|设计了|引入了|制备了|利用了|本文综述|通过.{2,60}研究",
+        "result": r"结果(?:显示|表明)|研究发现|实验显示|测试表明|降低了|提高了|达到|提升了|降至|增至|测得|验证了",
+    }
+    used = set()
+    for key, pattern in patterns.items():
+        for s in sentences:
+            if s in used or len(s) > 225 or not s.endswith(("。", "！", "？")):
+                continue
+            if re.search(pattern, s):
+                ai[key] = s
+                used.add(s)
+                break
+
+
+def _reader_field(text: str) -> str:
+    text = clean_reader_text(text).replace("**", "").strip()
+    return "" if _foreign_prose(text) or _READER_NOISE_RE.search(text) else text
+
+
+def normalize_reader_ai(item: dict) -> dict:
+    """离线清理旧译文。只返回新字典，不改原文、手工标注或输入对象。"""
     ai = copy.deepcopy(item.get("ai") or {})
+    # 限定在原文明确涉及模型的语境中，避免误改其他学科的学位和电气术语。
+    original = (item.get("title") or "") + " " + (item.get("full_text") or "")
+    llm = bool(re.search(r"\bLLMs?\b|large language models?", original, re.I))
+    neural = bool(re.search(r"diffusion transformer|transformer[- ]based|neural network|attention mechanism", original, re.I))
+    for key in ("title_zh", "abstract_zh", "tldr", "card_summary", "problem", "method", "result", "insight"):
+        value = ai.get(key)
+        if not isinstance(value, str):
+            continue
+        if llm:
+            value = value.replace("法学硕士", "大语言模型").replace("多模式", "多模态")
+        if neural and not re.search(r"voltage|inductor|impedance|amplifier", original, re.I):
+            value = value.replace("变压器", "Transformer 模型")
+        value = re.sub(r"^.{0,200}?查看 PDF\s*(?:HTML[（(]实验[）)])?\s*摘要[：:]\s*", "", value)
+        value = re.sub(r"\\(?:emph|textit)\{([^{}]*)\}", r"\1", value)
+        ai[key] = value.replace("该存储库", "该代码库").replace("代理线束", "智能体运行框架")
+    title = _reader_field(ai.get("title_zh")) or _reader_field(item.get("title"))
+    if item.get("title") == "Async Attention" and (not title or title == _TITLE_PENDING):
+        title = "异步注意力"
+    ai["title_zh"] = title or _TITLE_PENDING
+    body = _reader_body(ai.get("abstract_zh"))
+    if not body or _foreign_prose(body):
+        raw = _reader_body(item.get("full_text") or item.get("sum"))
+        body = _BODY_PENDING if _foreign_prose(raw) else (raw or _CITATION_ONLY)
+    # 原始外文标题、专利著录、参考文献保留在来源文本中，不重复铺在中文正文前面。
+    paragraphs = [p for p in body.split("\n\n") if not re.match(
+        r"(?:《[A-Za-z][^》]*》[：:]\s*[A-Za-z]|【字体[：:]|申请人/专利权人[：:]|"
+        r"来源[：:]\s*[A-Za-z]|\|\s*(?:论文标题|期刊)[：:]|Disclaimer:|Translated from )", p)]
+    cleaned = "\n\n".join(p for p in paragraphs if not (
+        len(re.findall(r"[a-zA-Z]{3,}", p)) >= 7 and not re.search(r"[\u3400-\u9fff]", p)))
+    if cleaned and re.search(r"[\u3400-\u9fff]", cleaned):
+        body = cleaned
+    # 只合并紧邻的重复正文段，不丢失表格中数值相同的行。
+    unique = []
+    for para in body.split("\n\n"):
+        if unique and len(para) > 50 and para == unique[-1]:
+            continue
+        unique.append(para)
+    body = "\n\n".join(unique)
+    project = item.get("project") or {}
+    if project.get("kind") == "patent" and body.endswith(("；", "，", "、")):
+        abstract = body.split("\n\n", 1)[0]
+        if len(abstract) >= 60 and abstract.endswith("。"):
+            body = abstract
+    if project.get("kind") == "bid" and "公告概要" in body:
+        body = re.sub(r"(?<!\n)\s+(?=(?:[一二三四五六七八九十]+、|项目概况|采购需求[：:]|预算金额[：:]|最高限价[（：:]|相关附件[：:]))", "\n\n", body)
+        body = re.sub(r"(\d+)\.0{2,6}(?=\s*万?元)", r"\1", body)
+        body = re.sub(r"(最高限价[：:]\s*)(\d)\s+(\d{2}万)\s*元", r"\1\2\3元", body)
+    ai["abstract_zh"] = normalize_chem_and_latex(body.replace("高throughput", "高通量"))
 
-    # 清理 ScienceDirect RSS 的纯元数据说明
-    if body.startswith("Publication date:") and "Source:" in body:
-        m_au = re.search(r"Author\(s\):\s*(.+)$", body)
-        au_txt = m_au.group(1).strip() if m_au else p.get("authors", "")
-        if au_txt and not p.get("authors"):
-            p["authors"] = au_txt
-        body = f"该论文近期在线发表于《{p.get('journal') or item.get('src', '国际期刊')}》（{p.get('year') or item.get('date','')[:4]}年），作者包括 {au_txt or '详见原文'}。点击右上角原文链接可查阅全文细节。"
-
-    # 清理 MDPI (Micromachines 等) RSS 自带的卷期号与 doi/Authors 前缀，避免影响中文标题和摘要可读性
-    title_for_tr = re.sub(r"^Micromachines,\s*Vol\.\s*\d+,\s*Pages\s*\d+:\s*", "", title, flags=re.I).strip()
-    body = re.sub(r"^Micromachines\s+doi:\s*\S+\s+Authors:\s*[^\n]{3,240}?\s+(?=Abstract\b|In\b|The\b|This\b|A\b|An\b|We\b|Here\b|Recent\b|Micro)", "", body, flags=re.I).strip()
-
-    if not ai.get("title_zh") or is_mostly_english(ai.get("title_zh", "")):
-        ai["title_zh"] = translate_en_to_zh(title_for_tr, max_chars=400) if is_mostly_english(title_for_tr) else title_for_tr
-    ai["title_zh"] = normalize_chem_and_latex(to_simplified_zh(ai["title_zh"]))
-
-    tr_limit = 4200 if col in ("company", "industry", "ai", "funding", "patent") else 2200
-    cur_abs = ai.get("abstract_zh") or ""
-    need_tr = (
-        not cur_abs
-        or is_mostly_english(cur_abs)
-        or (not is_mostly_english(body) and len(body) > len(cur_abs) * 1.8 and len(cur_abs) < 400)
-        or (is_mostly_english(body) and len(body) >= 240 and len(cur_abs) < 80)
-    )
-    if need_tr:
-        if is_mostly_english(body):
-            ai["abstract_zh"] = translate_en_to_zh(body, max_chars=tr_limit)
+    # 清除历史版本按位置拼接的结论。专业人员补充的独立说明照原意保留。
+    stock = (ai.get("insight") or "").endswith("建议结合原文方法细节与实验指标评估借鉴价值。")
+    for key in ("problem", "method", "result", "insight"):
+        field = "" if stock else _reader_field(ai.get(key))
+        if field:
+            ai[key] = field
         else:
-            ai["abstract_zh"] = body
-    else:
-        cleaned_abs = clean_article_paragraphs(cur_abs, ai.get("title_zh") or title) or cur_abs
-        ai["abstract_zh"] = normalize_chem_and_latex(to_simplified_zh(cleaned_abs))
+            ai.pop(key, None)
 
-    zh_body = ai.get("abstract_zh") or ""
-    tk_zh = norm_key(ai.get("title_zh") or title)[:28]
-    sents = [
-        s for s in _split_zh_sentences(zh_body)
-        if len(s) >= 22
-        and not ReadableHTMLParser.NOISE_RE.search(s)
-        and not ReadableHTMLParser.DATELINE_RE.match(s)
-        and not re.match(r"^(?:作者|来源|发布时间|点击|原题|本文来自|编辑|记者|责任编辑|\d{4}年|\d{4}-)", s, re.I)
-        and (not tk_zh or norm_key(s)[:28] != tk_zh)
-    ]
+    def usable_preview(key: str) -> str:
+        field = _reader_field(ai.get(key))
+        if field in (_BODY_PENDING, _CITATION_ONLY) or field.endswith(("…", "...")):
+            return ""
+        if len(field) > 75 and not field.endswith(("。", "！", "？", "”", "）")):
+            if item.get("col") in ("paper", "topic", "ai", "patent") or field[-1] in "；：，":
+                return ""
+        return field
 
-    if len(sents) >= 2:
-        if col in ("company", "ai", "industry", "funding", "patent") and len(sents) >= 3:
-            def _sig_score(idx_s: tuple[int, str]) -> tuple[int, int]:
-                idx, sent = idx_s
-                hits = len(_KEY_HIGHLIGHT_RE.findall(sent))
-                boost = 2 if re.search(r"发布|入选|推出|突破|核心优势|升级|获批|融资|实现|搭载|构建|首款", sent) else 0
-                ceremony_pen = -3 if re.search(r"启幕|闭幕|致辞|圆满落幕|共话|汇聚.*代表|记者获悉", sent) else 0
-                return (hits * 3 + boost + ceremony_pen, -idx)
-            top_idx = sorted(
-                [i for i, _ in sorted(enumerate(sents[:10]), key=_sig_score, reverse=True)[:2]]
-            )
-            pick = " ".join(sents[i] for i in top_idx)
-        elif col in ("paper", "topic"):
-            pick = f"{sents[0]} {sents[-1]}" if len(sents[0]) < 95 else sents[0]
-        else:
-            pick = f"{sents[0]} {sents[1]}"
-        clean_pick = latex_to_unicode(to_simplified_zh(pick))
-        ai["tldr"] = clean_pick[:165].rstrip("，、 ") + ("…" if len(clean_pick) > 165 else "")
-    elif sents:
-        ai["tldr"] = latex_to_unicode(to_simplified_zh(sents[0]))[:160]
-    elif not ai.get("tldr") or is_mostly_english(ai.get("tldr", "")):
-        ai["tldr"] = to_simplified_zh(f"聚焦“{ai['title_zh']}”，来自 {p.get('journal') or item.get('src', '')}。")
+    preview = usable_preview("card_summary")
+    tldr = usable_preview("tldr")
+    if stock or not preview and not tldr:
+        sentences = _reader_sentences(body)
+        if stock and item.get("col") in ("paper", "topic"):
+            _extract_reading_points(ai, sentences)
+        if not preview and not tldr:
+            preview = _short_summary(sentences, body if len(body) <= 180 else ai["title_zh"])
+    ai["tldr"] = tldr or preview
+    ai["card_summary"] = preview or tldr
+    if project.get("kind") == "bid" and not re.search(r"更正|变更|延期|澄清|撤销|终止|流标|废标|作废", ai["title_zh"]):
+        fields = []
+        if project.get("buyer"):
+            fields.append("采购单位：" + project["buyer"])
+        amount = str(project.get("amount") or "")
+        if amount:
+            amount = re.sub(r"(\d+\.\d*?)0+(?=\s*万?元)", r"\1", amount)
+            fields.append(re.sub(r"\.(?=\s*万?元)", "", amount))
+        result = bool(re.search(r"中标|成交|结果公告|结果公示", ai["title_zh"]))
+        if result and project.get("supplier"):
+            fields.append("供应商：" + project["supplier"])
+        if not result:
+            for k, label in (("planMonth", "预计采购"), ("fileEnd", "领标截止"), ("deadline", "投标截止")):
+                if project.get(k):
+                    fields.append(label + "：" + str(project[k]))
+        if fields and (amount or len(fields) > 1):
+            if len(fields) == 1 and result:
+                fields.append("采购结果请以原公告为准")
+            ai["card_summary"] = ai["tldr"] = "。".join(fields) + "。"
+    return ai
 
-    tldr_src = ai["tldr"]
-    if len(tldr_src) > 138:
-        cut = tldr_src[:138]
-        last_end = max(cut.rfind("。"), cut.rfind("！"), cut.rfind("？"))
-        tldr_src = cut[: last_end + 1] if last_end >= 52 else (cut.rstrip("，、；： ") + "…")
-    ai["card_summary"] = highlight_key_points(tldr_src, max_bold=5)
 
-    # 论文类保留四维精读结构（支持前端 KaTeX 渲染公式）；资讯新闻类保持简洁核心摘要
-    if col in ("paper", "topic") and len(sents) >= 3:
-        ai["problem"] = normalize_chem_and_latex(to_simplified_zh(sents[0]))
-        mid = sents[1 : max(2, len(sents) - 1)]
-        ai["method"] = normalize_chem_and_latex(to_simplified_zh(" ".join(mid[:2])))
-        ai["result"] = normalize_chem_and_latex(to_simplified_zh(sents[-1]))
-        kws = _heuristic_extract_methods(f"{title} {body}")
-        ai["insight"] = f"涉及方向：{kws}。建议结合原文方法细节与实验指标评估借鉴价值。"
-        ai["model"] = ai.get("model") or "自动中文编译"
-        ai["generated_at"] = ai.get("generated_at") or dt.datetime.now().isoformat(timespec="seconds")
-    else:
-        for k in ("problem", "method", "result", "insight"):
-            if ai.get("model") in (None, "", "自动中文编译"):
-                ai.pop(k, None)
-        ai["model"] = ai.get("model") or "自动中文编译"
+def needs_zh(item: dict) -> bool:
+    ai = item.get("ai") or {}
+    for key in ("title_zh", "abstract_zh", "card_summary"):
+        value = ai.get(key)
+        if not value or value in (_TITLE_PENDING, _BODY_PENDING) or _foreign_prose(value):
+            return True
+    return False
 
+
+def _build_local_zh_summary(item: dict) -> dict:
+    """中文栏只写入可用译文。保留原文供核对，服务失败后下次抓取会自动重试。"""
+    ai = copy.deepcopy(item.get("ai") or {})
+    title = clean_reader_text(item.get("title"))
+    title = re.sub(r"^Micromachines,\s*Vol\.\s*\d+,\s*Pages\s*\d+:\s*", "", title, flags=re.I)
+    if not _reader_field(ai.get("title_zh")) or ai["title_zh"] == _TITLE_PENDING:
+        ai["title_zh"] = translate_en_to_zh(title) or _TITLE_PENDING
+    body = _reader_body(item.get("full_text") or item.get("sum"))
+    cur_abs = _reader_body(ai.get("abstract_zh"))
+    if (not cur_abs or _foreign_prose(cur_abs) or cur_abs in (_BODY_PENDING, _CITATION_ONLY)
+            or not _foreign_prose(body) and len(body) > len(cur_abs) * 1.8 and len(cur_abs) < 400):
+        updated = translate_en_to_zh(body) if body else _CITATION_ONLY
+        ai["abstract_zh"] = updated or _BODY_PENDING
+        if updated and updated != cur_abs:
+            ai.pop("tldr", None)
+            ai.pop("card_summary", None)
+    ai = normalize_reader_ai({**item, "ai": ai})
+    if item.get("col") in ("paper", "topic") and not any(ai.get(k) for k in ("problem", "method", "result")):
+        _extract_reading_points(ai, _reader_sentences(ai["abstract_zh"]))
+    ai["model"] = ai.get("model") or "自动中文编译"
     return ai
 
 
@@ -639,18 +833,17 @@ def _distill_fact_clause(it: dict, max_len: int = 112) -> str:
 
 
 def _pack_ref(it: dict) -> dict:
-    ai = it.get("ai") or {}
     return {
         "id": it.get("id", ""),
         "col": it.get("col", ""),
         "date": it.get("date", ""),
         "src": it.get("src", ""),
-        "label": _short_topic(ai.get("title_zh") or it.get("title") or "", 20),
+        "label": _reader_headline(it),
     }
 
 
 def build_executive_briefing(items: list[dict], cfg: dict, use_llm: bool = False) -> dict:
-    """生成主编级结构化早报与每日简报（拒绝报菜名模板，直接提炼事实、指标、趋势判断与可执行建议）。"""
+    """整理可回查的专题资料，保留可选的在线简报。"""
     today = today_str()
 
     def top_by_col(cols: tuple[str, ...], n: int = 5, min_score: int = 4) -> list[dict]:
@@ -745,197 +938,71 @@ def build_executive_briefing(items: list[dict], cfg: dict, use_llm: bool = False
         except Exception:
             pass
 
-    # ===== 零 API Key 本地事实提炼 + 洞察综合引擎（干净、凝练、无半截断词） =====
-    def make_pt(lead: str, text: str, ref_items: list[dict]) -> dict:
-        clean_t = re.sub(r"。([；，])", r"\1", text)
-        clean_t = re.sub(r"([。！？])。+", r"\1", clean_t)
-        return {
-            "lead": lead,
-            "text": highlight_key_points(clean_t, max_bold=5),
-            "refs": [_pack_ref(x) for x in ref_items if x][:2],
-        }
-
-    # --- Section 1: 本期 3 个关键变化 ---
-    sig_pts: list[dict] = []
-    # 1) 硬件/工艺/原位监测（严格排除融资类与泛综述）
-    hw_items = [
-        x for x in top_co
-        if not re.search(r"融资|A轮|B轮|IPO|上市|投资方|综述|回顾", (x.get("ai") or {}).get("title_zh", "") + x.get("title", ""), re.I)
-        and re.search(r"玻璃基|微球|光散射|通量|克隆|液滴|芯片|在线", (x.get("ai") or {}).get("title_zh", "") + x.get("title", ""), re.I)
-    ][:2] or [x for x in top_co if not re.search(r"融资|IPO|综述", x.get("title", ""), re.I)][:2]
-    if hw_items:
-        f1 = _distill_fact_clause(hw_items[0], 92).rstrip("。")
-        f2 = f"；同时，{_distill_fact_clause(hw_items[1], 96).rstrip('。')}" if len(hw_items) > 1 else ""
-        sig_pts.append(make_pt(
-            "硬件基材升级与原位在线监测并行突破",
-            f"{f1}{f2}。两项进展共同指向微流控工业化的核心痛点——摆脱实验室 PDMS 手工瓶颈，实现规模化制造与过程实时感知。",
-            hw_items[:2],
-        ))
-
-    # 2) 算法与智能微流控（优先真正含 PINN/深度学习/声流控/液滴 的论文）
-    ai_sci = [
-        x for x in top_paper
-        if re.search(r"PINN|物理|深度学习|神经网络|可编程液滴|声流控|算子", (x.get("ai") or {}).get("title_zh", ""), re.I)
-    ][:4] or top_paper[:4]
-    if ai_sci:
-        p_sig = next((x for x in ai_sci if re.search(r"深度学习|可编程液滴|PINN|神经网络", (x.get("ai") or {}).get("title_zh", ""), re.I)), ai_sci[0])
-        p_sig_fact = _distill_fact_clause(p_sig, 96).rstrip("。")
-        sig_pts.append(make_pt(
-            "物理约束 AI 与智能液滴分选走向高精度闭环",
-            f"前沿顶刊聚焦“算法+微通道”深度耦合：{p_sig_fact}。相比传统试错与纯黑盒拟合，将物理守恒或深度学习直接嵌入微流控分选与仿真环节，正成为降本提速的主流路径。",
-            [p_sig] + [x for x in ai_sci if x["id"] != p_sig["id"]][:1],
-        ))
-
-    # 3) 资本押注 + FDA/临床验证
-    fin_all = [
-        x for x in (top_co + top_fund)
-        if re.search(r"融资|亿元|千万|IPO|上市", (x.get("ai") or {}).get("title_zh", "") + x.get("title", ""), re.I)
+    # 按资料日期组织线索，区分来源事实与待核问题。历史文献可以作为背景，不代替当日进展。
+    groups = [
+        ("cap", "灭火微胶囊", "accent", "受热后何时释放灭火剂？",
+         r"灭火微胶?囊|全氟己酮.{0,16}(?:微胶?囊|贴片)|微胶?囊.{0,12}灭火",
+         "分开记录实测释放温度和热重分析的分解温度。向供应方核实触发时间、用量、适用空间及复燃情况。"),
+        ("mof", "金属有机框架", "blue", "连续合成的产能如何比较？",
+         r"(?:微流控|微通道|连续流|连续合成|连续制备).{0,14}(?:金属有机[框骨]架|MOF|UTSA-16)|(?:金属有机[框骨]架|MOF).{0,18}(?:连续合成|连续制备|微通道.{0,5}制备|连续流合成)",
+         "先确认连续合成的是框架材料本身。比较时空产率时，核对干品质量、有效反应体积、运行时长和停留时间。"),
+        ("ps", "导电微球", "amber", "基球压缩后，镀层能否保持导通？",
+         r"导电微球|镀镍微球|导电粒子|各向异性导电膜|种子溶胀",
+         "基球看粒径、压缩模量和回复率，镀后看接触电阻与镀层破裂。比较前先对齐压缩率和测试载荷。"),
+        ("silica", "二氧化硅微球", "green", "不同批次的粒径是否可比？",
+         r"二氧化硅.{0,10}微球|硅胶微球|间隔物硅球|球形硅微粉",
+         "区分湿滴、干球和烧结后的粒径。对比显微图时记录标尺、样本数和变异系数，另列杂质含量及开裂率。"),
     ]
-    # 去重
-    fin_uniq, seen_f = [], set()
-    for x in fin_all:
-        if x["id"] not in seen_f:
-            seen_f.add(x["id"])
-            fin_uniq.append(x)
-    reg_one = top_reg[0] if top_reg else (top_clin[0] if top_clin else None)
-    if fin_uniq or reg_one:
-        f_Lead = _distill_fact_clause(fin_uniq[0], 82).rstrip("。") if fin_uniq else ""
-        f_second = f"；同时 {_short_topic((fin_uniq[1].get('ai') or {}).get('title_zh') or fin_uniq[1]['title'], 24)} 也迎来重要资本进展" if len(fin_uniq) > 1 else ""
-        r_tail = f"；监管与临床侧，{_short_topic((reg_one.get('ai') or {}).get('title_zh') or reg_one['title'], 26)} 释放出明确的合规替代信号" if reg_one else ""
-        sig_pts.append(make_pt(
-            "资本密集押注“微流控 + AI 数据平台”，监管合规加速落地",
-            f"{f_Lead}{f_second}{r_tail}。行业商业模式正从单一科研设备向“高通量平台 + 标准化数据服务”跃迁。",
-            ([fin_uniq[0]] if fin_uniq else []) + ([reg_one] if reg_one else []),
-        ))
-
-    # 记录 Section 1 已用条目，让 Section 2 展开全新事实、杜绝重复
-    s1_used = {r["id"] for pt in sig_pts for r in pt.get("refs") or []}
-
-    # --- Section 2: 产业、融资与核心专利实拆 ---
-    ind_pts: list[dict] = []
-    fin_fresh = [x for x in fin_uniq if x["id"] not in s1_used] or fin_uniq
-    for fx in fin_fresh[:2]:
-        tag_name = _short_topic((fx.get("ai") or {}).get("title_zh") or fx["title"], 18)
-        ind_pts.append(make_pt(f"融资动态 · {tag_name}", _distill_fact_clause(fx, 118), [fx]))
-    prod_cand = [
-        x for x in top_co
-        if x["id"] not in s1_used
-        and not re.search(r"融资|A轮|B轮|IPO|上市|综述|回顾|盘点|开讲|大讲堂|展会|展览会", (x.get("ai") or {}).get("title_zh", "") + x.get("title", ""), re.I)
-    ] or hw_items
-    if prod_cand:
-        px = prod_cand[0]
-        ind_pts.append(make_pt(f"工艺突破 · {_short_topic((px.get('ai') or {}).get('title_zh') or px['title'], 18)}", _distill_fact_clause(px, 118), [px]))
-    pat_real = [x for x in top_pat if re.search(r"专利|授权|发明", (x.get("ai") or {}).get("title_zh", "") + x.get("title", ""))][:2]
-    if pat_real:
-        p_a = _distill_fact_clause(pat_real[0], 86).rstrip("。")
-        p_b = f"；{_distill_fact_clause(pat_real[1], 76).rstrip('。')}" if len(pat_real) > 1 else ""
-        ind_pts.append(make_pt("专利布局 · 视觉分选与芯片降本", f"{p_a}{p_b}。", pat_real[:2]))
-
-    # --- Section 3: 顶刊论文、重点学者与临床试验 ---
-    tech_pts: list[dict] = []
-    s1_paper_id = sig_pts[1]["refs"][0]["id"] if len(sig_pts) > 1 and sig_pts[1].get("refs") else ""
-    tech_papers = [x for x in (ai_sci + top_paper) if x["id"] != s1_paper_id]
-    dedup_tp, seen_tp = [], set()
-    for x in tech_papers:
-        if x["id"] not in seen_tp:
-            seen_tp.add(x["id"])
-            dedup_tp.append(x)
-    for pa in (dedup_tp or ai_sci)[:2]:
-        src_p = (pa.get("paper") or {}).get("journal") or pa.get("src", "顶刊论文")
-        p_title = _short_topic((pa.get("ai") or {}).get("title_zh") or pa["title"], 26)
-        tech_pts.append(make_pt(f"顶刊突破 · {src_p}", f"《{p_title}》：{_distill_fact_clause(pa, 102)}", [pa]))
-    if top_topic:
-        tp = top_topic[0]
-        tp_t = _short_topic((tp.get("ai") or {}).get("title_zh") or tp["title"], 28)
-        tech_pts.append(make_pt(
-            "重点团队 · 川大褚良银/潘大伟 & 清华骆广生",
-            f"两大国内微流控标杆团队持续推进高通量微液滴生成与微分散强化研究（代表文献《{tp_t}》），其多通道并行放大与液滴防聚并机理，对均一功能微球规模化量产具备直接工程参考价值。",
-            top_topic[:2],
-        ))
-    if top_clin:
-        c0 = top_clin[0]
-        tr = c0.get("trial") or {}
-        ncts = "、".join((x.get("trial") or {}).get("nct_id", "") for x in top_clin[:3] if (x.get("trial") or {}).get("nct_id"))
-        tech_pts.append(make_pt(
-            f"临床转化 · ClinicalTrials 追踪（{len([x for x in items if x.get('col')=='clinical'])} 项）",
-            f"最新同步 {ncts} 等微流控芯片与 mRNA-LNP 临床研究。以 {tr.get('nct_id','')}（{tr.get('status','')}）为例：{_distill_fact_clause(c0, 78)}",
-            top_clin[:2],
-        ))
-
-    # --- Section 4: 开源工具与可执行行动建议 ---
-    act_pts: list[dict] = []
-    if top_tool:
-        # 均衡覆盖：1 个微流控工程库 + 1 个 PINN 框架 + 1 个移液/自动化库
-        t_mf = next((x for x in top_tool if re.search(r"3DuF|porousMicro|openSLA|microfluid", x.get("title", ""), re.I)), None)
-        t_pinn = next((x for x in top_tool if re.search(r"NeuralPDE|PINA|pinn", x.get("title", ""), re.I)), None)
-        t_auto = next((x for x in top_tool if re.search(r"hamilton|MADSci|pylab|opentrons", x.get("title", ""), re.I)), None)
-        picked_tools = [x for x in (t_mf, t_pinn, t_auto) if x]
-        for x in top_tool:
-            if len(picked_tools) >= 3:
-                break
-            if x not in picked_tools:
-                picked_tools.append(x)
-        bits = []
-        for tl in picked_tools[:3]:
-            rp = tl.get("repo") or {}
-            fn = rp.get("full_name") or tl.get("title", "")[:24]
-            st = rp.get("stars", 0)
-            lang = rp.get("language", "")
-            raw_d = _clean_brief_title((tl.get("ai") or {}).get("title_zh") or "")
-            desc_s = raw_d.split("：", 1)[1] if "：" in raw_d else raw_d
-            bits.append(f"**{fn}**（{st}★/{lang}，{_short_topic(desc_s, 18)}）")
-        act_pts.append(make_pt("可直接复用的 GitHub 开源工具", f"研发团队可直接评估复现：{'；'.join(bits)}，完整覆盖微流控芯片 CAD 设计、多相流仿真与自动化实验控制。", picked_tools[:2]))
-
-    act_pts.append(make_pt(
-        "硬件与工艺对标建议",
-        "建议重点拆解两条高确定性工程路线：① 以玻璃基精密芯片 + 原位光散射/显微视觉监测打通“实时粒径与形貌采集 → 压控闭环调节”；② 对标毫厘科技与 Dolomite Telos 的并行多通道架构，评估均一微球产线放大中的压降均衡与防堵管方案。",
-        (hw_items[:1] + pat_real[:1]),
-    ))
-    act_pts.append(make_pt(
-        "AI 算法与竞品调研建议",
-        "在微流控工艺寻优场景下，建议优先采用“少量实验/CFD 数据 + 物理约束代理模型（PINN / 贝叶斯优化）”实现逆向参数求解；可通过右下角「AI 副驾」直接跨全库追问任意竞品或论文细节。",
-        ai_sci[:1],
-    ))
-
-    # 动态生成反映本期最新高信号焦点的主标题，避免每天标题雷同
-    newest_dt = max((x.get("date", "") for x in items if x.get("date")), default=today)
-    newest_cnt = sum(1 for x in items if x.get("date") == newest_dt)
-    fresh_pool = sorted(
-        [x for x in items if x.get("date") == newest_dt and _briefing_relevance(x)[0] >= 5],
-        key=lambda x: _briefing_relevance(x),
-        reverse=True,
-    )
-    if len(fresh_pool) >= 2:
-        t_a = _short_topic((fresh_pool[0].get("ai") or {}).get("title_zh") or fresh_pool[0].get("title", ""), 14)
-        t_b = _short_topic((fresh_pool[1].get("ai") or {}).get("title_zh") or fresh_pool[1].get("title", ""), 14)
-        headline = f"{newest_dt[5:]} 焦点：{t_a} × {t_b}（当日新发 {newest_cnt} 条）"
-    elif fresh_pool:
-        t_a = _short_topic((fresh_pool[0].get("ai") or {}).get("title_zh") or fresh_pool[0].get("title", ""), 20)
-        headline = f"{newest_dt[5:]} 焦点：{t_a}（当日新发 {newest_cnt} 条）"
-    else:
-        headline = f"{today[5:]} 微流控与 AI 前沿研判：玻璃基量产、原位感知与物理约束 AI"
-    lead = (
-        f"截至 {today} 已累计沉淀 **{len(items)} 条**高信号微流控与 AI 情报（最近更新日期 **{newest_dt}**，当日收录 **{newest_cnt} 条**）。"
-        "剔除无关泛科技噪音后，当前主线聚焦三条高确定性方向："
-        "硬件端向**玻璃基芯片**与**原位在线监测**演进；"
-        "算法端以 **PINN 物理神经网络**与深度学习液滴分选压低试错成本；"
-        "资本与临床端则通过**亿元级融资**与 **FDA / ClinicalTrials** 加速验证闭环商业价值。"
-    )
-
+    latest = max((x["date"] for x in items if x.get("date")), default=today)
+    sections = []
+    for key, badge, color, title, pattern, question in groups:
+        matches = []
+        for item in items:
+            if (item.get("project") or {}).get("bodyUnverified") or not item.get("id"):
+                continue
+            heading = _reader_headline(item)
+            if key == "mof" and re.search(r"(?:负载|固定|传感器|催化器件|薄膜光催化)", heading):
+                continue
+            if re.search(pattern, heading, re.I) and (item.get("col") in ("paper", "patent", "topic")):
+                matches.append(item)
+        points = []
+        if matches:
+            # 先选直接讨论材料制备、结构或测量的文献，再按日期排序。
+            focus = {"cap": r"全氟己酮|灭火微胶?囊", "mof": r"连续合成|连续制备|连续流",
+                     "ps": r"基球|镀镍导电微球|压缩|溶胀|镀层|表面带凸起", "silica": r"单分散|粒径|球形度|杂质"}
+            source = max(matches, key=lambda x: (bool(re.search(focus[key], _reader_headline(x))), x.get("date") or ""))
+            ref = _pack_ref(source)
+            ref["label"] = "查看专利" if source.get("col") == "patent" else "查看论文"
+            points.append({"lead": f"{ref['date']} · {_reader_headline(source)}",
+                           "text": _reader_fact(source), "refs": [ref]})
+        points.append({"lead": "对接时请核实" if matches else "暂无匹配文献，建议核实",
+                       "text": question, "refs": []})
+        sections.append({"key": key, "badge": badge, "color": color, "title": title, "points": points})
     return {
-        "date": today,
-        "headline": headline,
-        "lead": lead,
-        "sections": [
-            {"key": "signals", "badge": "核心研判", "color": "accent", "title": "本期 3 个最值得关注的关键变化", "points": sig_pts},
-            {"key": "industry", "badge": "产业 · 融资 · 专利", "color": "amber", "title": "企业新品、投融资与核心专利拆解", "points": ind_pts},
-            {"key": "tech", "badge": "论文 · 学者 · 临床", "color": "blue", "title": "顶刊算法突破、重点团队与临床转化", "points": tech_pts},
-            {"key": "action", "badge": "工具 · 研判 · 建议", "color": "green", "title": "可复用开源工具与下一步行动建议", "points": act_pts},
-        ],
+        "date": latest,
+        "headline": "四个研发方向的资料与待核问题",
+        "lead": f"库内资料截至 {latest}。各方向列出匹配的论文或专利，日期为资料发布日期。招标、报名和会议时间请查看项目追踪。",
+        "sections": sections,
         "mode": "structured_synthesis",
-        "model": "本地事实提炼与研判引擎",
+        "model": "本地资料整理",
         "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
     }
+
+
+def _reader_headline(item: dict) -> str:
+    return ((item.get("ai") or {}).get("title_zh") or item.get("title") or "").replace("**", "").strip()
+
+
+def _reader_fact(item: dict) -> str:
+    """只取完整句子，保留单位与小数，不从标题推断结果。"""
+    ai = item.get("ai") or {}
+    for value in (ai.get("card_summary"), ai.get("abstract_zh"), item.get("sum")):
+        value = (value or "").replace("**", "").strip()
+        if re.search(r"[\u4e00-\u9fff]", value):
+            match = re.match(r"[^。！？…\n]{10,150}[。！？]", value)
+            if match:
+                return match.group()
+    return "请查阅来源资料，确认研究范围和测试条件。"
 
 
 def build_weekly_archive(items: list[dict]) -> list[dict]:
@@ -978,14 +1045,11 @@ def build_weekly_archive(items: list[dict]) -> list[dict]:
                     "date": x.get("date", ""),
                     "src": x.get("src", ""),
                     "title": _clean_brief_title((x.get("ai") or {}).get("title_zh") or x.get("title", "")),
-                    "summary": highlight_key_points(_distill_fact_clause(x, 118), max_bold=4),
+                    "summary": _reader_fact(x),
                 })
-        top_leads = [_short_topic(h["title"], 18) for h in highlights[:3]]
-        lead_str = "、".join(f"**{t}**" for t in top_leads) if top_leads else "微流控与 AI 前沿动态"
         overview = (
-            f"本周（{span}）高信号看点集中在 {lead_str} 等实质突破。"
-            f"全周涵盖产业/融资/专利 {cnt['company']} 条、临床试验 {cnt['clinical']} 项、顶刊与学者论文 {cnt['paper']} 篇及开源工具 {cnt['tool']} 个，"
-            f"已自动过滤低相关泛科技条目，下方按研判价值精选呈现。"
+            f"本周共收录 {len(arr)} 条资料。其中企业、融资与专利动态 {cnt['company']} 条，"
+            f"临床试验 {cnt['clinical']} 项，论文与专题 {cnt['paper']} 篇，开源工具 {cnt['tool']} 个。"
         )
         archive.append({
             "week": wk,
@@ -1000,7 +1064,7 @@ def build_weekly_archive(items: list[dict]) -> list[dict]:
 def build_daily_summary_paragraphs(items: list[dict], cfg: dict, briefing: dict | None = None) -> list[dict]:
     """保持与 Markdown 导出、飞书/企微/邮件推送兼容的精炼中文综述段落（同步自 executive briefing）。"""
     br = briefing or build_executive_briefing(items, cfg, use_llm=False)
-    out = [{"title": f"主编研判：{br.get('headline', '')}", "text": re.sub(r"\*\*", "", br.get("lead", ""))}]
+    out = [{"title": br.get("headline", ""), "text": re.sub(r"\*\*", "", br.get("lead", ""))}]
     for sec in br.get("sections") or []:
         joined = " ".join(f"{pt.get('lead','')}：{re.sub(r'[*]{2}', '', pt.get('text',''))}" for pt in (sec.get("points") or [])[:3])
         if joined:
@@ -1157,8 +1221,8 @@ def clean_article_paragraphs(text: str, title: str = "") -> str:
         return ""
     tk = norm_key(title)[:32]
     out = []
-    for para in re.split(r"\n+", text or ""):
-        p = re.sub(r"<\s*/?\s*[a-zA-Z][^>]{0,400}>", " ", para)
+    for para in re.split(r"\n+", clean_reader_text(text)):
+        p = para
         p = re.sub(r"^(?:计算机科学\s*>\s*[^\n]{2,30}\s*)?(?:标题[：:]\s*[^\n]{4,120}\s*)?(?:查看\s*PDF\s*HTML（实验）\s*)?(?:摘要[：:]\s*)", "", p)
         p = re.sub(r"为了获得最佳体验，我们建议您使用更新版本的浏览器[^。！？]*[。！？]?\s*(?:与此同时[^。！？]*[。！？]?\s*)?", "", p)
         p = re.sub(r"\s+", " ", p).strip()
@@ -1312,19 +1376,45 @@ def _openalex_work_to_item(w: dict, col: str, tags: list[str], source_label: str
 
 
 
-def _project_crossref(q: dict, since: str, until: str) -> list[dict]:
+def _matches_query(q: dict, title: str, abstract: str, *, title_only=False) -> bool:
+    title = title.lower()
+    text = title + " " + abstract.lower()
+    # Crossref 的单词门槛仍只看标题，组约束与排除词沿用主检索规则。
+    candidates = [k.lower() for k in q.get("must_any") or [] if k]
+    if candidates and not any(k in (title if title_only else text) for k in candidates):
+        return False
+    for group in q.get("must_all_groups") or []:
+        if group and not any(k.lower() in text for k in group if k):
+            return False
+    return not any(k.lower() in title for k in q.get("exclude_any") or [] if k)
+
+
+def _source_error(exc):
+    if isinstance(exc, SourcePaused):
+        return {"status": "warn", "error": str(exc)}
+    if isinstance(exc, urllib.error.HTTPError):
+        error = f"HTTP {exc.code}"
+    elif isinstance(exc, OSError):
+        error = "网络请求失败"
+    else:
+        error = "检索响应解析失败"
+    return {"status": "error", "error": error}
+
+
+def _project_crossref(q: dict, since: str, until: str, limits: SourceLimits, excluded_dois=()) -> list[dict]:
     """项目论文主源不可用时，只用配置中的公开检索词查询题录。"""
     params = urllib.parse.urlencode({
         "query.title": q["query"], "rows": 8,
         "select": "title,DOI,abstract,published,container-title,author",
         "filter": f"from-pub-date:{since},until-pub-date:{until}",
     })
-    works = http_get_json("https://api.crossref.org/works?" + params, timeout=16)["message"]["items"]
+    works = limits.call(http_get_json, "https://api.crossref.org/works?" + params, timeout=16)["message"]["items"]
     accepted = []
+    seen = set(excluded_dois)
     for work in works:
         title = clean_text((work.get("title") or [""])[0])
-        doi = str(work.get("DOI") or "").strip().lower()
-        if not doi.startswith("10.") or not any(k.lower() in title.lower() for k in q["must_any"]):
+        doi = _doi_key(work.get("DOI"))
+        if not doi or doi in seen or not title:
             continue
         parts = (work.get("published") or {}).get("date-parts") or [[]]
         try:
@@ -1337,6 +1427,9 @@ def _project_crossref(q: dict, since: str, until: str) -> list[dict]:
         authors = ", ".join((a.get("given","") + " " + a.get("family","")).strip()
                             for a in (work.get("author") or [])[:10])
         abstract = html_to_paragraphs(work.get("abstract") or "", max_chars=9000)
+        if not _matches_query(q, title, abstract, title_only=True):
+            continue
+        seen.add(doi)
         now = int(dt.datetime.now().timestamp() * 1000)
         accepted.append({
             "id": stable_id(doi), "date": pub_date, "fetched_date": until,
@@ -1353,70 +1446,65 @@ def _project_crossref(q: dict, since: str, until: str) -> list[dict]:
             break
     return accepted
 
-def fetch_openalex_queries(cfg: dict) -> tuple[list[dict], list[dict]]:
+
+def fetch_openalex_queries(cfg: dict, limits=None) -> tuple[list[dict], list[dict]]:
+    limits = limits or SourceLimits()
     items: list[dict] = []
     logs: list[dict] = []
     days = int(cfg.get("app", {}).get("lookback_days", 120))
     today = today_str()
     since = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+    blocked = excluded_paper_dois(cfg)
     for q in cfg.get("sources", {}).get("openalex_queries", []):
         name = q.get("name", "OpenAlex")
         per_page = int(q.get("per_page", 8))
-        must_any = [k.lower() for k in (q.get("must_any") or []) if k]
         q_val = urllib.parse.quote(q.get("query", ""))
-        url = (
-            f"https://api.openalex.org/works?"
-            f"filter=title_and_abstract.search:{q_val},has_abstract:true,from_publication_date:{since},to_publication_date:{today}"
-            f"&sort=publication_date:desc&per-page={per_page * 2}"
-        )
+
+        def search(start):
+            url = (
+                f"https://api.openalex.org/works?"
+                f"filter=title_and_abstract.search:{q_val},has_abstract:true,from_publication_date:{start},to_publication_date:{today}"
+                f"&sort=publication_date:desc&per-page={per_page * 2}"
+            )
+            return limits.call(http_get_json, url, timeout=16)["results"]
+
+        log = {"source": f"OpenAlex: {name}", "status": "ok", "count": 0}
         try:
-            data = http_get_json(url, timeout=16)
-            results = data.get("results") or []
-            if len(results) < 3:
-                since_wide = (dt.date.today() - dt.timedelta(days=365)).isoformat()
-                url2 = (
-                    f"https://api.openalex.org/works?"
-                    f"filter=title_and_abstract.search:{q_val},has_abstract:true,from_publication_date:{since_wide},to_publication_date:{today}"
-                    f"&sort=publication_date:desc&per-page={per_page * 2}"
-                )
-                results = http_get_json(url2, timeout=16).get("results") or []
-            cnt = 0
+            results = search(since)
+            if len(results) < 3 and days < 365:
+                try:
+                    results = results + search((dt.date.today() - dt.timedelta(days=365)).isoformat())
+                except Exception as exc:
+                    # 扩窗失败也可使用首轮结果。
+                    log.update(status="warn", error="扩展检索失败，" + _source_error(exc)["error"])
+            seen = blocked.copy()
             for w in results:
-                if cnt >= per_page:
+                if log["count"] >= per_page:
                     break
                 it = _openalex_work_to_item(w, q.get("col", "paper"), q.get("tags", []), f"OpenAlex · {name}")
-                if not it:
+                if not it or not _matches_query(q, it["title"], it["full_text"]):
                     continue
-                if must_any:
-                    hay = f"{it['title']} {it['full_text']}".lower()
-                    if not any(k in hay for k in must_any):
-                        continue
-                must_groups = q.get("must_all_groups") or []
-                if must_groups:
-                    hay = f"{it['title']} {it['full_text']}".lower()
-                    if not all(any(k.lower() in hay for k in grp if k) for grp in must_groups if grp):
-                        continue
-                excl_any = [k.lower() for k in (q.get("exclude_any") or []) if k]
-                if excl_any:
-                    hay_t = f"{it['title']}".lower()
-                    if any(k in hay_t for k in excl_any):
-                        continue
+                key = _paper_doi(it) or it["id"]
+                if key in seen:
+                    continue
+                seen.add(key)
                 items.append(it)
-                cnt += 1
-            logs.append({"source": f"OpenAlex: {name}", "status": "ok", "count": cnt})
-        except Exception as e:
-            logs.append({"source": f"OpenAlex: {name}", "status": "error", "error": str(e)[:120]})
-            if q.get("crossref_fallback"):
-                try:
-                    backup = _project_crossref(q, since, today)
-                    items.extend(backup)
-                    logs.append({"source": f"Crossref: {name}", "status": "ok", "count": len(backup)})
-                except Exception as backup_error:
-                    logs.append({"source": f"Crossref: {name}", "status": "error", "error": str(backup_error)[:120]})
+                log["count"] += 1
+        except Exception as exc:
+            log.update(_source_error(exc))
+        logs.append(log)
+        if log["status"] != "ok" and not log["count"] and q.get("crossref_fallback"):
+            try:
+                backup = _project_crossref(q, since, today, limits, blocked)
+                items.extend(backup)
+                logs.append({"source": f"Crossref: {name}", "status": "ok", "count": len(backup)})
+            except Exception as exc:
+                logs.append({"source": f"Crossref: {name}", "count": 0, **_source_error(exc)})
     return items, logs
 
 
-def fetch_openalex_scholars(cfg: dict) -> tuple[list[dict], list[dict]]:
+def fetch_openalex_scholars(cfg: dict, limits=None) -> tuple[list[dict], list[dict]]:
+    limits = limits or SourceLimits()
     items: list[dict] = []
     logs: list[dict] = []
     for sc in cfg.get("sources", {}).get("openalex_scholars", []):
@@ -1428,7 +1516,7 @@ def fetch_openalex_scholars(cfg: dict) -> tuple[list[dict], list[dict]]:
         try:
             # 1) 搜索匹配该学者的 OpenAlex ID（按所属机构精准消歧，避免重名误匹配）
             aq = urllib.parse.quote(author_q)
-            adata = http_get_json(f"https://api.openalex.org/authors?search={aq}&per-page=12", timeout=15)
+            adata = limits.call(http_get_json, f"https://api.openalex.org/authors?search={aq}&per-page=12", timeout=15)
             authors = adata.get("results") or []
             author_id = ""
             hints = [inst_hint] if inst_hint else ["sichuan", "tsinghua", "harvard", "eth"]
@@ -1450,7 +1538,7 @@ def fetch_openalex_scholars(cfg: dict) -> tuple[list[dict], list[dict]]:
                 q_str = urllib.parse.quote(f"{author_q} {topic_f}".strip())
                 wurl = f"https://api.openalex.org/works?search={q_str}&filter=has_abstract:true&sort=publication_date:desc&per-page={min(per_page * 3, 35)}"
 
-            results = http_get_json(wurl, timeout=16).get("results") or []
+            results = limits.call(http_get_json, wurl, timeout=16).get("results") or []
             cnt = 0
             for w in results:
                 if cnt >= per_page:
@@ -1467,12 +1555,13 @@ def fetch_openalex_scholars(cfg: dict) -> tuple[list[dict], list[dict]]:
                     cnt += 1
             logs.append({"source": f"学者追踪: {name}", "status": "ok", "count": cnt})
         except Exception as e:
-            logs.append({"source": f"学者追踪: {name}", "status": "error", "error": str(e)[:120]})
+            logs.append({"source": f"学者追踪: {name}", "count": 0, **_source_error(e)})
     return items, logs
 
 
-def fetch_openalex_journals(cfg: dict) -> tuple[list[dict], list[dict]]:
+def fetch_openalex_journals(cfg: dict, limits=None) -> tuple[list[dict], list[dict]]:
     """按顶刊 ISSN（如 Lab on a Chip、Microsystems & Nanoengineering）追踪微流控旗舰期刊最新论文。"""
+    limits = limits or SourceLimits()
     items: list[dict] = []
     logs: list[dict] = []
     lookback = int(cfg.get("app", {}).get("lookback_days", 120))
@@ -1491,7 +1580,7 @@ def fetch_openalex_journals(cfg: dict) -> tuple[list[dict], list[dict]]:
             f"&sort=publication_date:desc&per-page={per_page}"
         )
         try:
-            data = http_get_json(url, timeout=16)
+            data = limits.call(http_get_json, url, timeout=16)
             cnt = 0
             for w in data.get("results", []):
                 it = _openalex_work_to_item(w, j.get("col", "paper"), j.get("tags", []), f"顶刊 · {name}")
@@ -1500,7 +1589,7 @@ def fetch_openalex_journals(cfg: dict) -> tuple[list[dict], list[dict]]:
                     cnt += 1
             logs.append({"source": f"顶刊追踪: {name}", "status": "ok", "count": cnt})
         except Exception as e:
-            logs.append({"source": f"顶刊追踪: {name}", "status": "error", "error": str(e)[:120]})
+            logs.append({"source": f"顶刊追踪: {name}", "count": 0, **_source_error(e)})
     return items, logs
 
 
@@ -1538,27 +1627,23 @@ def fetch_github_repos(cfg: dict) -> tuple[list[dict], list[dict]]:
                 pushed = (repo.get("pushed_at") or repo.get("updated_at") or today_str())[:10]
                 if pushed > today_str():
                     pushed = today_str()
-                desc_zh = translate_en_to_zh(desc, max_chars=500) if is_mostly_english(desc) else to_simplified_zh(desc)
-                topic_str = "、".join(topics) if topics else "科研工程开源"
+                desc_zh = translate_en_to_zh(desc) if desc else "仓库未提供项目简介。"
                 full_zh = (
-                    f"【开源项目】{full_name}（GitHub {stars} Stars · {forks} Forks · 主要语言：{lang}"
-                    f"{f' · 开源协议：{lic}' if lic else ''}）\n\n"
-                    f"项目简介：{desc_zh or '详见 GitHub 仓库主页。'}\n\n"
-                    f"主题标签：{topic_str}。最近活跃更新日期：{pushed}，可直接访问 GitHub 仓库克隆代码并评估复现与二次开发价值。"
-                )
-                title_zh = f"{full_name}（{stars}★ · {lang}）：{(desc_zh or '微流控与AI开源工具')[:42]}"
-                card_s = highlight_key_points(
-                    f"GitHub 开源项目 {full_name}（{stars}★，{lang}）：{desc_zh or '微流控与科研自动化代码库'}",
-                    max_bold=4,
-                )
+                    f"{desc_zh}\n\n仓库名称　{full_name}\n主要语言　{lang}\n"
+                    f"许可协议　{lic or '未标明'}\n更新日期　{pushed}"
+                ) if desc_zh else _BODY_PENDING
+                title_zh = f"开源项目 · {full_name}"
+                if desc_zh and desc and len(desc_zh) <= 42:
+                    title_zh = f"{full_name} · {desc_zh}"
+                card_s = _short_summary(_reader_sentences(desc_zh), desc_zh or _BODY_PENDING)
                 items.append({
                     "id": stable_id(f"gh:{full_name}"),
                     "date": pushed,
                     "fetched_date": today_str(),
                     "col": gq.get("col", "tool"),
                     "title": f"{full_name}: {desc or 'Open-source repository'}",
-                    "sum": desc_zh or desc or full_name,
-                    "full_text": full_zh,
+                    "sum": card_s,
+                    "full_text": desc or full_zh,
                     "nature": "事实",
                     "verify": "ok",
                     "src": f"GitHub · {lang}",
@@ -1583,7 +1668,7 @@ def fetch_github_repos(cfg: dict) -> tuple[list[dict], list[dict]]:
                     "ai": {
                         "title_zh": title_zh,
                         "card_summary": card_s,
-                        "tldr": f"{full_name}（{stars}★，{lang}）：{desc_zh or desc}",
+                        "tldr": card_s,
                         "abstract_zh": full_zh,
                         "model": "GitHub 开源追踪",
                         "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
@@ -1618,7 +1703,16 @@ def fetch_clinical_trials(cfg: dict) -> tuple[list[dict], list[dict]]:
             "ENROLLING_BY_INVITATION": "定向邀请",
             "TERMINATED": "已终止",
             "SUSPENDED": "暂停",
+            "WITHDRAWN": "已撤回",
+            "AVAILABLE": "可申请",
+            "NO_LONGER_AVAILABLE": "已停止提供",
+            "TEMPORARILY_NOT_AVAILABLE": "暂不提供",
+            "APPROVED_FOR_MARKETING": "已获批上市",
+            "WITHHELD": "暂不公开",
+            "UNKNOWN": "状态未知",
         }
+        phase_zh = {"NA": "不适用", "EARLY_PHASE1": "早期Ⅰ期", "PHASE1": "Ⅰ期",
+                    "PHASE2": "Ⅱ期", "PHASE3": "Ⅲ期", "PHASE4": "Ⅳ期"}
         for st in data.get("studies", []):
             ps = st.get("protocolSection") or {}
             idm = ps.get("identificationModule") or {}
@@ -1635,30 +1729,27 @@ def fetch_clinical_trials(cfg: dict) -> tuple[list[dict], list[dict]]:
             if not re.match(r"^\d{4}-\d{2}-\d{2}$", raw_date) or raw_date > today_str():
                 raw_date = today_str()
             st_raw = stm.get("overallStatus") or ""
-            st_cn = status_zh.get(st_raw, st_raw or "追踪中")
-            phases = ", ".join(dsm.get("phases") or []) or "未分期 / 器械"
+            st_cn = status_zh.get(st_raw, "请核对登记状态")
+            phases = ", ".join(dsm.get("phases") or []) or "未分期"
+            phase_label = "、".join(phase_zh.get(p, "请核对分期") for p in dsm.get("phases") or []) or "未分期"
             sponsor = clean_text((spm.get("leadSponsor") or {}).get("name") or "研究机构")
             conds = ", ".join((cdm.get("conditions") or [])[:3])
             brief_en = clean_text(des.get("briefSummary") or "")
-            title_zh = translate_en_to_zh(title, max_chars=360) if is_mostly_english(title) else to_simplified_zh(title)
-            brief_zh = translate_en_to_zh(brief_en, max_chars=1500) if is_mostly_english(brief_en) else to_simplified_zh(brief_en)
+            title_zh = translate_en_to_zh(title) or _TITLE_PENDING
+            brief_zh = translate_en_to_zh(brief_en) if brief_en else "登记页未提供研究简介。"
             full_zh = (
-                f"【临床登记号】{nct} · 状态：{st_cn} · 分期：{phases}\n\n"
-                f"【申办方】{sponsor}" + (f" · 适应症：{to_simplified_zh(conds)}" if conds else "") + "\n\n"
-                f"【研究方案简介】\n{brief_zh or '详见 ClinicalTrials.gov 官方登记页面。'}"
-            )
-            card_s = highlight_key_points(
-                f"临床试验 {nct}（{st_cn}，{phases}），由 {sponsor} 主导：{brief_zh[:95] or title_zh}",
-                max_bold=4,
-            )
+                f"【登记信息】{nct} · {st_cn} · {phase_label}\n\n"
+                f"【研究简介】{brief_zh}"
+            ) if brief_zh else _BODY_PENDING
+            card_s = _short_summary(_reader_sentences(brief_zh), title_zh)
             items.append({
                 "id": stable_id(f"ct:{nct}"),
                 "date": raw_date,
                 "fetched_date": today_str(),
                 "col": ct.get("col", "clinical"),
                 "title": f"[{nct}] {title}",
-                "sum": brief_zh[:220] or title_zh,
-                "full_text": full_zh,
+                "sum": card_s,
+                "full_text": brief_en or full_zh,
                 "nature": "事实",
                 "verify": "ok",
                 "src": f"ClinicalTrials · {phases}",
@@ -1666,7 +1757,7 @@ def fetch_clinical_trials(cfg: dict) -> tuple[list[dict], list[dict]]:
                 "pdf_url": "",
                 "code_url": "",
                 "rel": f"临床试验 · {st_cn}",
-                "tags": list(dict.fromkeys([*(ct.get("tags") or []), st_cn, phases])),
+                "tags": list(dict.fromkeys([*(ct.get("tags") or []), st_cn, phase_label])),
                 "star": False,
                 "read": False,
                 "notes": "",
@@ -1679,9 +1770,9 @@ def fetch_clinical_trials(cfg: dict) -> tuple[list[dict], list[dict]]:
                     "conditions": conds,
                 },
                 "ai": {
-                    "title_zh": f"[{nct}] {title_zh}",
+                    "title_zh": title_zh,
                     "card_summary": card_s,
-                    "tldr": f"{nct}（{st_cn}，{phases}）：{brief_zh[:110] or title_zh}",
+                    "tldr": card_s,
                     "abstract_zh": full_zh,
                     "model": "ClinicalTrials.gov 实时追踪",
                     "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
@@ -1836,7 +1927,21 @@ def _strip_ns(tag: str) -> str:
     return tag.rsplit("}", 1)[-1].lower() if "}" in tag else tag.lower()
 
 
-def fetch_single_rss(feed: dict) -> tuple[list[dict], dict]:
+def _rss_signal(lead, signals):
+    # MOF 词根不能从英文单词、主机名或链接路径中间开始匹配。
+    for signal in signals:
+        if signal in ("mof", "mofs", "mof-", "mof材料", "mof 材料"):
+            pattern = r"(?<![a-z0-9_./-])" + re.escape(signal)
+            if signal in ("mof", "mofs"):
+                pattern += r"(?![a-z0-9_]|\.[a-z])"
+            if re.search(pattern, lead, re.I):
+                return True
+        elif signal in lead:
+            return True
+    return False
+
+
+def fetch_single_rss(feed: dict, limits=None) -> tuple[list[dict], dict]:
     name = feed.get("name", "RSS")
     url = feed.get("url", "")
     col = feed.get("col", "industry")
@@ -1847,7 +1952,7 @@ def fetch_single_rss(feed: dict) -> tuple[list[dict], dict]:
     do_fulltext = bool(feed.get("fetch_fulltext", False))
     items: list[dict] = []
     try:
-        raw = http_get(url, timeout=20).lstrip(b"\xef\xbb\xbf \t\r\n")
+        raw = (limits or SourceLimits()).call(http_get, url, timeout=20).lstrip(b"\xef\xbb\xbf \t\r\n")
         root = ET.fromstring(raw)
         entries = []
         for elem in root.iter():
@@ -1909,7 +2014,7 @@ def fetch_single_rss(feed: dict) -> tuple[list[dict], dict]:
             # 专项源要求主题和事件同时出现，避免误收其他行业的招采或融资。
             if signal_any:
                 lead = f"{title} {body_text[:180]}".lower()
-                if not any(k in lead for k in signal_any) or (keywords and not any(k in lead for k in keywords)):
+                if not _rss_signal(lead, signal_any) or (keywords and not any(k in lead for k in keywords)):
                     continue
                 if "采购招标" in tags and alerts.is_bid_noise(title, body_text[:180]):
                     continue
@@ -1977,15 +2082,16 @@ def fetch_single_rss(feed: dict) -> tuple[list[dict], dict]:
 
         return items, {"source": f"RSS: {name}", "status": "ok", "count": len(items)}
     except Exception as e:
-        return [], {"source": f"RSS: {name}", "status": "error", "error": str(e)[:120]}
+        return [], {"source": f"RSS: {name}", "count": 0, **_source_error(e)}
 
 
-def fetch_all_rss(cfg: dict) -> tuple[list[dict], list[dict]]:
+def fetch_all_rss(cfg: dict, limits=None) -> tuple[list[dict], list[dict]]:
+    limits = limits or SourceLimits()
     feeds = cfg.get("sources", {}).get("rss_feeds") or []
     items: list[dict] = []
     logs: list[dict] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
-        futs = [ex.submit(fetch_single_rss, f) for f in feeds]
+        futs = [ex.submit(fetch_single_rss, f, limits) for f in feeds]
         for f in concurrent.futures.as_completed(futs):
             its, lg = f.result()
             items.extend(its)
@@ -2709,35 +2815,39 @@ def push_daily_digest(items: list[dict], cfg: dict, force: bool = False) -> list
 
 # ==================== 数据合并与持久化 ====================
 
+def _read_data(path: Path, expected: type):
+    # 新安装允许没有数据文件。已存在但损坏或不可读时，禁止把失败当成清空。
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return expected()
+    data = json.loads(raw)
+    if not isinstance(data, expected) or (expected is list and not all(isinstance(x, dict) for x in data)):
+        raise ValueError("数据文件格式错误，已停止更新")
+    return data
+
+
+def _write_data(path: Path, payload: str) -> None:
+    # 暂存文件放在同一目录。写入失败保留原文件，读者只会看到完整版本。
+    tmp = path.with_name(f".{path.name}.{secrets.token_hex(8)}.tmp")
+    try:
+        with tmp.open("x", encoding="utf-8") as stream:
+            stream.write(payload)
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def load_items() -> list[dict]:
-    if ITEMS_JSON.exists():
-        try:
-            data = json.loads(ITEMS_JSON.read_text(encoding="utf-8"))
-            if isinstance(data, list):
-                return data
-        except Exception:
-            pass
-    return []
+    return _read_data(ITEMS_JSON, list)
 
 
 def load_meta() -> dict:
-    if META_JSON.exists():
-        try:
-            return json.loads(META_JSON.read_text(encoding="utf-8"))
-        except Exception:
-            pass
-    return {}
+    return _read_data(META_JSON, dict)
 
 
 def load_companies() -> list[dict]:
-    if COMPANIES_JSON.exists():
-        try:
-            data = json.loads(COMPANIES_JSON.read_text(encoding="utf-8"))
-            if isinstance(data, list):
-                return data
-        except Exception:
-            pass
-    return []
+    return _read_data(COMPANIES_JSON, list)
 
 
 def save_companies(companies: list[dict]) -> None:
@@ -2745,18 +2855,11 @@ def save_companies(companies: list[dict]) -> None:
     payload = json.dumps(companies, ensure_ascii=False, indent=2)
     if EXCLUDED_ITEM_RE.search(payload):
         raise ValueError("企业数据未通过内容检查")
-    COMPANIES_JSON.write_text(payload, encoding="utf-8")
+    _write_data(COMPANIES_JSON, payload)
 
 
 def load_events() -> list[dict]:
-    if EVENTS_JSON.exists():
-        try:
-            data = json.loads(EVENTS_JSON.read_text(encoding="utf-8"))
-            if isinstance(data, list):
-                return data
-        except Exception:
-            pass
-    return []
+    return _read_data(EVENTS_JSON, list)
 
 
 def save_all_data(items: list[dict], meta: dict, cfg: dict, *, events: list[dict] | None = None,
@@ -2772,11 +2875,9 @@ def save_all_data(items: list[dict], meta: dict, cfg: dict, *, events: list[dict
     if update_opml:
         save_opml(cfg)
     if write_events:
-        tmp = EVENTS_JSON.with_suffix(".tmp")
-        tmp.write_text(json.dumps(events, ensure_ascii=False, indent=2), encoding="utf-8")
-        tmp.replace(EVENTS_JSON)
-    ITEMS_JSON.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
-    META_JSON.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+        _write_data(EVENTS_JSON, json.dumps(events, ensure_ascii=False, indent=2))
+    _write_data(ITEMS_JSON, json.dumps(items, ensure_ascii=False, indent=2))
+    _write_data(META_JSON, json.dumps(meta, ensure_ascii=False, indent=2))
     # 拆分首屏轻量索引（剔除长正文与长译文，首屏体积瘦身 ~75%）+ 按需加载正文包
     slim_items: list[dict] = []
     bodies: dict[str, dict] = {}
@@ -2791,6 +2892,8 @@ def save_all_data(items: list[dict], meta: dict, cfg: dict, *, events: list[dict
             s_it["ai"] = s_ai
         if ft or az:
             s_it["_has_body"] = 1
+            if len(ft) >= 200:
+                s_it["_has_source"] = 1
             if ft and az and ft == az:
                 bodies[it["id"]] = {"f": ft, "s": 1}
             else:
@@ -2801,16 +2904,10 @@ def save_all_data(items: list[dict], meta: dict, cfg: dict, *, events: list[dict
                     b["a"] = az
                 bodies[it["id"]] = b
         slim_items.append(s_it)
-    ITEMS_INDEX_JSON.write_text(
-        json.dumps(slim_items, ensure_ascii=False, separators=(",", ":")),
-        encoding="utf-8",
-    )
-    ITEMS_BODIES_JSON.write_text(
-        json.dumps(bodies, ensure_ascii=False, separators=(",", ":")),
-        encoding="utf-8",
-    )
+    _write_data(ITEMS_INDEX_JSON, json.dumps(slim_items, ensure_ascii=False, separators=(",", ":")))
+    _write_data(ITEMS_BODIES_JSON, json.dumps(bodies, ensure_ascii=False, separators=(",", ":")))
     # 同步生成 JS 包装文件，确保直接双击 index.html (file://) 时无 CORS 限制也能加载真实数据、企业库与会议日历
-    ITEMS_JS.write_text(f"window.__DESK_DATA__ = {js_payload};\n", encoding="utf-8")
+    _write_data(ITEMS_JS, f"window.__DESK_DATA__ = {js_payload};\n")
 
 
 class PublicFilter:
@@ -2834,22 +2931,53 @@ def _prefix_rule(prefix):
 EXCLUDED_ITEM_RE = PublicFilter()
 
 
-def merge_items(existing: list[dict], incoming: list[dict], max_keep: int = 600) -> tuple[list[dict], int]:
+def _doi_key(value: str) -> str:
+    """统一 DOI 链接和大小写，保留标识符中的标点。"""
+    raw = str(value or "").strip()
+    if re.match(r"^https?://(?:dx\.)?doi\.org/", raw, re.I):
+        raw = urllib.parse.unquote(urllib.parse.urlsplit(raw).path[1:])
+    raw = re.sub(r"^doi:\s*", "", raw, flags=re.I).casefold()
+    return raw if raw.startswith("10.") and "/" in raw else ""
+
+
+def _paper_doi(item: dict) -> str:
+    return _doi_key((item.get("paper") or {}).get("doi") or item.get("url"))
+
+
+def excluded_paper_dois(cfg: dict) -> set[str]:
+    """人工核对过的公开 DOI，只限制自动收录，不删除库中或手动添加的记录。"""
+    values = (cfg.get("sources") or {}).get("excluded_paper_dois") or []
+    return {key for value in values if (key := _doi_key(value))}
+
+
+def _bid_key(item):
+    """公告主键优先使用政采原链，同一公告可能经转载或 HTTP(S) 两种入口收录。"""
+    p = item.get("project") or {}
+    if p.get("kind") != "bid":
+        return ""
+    return alerts.ccgp_key(alerts.ccgp_url(item)) or item.get("url") or ""
+
+
+def merge_items(existing: list[dict], incoming: list[dict], max_keep: int = 600, *,
+                excluded_dois=()) -> tuple[list[dict], int]:
     def _is_excluded(it: dict) -> bool:
         ai = it.get("ai") or {}
         blob = " ".join(str(x or "") for x in (it.get("title"), it.get("sum"), it.get("full_text"), ai.get("title_zh"), ai.get("abstract_zh")))
         return bool(EXCLUDED_ITEM_RE.search(blob))
 
     existing = [x for x in existing if not _is_excluded(x)]
-    incoming = [x for x in incoming if not _is_excluded(x)]
+    incoming = [x for x in incoming if not _is_excluded(x) and _paper_doi(x) not in excluded_dois]
     by_id: dict[str, dict] = {}
     by_doi: dict[str, dict] = {}
     by_url: dict[str, dict] = {}
+    by_bid: dict[str, dict] = {}
     by_title: dict[str, dict] = {}
 
     def index_item(it: dict) -> None:
         by_id[it["id"]] = it
-        doi = norm_key((it.get("paper") or {}).get("doi") or "")
+        if key := _bid_key(it):
+            by_bid[key] = it
+        doi = _paper_doi(it)
         if doi:
             by_doi[doi] = it
         u = (it.get("url") or "").strip().rstrip("/").lower()
@@ -2865,23 +2993,33 @@ def merge_items(existing: list[dict], incoming: list[dict], max_keep: int = 600)
 
     added = 0
     for inc in incoming:
-        doi = norm_key((inc.get("paper") or {}).get("doi") or "")
+        doi = _paper_doi(inc)
         u = (inc.get("url") or "").strip().rstrip("/").lower()
         tk = norm_key(inc.get("title") or "")
-        match = (
-            by_id.get(inc["id"])
-            or (by_doi.get(doi) if doi else None)
-            or (by_url.get(u) if u else None)
-            or (by_title.get(tk) if len(tk) >= 12 else None)
-        )
+        bid_key = _bid_key(inc)
+        match = by_id.get(inc["id"]) or by_bid.get(bid_key) or by_doi.get(doi)
+        if not match:
+            candidate = by_url.get(u) or by_title.get(tk)
+            if candidate and bid_key and _bid_key(candidate) != bid_key and by_url.get(u) is not candidate:
+                # 同名、不同公告（包括再次招标）必须独立保存。
+                candidate = None
+            # 同题或共用落地页的两篇论文若各有明确且不同的 DOI，分别保留。
+            if candidate and (not doi or not _paper_doi(candidate)):
+                match = candidate
         if match:
-            if (inc.get("project") or {}).get("checked") and match.get("url") == inc.get("url"):
+            if (inc.get("project") or {}).get("checked") and (
+                    match.get("url") == inc.get("url") or (bid_key and _bid_key(match) == bid_key)):
                 prior = match.get("project") or {}
                 fresh = copy.deepcopy(inc["project"])
-                for field in ("number", "buyer", "amount", "supplier", "fileStart", "fileEnd", "deadline", "planMonth"):
+                for field in ("number", "buyer", "amount", "supplier", "planMonth"):
                     if not fresh.get(field) and prior.get(field):
                         fresh[field] = prior[field]
+                # 截止日和领标期以同一次核验为准，不能拼接新旧日期生成“可领标”。
+                if fresh.get("planMonth") and not fresh.get("credit"):
+                    fresh["credit"] = "预计采购时间 " + fresh["planMonth"]
                 match["project"] = fresh
+                if bid_key:
+                    by_bid[bid_key] = match
                 # 已核验公告仅联动更新公开摘要，保留个人精读和批注。
                 if (inc.get("full_text") and (match.get("ai") or {}).get("model") == "公开来源摘要"
                         and (inc.get("ai") or {}).get("model") == "公开来源摘要"):
@@ -3010,13 +3148,20 @@ def _extract_google_patent(url: str) -> tuple[str, dict]:
     return "\n\n".join(parts), extra
 
 
-def _extract_paper_by_doi(doi: str) -> dict | None:
+def _extract_paper_by_doi(doi: str, limits=None) -> dict | None:
     """按 DOI 从 OpenAlex / Europe PMC 补全项目专项论文的完整英文摘要、作者与 OA PDF。"""
-    clean_doi = re.sub(r"^https?://(dx\.)?doi\.org/", "", (doi or "").strip(), flags=re.I).strip()
+    clean_doi = _doi_key(doi)
     if not clean_doi:
         return None
     try:
-        w = http_get_json(f"https://api.openalex.org/works/https://doi.org/{urllib.parse.quote(clean_doi, safe='/')}", timeout=12)
+        limits = limits or SourceLimits()
+        try:
+            url = f"https://api.openalex.org/works/https://doi.org/{urllib.parse.quote(clean_doi, safe='/')}"
+            w = limits.call(http_get_json, url, timeout=12)
+            if not isinstance(w, dict) or _doi_key(w.get("doi")) != clean_doi:
+                w = {}
+        except (OSError, ValueError, SourcePaused):
+            w = {}  # 主站限流、未收录或响应异常，继续查 Europe PMC。
         abs_txt = reconstruct_openalex_abstract(w.get("abstract_inverted_index"))
         authors = ", ".join((a.get("author") or {}).get("display_name", "") for a in (w.get("authorships") or [])[:10] if (a.get("author") or {}).get("display_name"))
         if len(w.get("authorships") or []) > 10:
@@ -3043,9 +3188,10 @@ def _extract_paper_by_doi(doi: str) -> dict | None:
         # OpenAlex 缺摘要时尝试 Europe PMC 兜底
         try:
             ep_q = urllib.parse.quote(f'DOI:"{clean_doi}"')
-            ep = http_get_json(f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&pageSize=1&query={ep_q}", timeout=10)
+            ep = limits.call(http_get_json, f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&pageSize=1&query={ep_q}", timeout=10)
             r0 = (ep.get("resultList", {}).get("result") or [None])[0]
-            if r0 and len(r0.get("abstractText") or "") >= 80:
+            if (r0 and _doi_key(r0.get("doi")) == clean_doi
+                    and len(r0.get("abstractText") or "") >= 80):
                 out["abstract"] = clean_text(r0["abstractText"])
                 if not out["authors"] and r0.get("authorString"):
                     out["authors"] = clean_text(r0["authorString"])
@@ -3065,52 +3211,62 @@ def _extract_paper_by_doi(doi: str) -> dict | None:
                         out["abstract"] = sp_abs
             except Exception:
                 pass
-        return out
+        return out if w or out["abstract"] else None
     except Exception:
         return None
 
 
-def _resolve_gnews_via_bing(title: str) -> tuple[str, str]:
+def _news_overlap(headline: str, candidate: str) -> float:
+    """按原标题的连续汉字对和完整英文词计算覆盖率，避免泛词相同就串稿。"""
+    def tokens(text):
+        return set(re.findall(r"(?=([\u4e00-\u9fff]{2}|(?<![a-z0-9])[a-z0-9]{2,}(?![a-z0-9])))",
+                              (text or "").lower()))
+    wanted = tokens(headline)
+    return len(wanted & tokens(candidate)) / len(wanted) if len(wanted) >= 4 else 0.0
+
+
+def _resolve_gnews_via_bing(title: str, limits=None) -> tuple[str, str]:
     """针对 news.google.com 跳转链，优先按逗号前核心主句通过 Bing News 反查直达原文并抽取正文。"""
     raw_t = (title or "").strip()
     core = re.split(r"[，,：:|｜]", raw_t)[0].strip()
     core = re.sub(r"[“”\"'【】\[\]（）()]", " ", core).strip()
     if len(core) < 5:
         return "", ""
-    want = set(re.findall(r"[\u4e00-\u9fff]{2}|[a-z0-9]{3,}", core.lower()))
-    for q in [core, re.sub(r"[，,：:、]", " ", raw_t)[:34]]:
+    limits = limits or SourceLimits()
+    for q in dict.fromkeys([core, re.sub(r"[，,：:、]", " ", raw_t)[:34]]):
         try:
             rss_url = f"https://www.bing.com/news/search?q={urllib.parse.quote(q)}&format=rss"
-            raw = http_get(rss_url, timeout=10)
+            raw = limits.call(http_get, rss_url, timeout=10)
             root = ET.fromstring(raw)
             best_link, best_desc, best_ov = "", "", 0
             for row in root.findall("./channel/item")[:8]:
                 rt = clean_text(row.findtext("title") or "")
                 rd = clean_text(row.findtext("description") or "")
                 rl = (row.findtext("link") or "").strip()
-                got = set(re.findall(r"[\u4e00-\u9fff]{2}|[a-z0-9]{3,}", (rt + " " + rd).lower()))
-                ov = len(want & got)
+                ov = _news_overlap(raw_t, rt)
                 if ov > best_ov:
                     best_ov = ov
                     qs = urllib.parse.parse_qs(urllib.parse.urlsplit(rl).query)
                     best_link = (qs.get("url") or [rl])[0]
                     best_desc = rd
-            if best_ov >= max(2, min(3, len(want))):
-                if best_link and best_link.startswith("http") and "bing.com" not in best_link:
+            if best_ov >= 0.68:
+                if best_link.startswith(("https://", "http://")) and "bing.com" not in best_link:
                     ft = fetch_article_fulltext(best_link, timeout=10)
-                    if len(ft) >= 140:
+                    if len(ft) >= 140 and _news_overlap(raw_t, ft[:2000]) >= 0.50:
                         return ft, best_link
-                if len(best_desc) >= 55:
-                    return best_desc, best_link
+                    if len(best_desc) >= 90 and _news_overlap(raw_t, best_desc) >= 0.60:
+                        return best_desc, best_link
+        except SourcePaused:
+            break
         except Exception:
             continue
     return "", ""
 
 
-def _enrich_single_project_item(it: dict) -> bool:
+def _enrich_single_project_item(it: dict, limits=None) -> bool:
     """为单条项目追踪条目补全真实正文/专利说明书/论文摘要/招采详情与重点标粗摘要。"""
     proj = it.get("project")
-    if not proj or proj.get("checked") or proj.get("reviewChange") or len((it.get("full_text") or "").strip()) >= 220:
+    if not proj or proj.get("checked") or proj.get("summaryVerified") or proj.get("reviewChange") or len((it.get("full_text") or "").strip()) >= 220:
         return False
     kind = proj.get("kind", "")
     url = (it.get("url") or "").strip()
@@ -3125,8 +3281,8 @@ def _enrich_single_project_item(it: dict) -> bool:
                 changed = True
         elif kind == "paper" or "doi.org/" in url:
             doi = proj.get("doi") or (url if "doi.org/" in url else "")
-            info = _extract_paper_by_doi(doi)
-            if info:
+            info = _extract_paper_by_doi(doi, limits)
+            if info and not EXCLUDED_ITEM_RE.search(json.dumps(info, ensure_ascii=False)):
                 p_meta = it.get("paper") or {}
                 for k in ("authors", "journal", "year", "doi", "cited_by", "is_oa"):
                     if info.get(k):
@@ -3163,12 +3319,14 @@ def _enrich_single_project_item(it: dict) -> bool:
                         proj["primary"] = m_gov.group(1).strip()
                 changed = True
         elif "news.google.com" in url:
-            ft, real_u = _resolve_gnews_via_bing(it.get("title") or "")
+            ft, real_u = _resolve_gnews_via_bing(it.get("title") or "", limits)
             ft = to_simplified_zh(ft)
             if len(ft) >= 90 and not EXCLUDED_ITEM_RE.search(ft):
                 it["full_text"] = ft[:5000]
                 if real_u and real_u.startswith("http") and "bing.com" not in real_u:
                     proj["resolved_url"] = real_u
+                    if proj.pop("bodyUnverified", False):
+                        proj.pop("credit", None)
                 changed = True
     except Exception:
         return False
@@ -3184,22 +3342,24 @@ def _enrich_single_project_item(it: dict) -> bool:
     return changed
 
 
-def enrich_project_items(items: list[dict], max_items: int = 120) -> int:
+def enrich_project_items(items: list[dict], max_items: int = 120, limits=None) -> int:
     """并发为项目追踪条目补全真实正文、专利说明书、论文摘要与招采明细。"""
-    cands = [x for x in items if x.get("project") and len((x.get("full_text") or "").strip()) < 220][:max_items]
+    cands = [x for x in items if x.get("project") and not x["project"].get("summaryVerified") and len((x.get("full_text") or "").strip()) < 220][:max_items]
     if not cands:
         return 0
     done = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
-        for ok in ex.map(_enrich_single_project_item, cands):
+        enrich = functools.partial(_enrich_single_project_item, limits=limits or SourceLimits())
+        for ok in ex.map(enrich, cands):
             if ok:
                 done += 1
     return done
 
 
 def _bid_noise(item: dict) -> bool:
-    return ((item.get("project") or {}).get("kind") == "bid"
-            and alerts.is_bid_noise(item.get("title"), (item.get("sum") or "") + " " + (item.get("full_text") or "")))
+    is_bid = ((item.get("project") or {}).get("kind") == "bid"
+              or "采购招标" in (item.get("tags") or []))
+    return is_bid and alerts.is_bid_noise(item.get("title"), (item.get("sum") or "") + " " + (item.get("full_text") or ""))
 
 
 def update_bid_reviews(items: list[dict], now: dt.datetime | None = None) -> None:
@@ -3207,7 +3367,6 @@ def update_bid_reviews(items: list[dict], now: dt.datetime | None = None) -> Non
     now = now or dt.datetime.now(project_sources.CN)
     if now.tzinfo:
         now = now.astimezone(project_sources.CN)
-    today = now.date().isoformat()
     cutoff = (now.date() - dt.timedelta(days=30)).isoformat()
     notices = {}
     originals = []
@@ -3217,29 +3376,62 @@ def update_bid_reviews(items: list[dict], now: dt.datetime | None = None) -> Non
             continue
         p.pop("reviewChange", None)
         p.pop("closedByNotice", None)
-        title, url = item.get("title") or "", item.get("url") or ""
-        number = (p.get("number") or "").strip()
+        title, url = item.get("title") or "", p.get("primary") or item.get("url") or ""
+        number = (p.get("number") or "").strip().casefold()
         day = item.get("date") or ""
+        text = item.get("full_text") or ""
         result = alerts.is_bid_result(title, url)
-        if result or alerts.is_bid_change(title, url):
-            if number:
-                notices.setdefault(number, []).append((day, result))
-            if re.search(r"结果类型\s*[：:]\s*(?:废标|流标|终止)", item.get("full_text") or ""):
+        change = alerts.is_bid_change(title, url)
+        if result or change:
+            # 更正公告也可能明确宣告废标，此时原公告同样应停报。
+            if re.search(r"结果类型\s*[：:]\s*(?:废标|流标|终止)", text):
                 p["closedByNotice"] = True
+                result = True
+            if result and not change and text and not p.get("amount") and not re.search(r"废标|流标|撤销|终止|取消", title):
+                amount = alerts.bid_amount(text, is_result=True)
+                if amount:
+                    p["amount"] = amount
+            if number and day:
+                notices.setdefault(number, []).append((day, result))
             continue
-        if p.get("planMonth") or re.search(r"采购意向|征求意见|需求公示|招标预告", title):
+        if p.get("planMonth") or "采购意向" in title or "预计采购时间" in (p.get("credit") or ""):
+            if not p.get("planMonth") or not p.get("amount"):
+                month, amount = alerts.intention_fields(text, title)
+                month = alerts.plan_month(p.get("credit") or "") or month
+                if month and not p.get("planMonth"):
+                    p["planMonth"] = month
+                if amount and not p.get("amount"):
+                    p["amount"] = amount
+            continue
+        if not p.get("amount") and text:
+            amount = alerts.bid_amount(text)
+            if amount:
+                p["amount"] = amount
+        if re.search(r"征求意见|需求公示|招标预告", title):
             continue
         deadline = (p.get("deadline") or "").replace("T", " ")
-        if deadline:
-            if deadline[:10] < today or (len(deadline) >= 16 and deadline[:16] <= now.strftime("%Y-%m-%d %H:%M")):
-                continue
-        elif (day and day < cutoff) or (p.get("fileEnd") or "9999")[:10] < today:
+        end = deadline or (p.get("fileEnd") or "").replace("T", " ")
+        if not deadline and day and day < cutoff:
             continue
-        originals.append((p, number, day))
+        if end:
+            try:
+                if len(end) == 10:
+                    if dt.date.fromisoformat(end) < now.date():
+                        continue
+                else:
+                    instant = dt.datetime.fromisoformat(re.sub(r"^(\d{4}-\d\d-\d\d )(\d):", r"\g<1>0\2:", end))
+                    if instant.tzinfo:
+                        instant = instant.astimezone(project_sources.CN).replace(tzinfo=None)
+                    if instant <= now.replace(tzinfo=None):
+                        continue
+            except ValueError:
+                continue
+        if day and number:
+            originals.append((p, number, day))
 
     for p, number, day in originals:
         later = [result for date, result in notices.get(number, ()) if date >= day]
-        if later or p.get("inlineChange"):
+        if later:
             p["reviewChange"] = True
         if any(later):
             p["closedByNotice"] = True
@@ -3258,10 +3450,17 @@ def _merge_during_refresh(before: list[dict], fetched: list[dict], latest: list[
             result[key] = current
             continue
         row = result[key]
+        # URL 被用户换掉后，本轮按旧地址抓取的正文、摘要和公告字段均失效。
+        if current.get("url") != old.get("url"):
+            result[key] = current
+            continue
+        for field in old.keys() - current.keys():
+            row.pop(field, None)
         for field, value in current.items():
             if field not in old or value != old[field]:
                 row[field] = value
-    return sorted(result.values(), key=lambda x: (x.get("date", ""), x.get("updated", 0)), reverse=True)
+    return sorted((x for x in result.values() if not _bid_noise(x)),
+                  key=lambda x: (x.get("date", ""), x.get("updated", 0)), reverse=True)
 
 
 def run_fetch_pipeline(cfg: dict | None = None, do_ai: bool = True, do_push: bool = False, *,
@@ -3274,17 +3473,18 @@ def run_fetch_pipeline(cfg: dict | None = None, do_ai: bool = True, do_push: boo
     incoming: list[dict] = []
     logs: list[dict] = []
 
+    limits = SourceLimits()
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
         futs = [
-            ex.submit(fetch_openalex_queries, cfg),
-            ex.submit(fetch_openalex_scholars, cfg),
-            ex.submit(fetch_openalex_journals, cfg),
+            ex.submit(fetch_openalex_queries, cfg, limits),
+            ex.submit(fetch_openalex_scholars, cfg, limits),
+            ex.submit(fetch_openalex_journals, cfg, limits),
             ex.submit(fetch_pubmed, cfg),
             ex.submit(fetch_clinical_trials, cfg),
             ex.submit(fetch_huggingface_papers, cfg),
             ex.submit(fetch_github_repos, cfg),
-            ex.submit(fetch_all_rss, cfg),
-            ex.submit(project_sources.collect, http_get, stable_id, EXCLUDED_ITEM_RE, existing),
+            ex.submit(fetch_all_rss, cfg, limits),
+            ex.submit(project_sources.collect, http_get, stable_id, EXCLUDED_ITEM_RE, existing, limits),
         ]
         for f in concurrent.futures.as_completed(futs):
             its, lgs = f.result()
@@ -3296,8 +3496,9 @@ def run_fetch_pipeline(cfg: dict | None = None, do_ai: bool = True, do_push: boo
 
     max_keep = int(cfg.get("app", {}).get("max_items_keep", 600))
     merged, added = merge_items([x for x in existing if not _bid_noise(x)],
-                                [x for x in incoming if not _bid_noise(x)], max_keep=max_keep)
-    enrich_project_items(merged, max_items=36)
+                                [x for x in incoming if not _bid_noise(x)], max_keep=max_keep,
+                                excluded_dois=excluded_paper_dois(cfg))
+    enrich_project_items(merged, max_items=36, limits=limits)
     update_bid_reviews(merged)
 
     # 若启用了大模型，自动对最新未精读的若干条目生成五维结构化总结
@@ -3317,41 +3518,20 @@ def run_fetch_pipeline(cfg: dict | None = None, do_ai: bool = True, do_push: boo
                 ai_errors.append(f"{it.get('title', '')[:30]}: {type(e).__name__}")
                 break
 
-    # 对所有尚未有中文编译、缺少标粗摘要、或之前翻译遇限流仍残留英文的条目，自动自愈并发重译（零 Key 可用）
-    def _needs_zh(x: dict) -> bool:
-        ai = x.get("ai") or {}
-        tz = ai.get("title_zh") or ""
-        az = ai.get("abstract_zh") or ""
-        cs = ai.get("card_summary") or ""
-        if not tz or not az or not cs:
-            return True
-        if is_mostly_english(tz) or (len(az) >= 40 and is_mostly_english(az)) or (len(cs) >= 30 and is_mostly_english(cs)):
-            return True
-        if any(is_mostly_english(ai.get(k) or "") for k in ("problem", "method", "result", "insight")):
-            return True
-        return False
-
-    need_zh = [x for x in merged if _needs_zh(x)]
+    # 翻译不完整的条目下次可重试。对新旧记录执行相同的离线清理。
+    need_zh = [x for x in merged if needs_zh(x)]
     if need_zh:
-        def _loc(item: dict) -> tuple[dict, dict]:
-            return item, _build_local_zh_summary(item)
-
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
-            for item, ai_obj in ex.map(_loc, need_zh):
-                item["ai"] = ai_obj
-                if ai_obj.get("tldr") and (not item.get("sum") or is_mostly_english(item.get("sum", ""))):
-                    item["sum"] = ai_obj["tldr"]
-
+            for item, ai in zip(need_zh, ex.map(_build_local_zh_summary, need_zh)):
+                item["ai"] = ai
     for item in merged:
-        ai = item.get("ai") or {}
-        title = ai.get("title_zh") or item.get("title") or ""
-        if title == "Async Attention":
-            ai["title_zh"] = "异步注意力"
-        elif not re.search(r"[\u3400-\u9fff]", title):
-            summary = ai.get("card_summary") or item.get("sum") or ""
-            if re.search(r"[\u3400-\u9fff]", summary[:60]):
-                ai["title_zh"] = summary[:60].split("。")[0]
-        item["ai"] = ai
+        ai = item["ai"] = normalize_reader_ai(item)
+        if item.get("full_text"):
+            item["full_text"] = clean_reader_text(item["full_text"])
+        summary = _reader_field(item.get("sum"))
+        if not summary or summary.endswith(("…", "...")) or summary in (_BODY_PENDING, _CITATION_ONLY):
+            summary = ai["tldr"]
+        item["sum"] = summary
 
     briefing = build_executive_briefing(merged, cfg, use_llm=bool(do_ai and llm_is_ready(cfg)))
     daily_summary = build_daily_summary_paragraphs(merged, cfg, briefing=briefing)
@@ -3371,6 +3551,7 @@ def run_fetch_pipeline(cfg: dict | None = None, do_ai: bool = True, do_push: boo
         "daily_summary": daily_summary,
         "weekly_archive": weekly_archive,
         "sources": logs,
+        "rate_limits": limits.report(),
         "push_results": [{"channel": r["channel"], "ok": r["ok"]} for r in push_results],
     }
     with lock:
@@ -3413,6 +3594,10 @@ def main() -> None:
     print(f"[{dt.datetime.now().strftime('%H:%M:%S')}] 开始抓取多源文献与热点资讯...")
     meta = run_fetch_pipeline(cfg, do_ai=not args.no_ai, do_push=args.push)
     print(f"抓取完成：总计 {meta['total_items']} 条（本次新增 {meta['new_items']} 条，AI 精读 {meta['ai_summarized']} 条）")
+    for host, stats in meta["rate_limits"].items():
+        print(f"  [来源] {host} 请求 {stats['requests']}，HTTP 429 共 {stats['http_429']} 次，"
+              f"重试 {stats['retries']}，恢复 {stats['recovered']}，跳过 {stats['skipped']}，"
+              f"{stats['stopped'] or '本轮未暂停'}")
     for lg in meta["sources"]:
         if lg["status"] == "ok":
             print(f"  ✓ {lg['source']}: {lg['count']} 条")

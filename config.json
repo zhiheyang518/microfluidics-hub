@@ -7,6 +7,13 @@
     "auto_ai_limit_per_run": 8
   },
   "sources": {
+    "excluded_paper_dois": [
+      "10.1117/1.oe.65.11.117106",
+      "10.1021/acs.analchem.6c04353",
+      "10.1007/s00203-026-05245-2",
+      "10.1007/s11433-026-3096-4",
+      "10.1021/acs.nanolett.6c03593"
+    ],
     "openalex_queries": [
       {
         "name": "项目追踪 · 金属有机框架连续合成",
