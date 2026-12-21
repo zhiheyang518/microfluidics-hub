@@ -278,6 +278,67 @@ class AlertsTest(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(alerts.bid_amount(text), '')
 
+    def test_campus_procurement_list_paths_and_topics(self):
+        ps = fetcher.project_sources
+        today = dt.date(2026, 12, 21)
+        samples = [
+            ('/hwcggg/index.htm', '/hwcggg/ab12.htm', '微通道玻璃反应器采购公告', ['equip']),
+            ('/xjtycg/cggg.htm', '/info/1075/101.htm', '微反实验装置采购公告', ['equip']),
+            ('/zfcg/cggg.htm', '/info/1114/102.htm', '多孔矿物材料制备设备招标公告', ['mof']),
+            ('/sbl/list.htm', '/2026/1210/c4612a201/page.htm', '纳米粒度仪快速采购公告', ['silica', 'beads']),
+            ('/sbl_4617/list.htm', '/2026/1210/c4617a202/page.htm', '气体吸附分析仪成交公告', ['mof']),
+        ]
+        for suffix, link, title, expected in samples:
+            with self.subTest(suffix=suffix):
+                src = next(s for s in ps.LISTS if s[1].endswith(suffix))
+                def row(href, name, day='2026-12-10'):
+                    return f'<li><a href="{href}">{name}</a><span>{day}</span></li>'
+                page = (row(link, title) + row('https://example.org'+link, title) + row('/other', title)
+                        + row(link, title, '2026-02-30') + row(link, '微通道换热器采购公告')
+                        + row(link, '气体灭火钢瓶检测采购公告') + row(link, '通用储能电站采购公告'))
+                _, hits = ps.listing(page.encode(), src, today)
+                item, = [ps.make_item(h, fetcher.stable_id, dt.datetime.now(ps.CN)) for h in hits]
+                self.assertEqual((item['title'], item['project']['topics']), (title, expected))
+                self.assertTrue(item['url'].endswith(link))
+        self.assertFalse(ps.TOPIC.search('微通道玻璃反应器采购公告'))
+
+    def test_official_equipment_search_and_fire_relevance(self):
+        for keywords in (alerts.CCGP_KEYWORDS, alerts.ZCY_KEYWORDS):
+            patterns = {row[0]: row[-1] for row in keywords}
+            for kw, phrase in [('微通道', '微通道玻璃反应器'), ('微反应器', '连续流微反应器'),
+                               ('器官芯片', '器官芯片培养系统'), ('微液滴', '微液滴高通量筛选系统'),
+                               ('微全流控', '微全流控制备模块'), ('微反实验装置', '高压微反实验装置')]:
+                self.assertTrue(alerts._search_candidate(phrase+'采购公告', '', patterns[kw]))
+            self.assertFalse(alerts._search_candidate('微通道换热器采购公告', '', patterns['微通道']))
+            self.assertFalse(alerts._search_candidate('储能模块充放电测试设备采购公告', '', patterns['储能']))
+            self.assertTrue(alerts._search_candidate('储能电站消防设备招标公告', '', patterns['储能']))
+
+    def test_campus_mirrors_keep_rebids_and_award_separate(self):
+        def item(host, path):
+            link = f'https://{host}.sdju.edu.cn/2026/0915/{path}/page.htm'
+            return dict(url=link, id=fetcher.stable_id(link), title='微通道反应系统快速采购公告',
+                        date='2026-09-15', project=dict(kind='bid'))
+        first = item('www', 'c7235a100')
+        fresh = [item('zbb', 'c4612a100'), item('zbb', 'c4612a101'), item('zbb', 'c4617a102')]
+        fresh[-1]['title'] = '微通道反应系统快速采购成交公告'
+        merged, added = fetcher.merge_items([first], fresh)
+        self.assertEqual((len(merged), added), (3, 2))
+        first['project']['primary'] = 'https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202609/t20260915_12345.htm'
+        self.assertEqual(fetcher._bid_key(first), alerts.ccgp_key(first['project']['primary']))
+        text = '快速采购项目，编号为：DEMO-123。经评审，确定示例仪器有限公司为成交单位，成交价格为174380元。'
+        self.assertEqual(alerts.bid_number(text), 'DEMO-123')
+        self.assertEqual(alerts.bid_supplier(text), '示例仪器有限公司')
+        self.assertEqual(alerts.bid_amount(text, True), '成交 174380 元')
+        self.assertEqual(alerts.bid_amount(text), '')
+        self.assertEqual(alerts.bid_supplier('拟推荐示例仪器有限公司为成交候选人'), '')
+
+    def test_supplier_after_price_column(self):
+        title = '序号 中标（成交）金额(元) 中标供应商名称 中标供应商地址 评审总得分 '
+        row = '1 总价：180000（元） 示例仪器有限责任公司 示例路 82.74'
+        self.assertEqual(alerts.bid_supplier(title + row), '示例仪器有限责任公司')
+        self.assertEqual(alerts.bid_supplier(title + '无有效报价，代理机构：示例公司'), '')
+        self.assertEqual(alerts.bid_supplier(row), '')
+
     def test_overseas_circuit_breakers(self):
         today, excluded = dt.date(2026, 12, 16), re.compile('排除样例')
         for site in ('ccgp', 'zcy'):

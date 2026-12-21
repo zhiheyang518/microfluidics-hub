@@ -211,6 +211,20 @@ class LocalDeskTests(unittest.TestCase):
             {'role': '代理机构', 'org': '示例代理公司', 'value': '010-23456789'},
         ])
 
+    def test_buyer_detail_keeps_a_distinct_summary_phone_unattributed(self):
+        self.open()
+        result = self.page.evaluate("""()=>{
+          const sample={project:{kind:'bid',buyer:'示例大学'},full_text:
+            '采购单位联系方式 010-12345678 代理机构名称 示例代理公司 代理机构地址 示例路 '+
+            '1.采购人信息 单位名称：示例大学 单位地址：示例路 联系人：采购专员 联系电话：010-23456789 '+
+            '2.采购代理机构信息 单位名称：示例代理公司 地址：示例路 联系电话：010-34567890'};
+          const current=bidContactRows(sample)[0];
+          sample.project.buyer='其他单位';
+          return [current,bidContactRows(sample)[0]];
+        }""")
+        self.assertEqual(result[0]['value'], '正文 · 采购专员 010-23456789 ｜ 概要 · 010-12345678')
+        self.assertEqual(result[1]['value'], '010-12345678')
+
     def test_bid_contacts_use_only_the_current_notice(self):
         self.open()
         result = self.page.evaluate(r"""()=>{

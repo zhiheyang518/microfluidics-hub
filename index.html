@@ -2367,7 +2367,7 @@ function bidContactRows(it){
   };
   const buySection=section(/采购人信息|招标人信息/);
   const agentSection=section(/(?:采购|招标)?代理机构信息/);
-  const org=s=>take(s,/名称[ :]+([^\n:]{2,72}?)(?= *地 *址| *联系| *邮 *编|\n|$)/);
+  const org=s=>take(s,/名称[ :]+([^\n:]{2,72}?)(?= *(?:单位)?地 *址| *联系| *邮 *编|\n|$)/);
   const inquiry=s=>{
     s=s.split(/质疑|监督|投诉|传真号码|开户银行/)[0];
     const who=take(s,/(?:项目)?联系人(?:\(询问\))?[ :]+([^\n:]{1,50}?)(?= *(?:项目)?联系(?:方式|电话)| *电话|\n|$)/);
@@ -2386,7 +2386,14 @@ function bidContactRows(it){
   const project=phone?bidContactText([name,phone].filter(Boolean).join(' ')):
     inquiry(text.split(/项目联系方式(?!\(询问\))/)[1]||take(text,/(项目联系人: *[^\n]{1,75}\s*电话: *[^\n]{1,110})/));
   add(name?'项目联系人':'项目咨询','',project||(/^[\p{Script=Han}、, ·]{2,50}$/u.test(name)?name:''));
-  add('采购单位',purchaser,detail(buyer,buySection));
+  // 同一采购单位在正文和概要留下不同号码时，姓名仅随正文号码显示。
+  const summaryPhone=bidContactText(buyer),buyerDetail=inquiry(buySection);
+  const bodyPhone=buyerDetail.match(bidChannel)?.[0];
+  const splitBuyer=purchaser&&org(buySection)===purchaser&&bodyPhone&&
+    summaryPhone.match(bidChannel)?.[0]===summaryPhone&&!summaryPhone.includes('@')&&
+    buyerDetail.endsWith(' '+bodyPhone)&&!bodyPhone.includes('@')&&
+    bodyPhone.replace(/\D/g,'')!==summaryPhone.replace(/\D/g,'');
+  add('采购单位',purchaser,splitBuyer?'正文 · '+buyerDetail+' ｜ 概要 · '+summaryPhone:detail(buyer,buySection));
   if(!purchaser&&/(?:大学|学院|研究院|研究所)$/.test(it.src))add('发布单位',it.src,'');
   add('代理机构',agencyName,detail(agency,agentSection));
   // 部分单位只公布了联系行，没有标注归属。保留原有对应关系，不猜测所属机构。

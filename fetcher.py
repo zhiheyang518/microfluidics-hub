@@ -3003,7 +3003,14 @@ def _bid_key(item):
     p = item.get("project") or {}
     if p.get("kind") != "bid":
         return ""
-    return alerts.ccgp_key(alerts.ccgp_url(item)) or item.get("url") or ""
+    if primary := alerts.ccgp_key(alerts.ccgp_url(item)):
+        return primary
+    link = item.get("url") or ""
+    # 上海电机学院主站与采购站共用文章编号，但栏目号不同。只合并同日同文，不合并同名重招。
+    mirror = re.fullmatch(r"https://(?:www|zbb)\.sdju\.edu\.cn/(20\d{2}/\d{4})/c\d+a(\d+)/page\.htm", link)
+    if mirror:
+        return f"sdju:{mirror[1]}:{mirror[2]}"
+    return link
 
 
 def merge_items(existing: list[dict], incoming: list[dict], max_keep: int = 600, *,

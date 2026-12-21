@@ -280,7 +280,7 @@ def plan_month(text):
 
 # 同一次匹配限定表头单位、金额和行内单位，避免从其他采购行借用单位。
 AMOUNT_RE = re.compile(
-    r'(?P<label>预算总?金额|总预算金额|采购预算(?:金额)?|最高(?:投标)?限价|报价总额不得超过|总?(?:中标(?:[（(]成交[）)])?|成交)总?金额)'
+    r'(?P<label>预算总?金额|总预算金额|采购预算(?:金额)?|最高(?:投标)?限价|报价总额不得超过|总?(?:中标(?:[（(]成交[）)])?|成交)总?金额|(?:中标|成交)价格)'
     r'(?:\s*[（(]如有[）)])?[：:\s为]*'
     r'(?:[（(]?\s*(?:人民币[：:，,\s]*)?(?P<head>亿元|万元|元)\s*[）)]?)?'
     r'[：:\s｜|]*(?P<currency>[（(]?人民币[）)]?|[￥¥])?[：:\s￥¥]*'
@@ -369,7 +369,7 @@ def intention_fields(content, title=''):
 
 
 def bid_number(text):
-    m = re.search(r'(?:项目(?:代理)?|招标)编号[：:\s]+'
+    m = re.search(r'(?:(?:项目(?:代理)?|招标)编号为?|(?:采购项目[，,]\s*|现进行)编号为)[：:\s]+'
                   r'([A-Za-z0-9\[\]/_-]{5,}(?:[（(](?:第\d+次|[A-Za-z0-9/_-]+)[）)])?|[\u4e00-\u9fff]{1,8}第\d+号)', text)
     return m[1] if m else ''
 
@@ -392,6 +392,13 @@ def bid_supplier(text):
             r'供应商名称\s+供应商地址\s+(?:统一社会信用代码\s+企业办公电话\s+)?'
             r'中标(?:（成交）)?金额(?:\(万元\))?\s+(?:(?:评审总?得分|评审报价)\s+)?(?:\d+\s+)?'
             r'([^\s；;，,。]{2,60}公司)(?=\s)', text)
+    if not names:
+        # 部分结果表按「金额、名称、地址」排列，只接收表头后的明确成交行。
+        names = re.findall(
+            r'(?:中标|成交)供应商名称\s+(?:中标|成交)供应商地址\s+(?:评审总?得分\s+)?'
+            r'\d+\s+总价[：:]\s*[\d,，.]+\s*[（(]元[）)]\s+([^\s；;，,。]{2,60}公司)(?=\s|$)', text)
+    if not names:
+        names = re.findall(r'(?:确定|确认)([\u4e00-\u9fffA-Za-z0-9（）()·]{2,58}公司)为(?:成交|中标)单位', text)
     return '、'.join(dict.fromkeys(names))
 
 
@@ -408,18 +415,28 @@ CCGP_HEADERS = {
     'Accept': 'text/html,application/xhtml+xml,*/*;q=0.8',
     'Accept-Language': 'zh-CN,zh;q=0.9',
 }
-# (keyword, searchtype: 1=标题 2=全文, max_pg, default_topics, must_pat)
-# 按应用调研两级优先级排序：灭火微胶囊/储能消防 & MOF/多孔吸附/碳捕集优先，兼顾微流控与微球
+# 在官方检索中单列设备名称。仅搜“微流控”会漏掉以装置命名的采购。
+EQUIPMENT_SEARCHES = (
+    ('微液滴', r'微液滴'),
+    ('器官芯片', r'器官芯片'),
+    ('微通道', r'微通道(?:玻璃)?反应(?:器|系统|装置|平台)'),
+    ('微反应器', r'微反应器'),
+    ('微反实验装置', r'微反实验装置'),
+    ('微全流控', r'微全流控'),
+)
+
+# (关键词, 检索范围 1=标题 2=全文, 页数, 默认赛道, 关联证据)
 CCGP_KEYWORDS = [
     ('全氟己酮', 2, 1, ['cap'], CAP_RE),
     ('气体灭火', 1, 1, ['cap'], CAP_RE),
-    ('储能', 1, 1, ['cap'], r'(?:储能|电化学储能|锂电池).{0,22}(?:消防|灭火|安全|模块|测试|电站|热失控|电池)'),
+    ('储能', 1, 1, ['cap'], CAP_RE),
     ('金属有机框架', 2, 1, ['mof'], MOF_RE),
     ('多孔', 1, 1, ['mof'], r'多孔.{0,12}(?:材料|吸附|矿物|框架|碳|分离|制备)'),
     ('吸附', 1, 1, ['mof'], r'气体吸附|吸附分析|吸附材料|吸附仪|比表面积|碳捕集|微孔'),
     ('比表面积', 2, 1, ['mof'], r'比表面积|孔隙度|微孔分析|气体吸附|\bBET\b|' + MOF_RE),
     ('碳捕集', 2, 1, ['mof'], r'碳捕集|CCUS|二氧化碳捕集|吸附.{0,10}二氧化碳'),
     ('微流控', 1, 1, ['equip'], r'微流控|微液滴|器官芯片|微通道|微反应'),
+    *((kw, 1, 1, ['equip'], pattern) for kw, pattern in EQUIPMENT_SEARCHES),
     ('微球', 1, 1, ['beads'], r'微球|单分散|微胶囊|球形硅|导电粒子|色谱填料'),
     ('纳米粒度仪', 1, 1, ['silica', 'beads'], r'纳米粒度|微球|二氧化硅|Zeta|粒径'),
 ]
@@ -578,6 +595,8 @@ def ccgp(get, decode, today, excluded, previous=(), sleep_fn=time.sleep):
                           buyer=bid_buyer(text), supplier=bid_supplier(text) if is_res else '')
             meta.update({k: v for k, v in fields.items() if v})
             topics = bid_topics(def_topics, title, text[:3500])
+            if not topics and not original_day:
+                continue
             meta.update(topics=topics, primary=lk, checked=today.isoformat())
             meta['summary'] = bid_summary(meta)
             meta['_body'] = bid_excerpt(text, 4800)
@@ -592,11 +611,12 @@ ZCY_BASE = 'https://zfcg.czt.zj.gov.cn'
 ZCY_KEYWORDS = [
     ('全氟己酮', ['cap'], CAP_RE),
     ('气体灭火', ['cap'], CAP_RE),
-    ('储能', ['cap'], r'(?:储能|电化学储能|锂电池).{0,22}(?:消防|灭火|安全|测试|电站|热失控|模块)'),
+    ('储能', ['cap'], CAP_RE),
     ('金属有机框架', ['mof'], MOF_RE),
     ('吸附', ['mof'], r'气体吸附|吸附分析|吸附材料|吸附仪|比表面积|碳捕集|微孔'),
     ('比表面积', ['mof'], r'比表面积|孔隙度|微孔分析|气体吸附|\bBET\b'),
     ('微流控', ['equip'], r'微流控|微液滴|器官芯片|微通道|微反应'),
+    *((kw, ['equip'], pattern) for kw, pattern in EQUIPMENT_SEARCHES),
     ('微球', ['beads'], r'微球|单分散|微胶囊|球形硅|导电粒子|色谱填料'),
 ]
 
@@ -684,6 +704,8 @@ def zcy_intentions(today, excluded, previous=(), http_fn=None, sleep_fn=time.sle
             if not buyer:
                 buyer = bid_buyer(text)
             topics = bid_topics(def_topics, title, text[:2500])
+            if not topics:
+                continue
             web_url = f"{ZCY_BASE}/site/detail?parentId=600007&articleId={urllib.parse.quote(aid)}"
             meta = dict(topics=topics, primary=web_url, checked=today.isoformat())
             if buyer:

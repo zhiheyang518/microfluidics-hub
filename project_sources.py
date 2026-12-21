@@ -14,10 +14,18 @@ TOPIC = re.compile(r'微流控|器官芯片|液滴微流控|微液滴|微全流�
 BID = re.compile(r'采购意向|预采购|公开招标|竞争性磋商|竞争性谈判|招标|采购|磋商|询价|竞价|中标|中选|比选|成交|更正|终止|废标|流标|失败公告|遴选')
 APPLICATION = re.compile(r'量产|产业化|投产|生产线|商业化|落地|中试|规模化|供应链|应用于|设备应用|签约|国产化|灭火|热管理|试生产|交付|获批上市|导入客户|国产替代|客户验证|商业供货')
 SKIP = re.compile(r'市场规模|趋势报告|市场展望|论坛|展会预告|手帕|文创|活动预告|综述|招商加盟|培训班|报告会')
+# 仅高校采购目录扩展设备词，不改变新闻、专利和行业转载的收录范围。
+CAMPUS_EQUIPMENT = re.compile('|'.join(pattern for _, pattern in alerts.EQUIPMENT_SEARCHES))
+CAMPUS_ANALYSIS = re.compile(r'多孔矿物材料|吸附分析仪|化学吸附仪|纳米粒度仪')
 LISTS = [
     ('华东理工大学 · 采购意向', 'https://czzx.ecust.edu.cn/exposure1/index.chtml', 'bid', r'/exposure1/\d+\.chtml$'),
     ('华东理工大学 · 货物招标', 'https://czzx.ecust.edu.cn/pgoods/index.chtml', 'bid', r'/pgoods/\d+\.chtml$'),
     ('华东理工大学 · 货物结果', 'https://czzx.ecust.edu.cn/rgoods/index.chtml', 'bid', r'/rgoods/\d+\.chtml$'),
+    ('华北电力大学 · 货物采购', 'https://zcc.ncepu.edu.cn/hwcggg/index.htm', 'bid', r'/hwcggg/[0-9a-f]+\.htm$'),
+    ('太原理工大学 · 校内采购', 'https://cgzb.tyut.edu.cn/xxgk/xjtycg/cggg.htm', 'bid', r'/info/1075/\d+\.htm$'),
+    ('太原理工大学 · 政府采购', 'https://cgzb.tyut.edu.cn/xxgk/zfcg/cggg.htm', 'bid', r'/info/1114/\d+\.htm$'),
+    ('上海电机学院 · 设备采购', 'https://zbb.sdju.edu.cn/sbl/list.htm', 'bid', r'/20\d{2}/\d{4}/c4612a\d+/page\.htm$'),
+    ('上海电机学院 · 设备结果', 'https://zbb.sdju.edu.cn/sbl_4617/list.htm', 'bid', r'/20\d{2}/\d{4}/c4617a\d+/page\.htm$'),
     ('华北电力大学 · 中标结果', 'https://zcc.ncepu.edu.cn/zbgg/index.htm', 'bid', r'/zbgg/[0-9a-f]+\.htm$'),
     ('华东理工大学 · 二级单位', 'https://czzx.ecust.edu.cn/ejdwcggg/index.chtml', 'bid', r'/ejdwcggg/\d+\.chtml$'),
     ('山东科技大学', 'https://zcc.sdust.edu.cn/zbxx.htm', 'bid', r'/info/1007/\d+\.htm$'),
@@ -56,6 +64,13 @@ def active_date(iso, today, days=365):
 def unpack(raw):
     return alerts.decode_page(raw, str)
 
+def campus_topics(title):
+    if CAMPUS_EQUIPMENT.search(title):
+        return ['equip']
+    if CAMPUS_ANALYSIS.search(title):
+        return ['silica', 'beads'] if '纳米粒度仪' in title else ['mof']
+    return []
+
 def listing(raw, source, today):
     name, home, kind, path_pattern = source
     count, hits = 0, []
@@ -82,7 +97,10 @@ def listing(raw, source, today):
                 continue
             iso='-'.join(day.groups())
         count+=1
-        if not active_date(iso,today) or not TOPIC.search(title):
+        if not active_date(iso,today):
+            continue
+        campus = kind == 'bid' and (u.hostname or '').endswith('.edu.cn')
+        if not TOPIC.search(title) and not (campus and campus_topics(title)):
             continue
         if '/exposure1/' in u.path:
             title='采购意向 · '+title
@@ -121,6 +139,8 @@ def news(raw,today,kind="industry"):
 def make_item(record,stable_id,now,extra=None):
     day,title,src,link,kind,origin=record
     meta={'kind':kind,'origin':origin,**(extra or {})}
+    if kind == 'bid' and origin == '发布方目录' and (topics := campus_topics(title)):
+        meta.setdefault('topics', topics)
     body=meta.pop('_body','')
     note=meta.pop('summary','') or ('按公告标题收录。预算、投标截止时间和后续变更请核对原发布页。'
                                   if kind=='bid' else '应用线索，点击原文核对实际产品、应用对象及量产阶段。')
