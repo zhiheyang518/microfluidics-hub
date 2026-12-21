@@ -423,9 +423,14 @@ def _foreign_prose(text: str) -> bool:
     """保留术语和型号，识别短英文题目、日文段落及未翻译的英文正文。"""
     if not text:
         return False
-    if re.search(r"[\u3041-\u3096]{2,}", text):
+    if re.search(r"[\u3041-\u3096]{2,}|[\uac00-\ud7a3]{2,}", text):
         return True
     words = _MATH_RE.sub("", text)
+    # 英文句子夹在长译文中时，整篇的中英文比例仍可能正常。排除引文、网址和专名。
+    for sentence in re.findall(r"(?:^|[。！？\n]|\.\s)\s*([A-Z][A-Za-z0-9 ,’'%-]{14,}[.!?])", words):
+        if len(sentence.split()) >= 5 and re.search(
+                r"\b(?:we|this|they|it|is|are|was|were|can|has|have|will|does|our)\b", sentence, re.I):
+            return True
     if is_mostly_english(words):
         return True
     return bool(not re.search(r"[\u3400-\u9fff]", words) and re.search(r"[a-zA-Z]{3,}", words))
@@ -544,6 +549,8 @@ _CITATION_ONLY = "仅收录题录，摘要和结论请核对原文。"
 _READER_NOISE_RE = re.compile(
     r"^(?:为(?:了)?获得最佳体验|访问\s*Nature\s*和其他|(?:微型机器|Micromachines)\s*doi"
     r"|(?:.{0,25}发自\s*凹非寺\s*)?量子位\s*\|\s*公众号|聚焦“.+”，来自|Publication date:)"
+    r"|^没有样式。?$|^(?:本集内容|混音|配音)[：:]|不错过任何一集|千万不要错过任何一集"
+    r"|(?:免费|每天).{0,12}收件箱.{0,12}简报|^在 Apple Podcasts、"
     r"|Internet Explorer|喜欢我们的最新内容吗|\.jie-con\b|登录或创建帐户|MYMEMORY WARNING"
     r"|\x60{3}|├──|└──", re.I,
 )
@@ -558,7 +565,13 @@ def _reader_sentences(body: str) -> list[str]:
 
 
 def _short_summary(sentences: list[str], fallback: str) -> str:
-    """优先用完整首句，避免截断数值、单位和公式。"""
+    """优先选择信息完整的句子，避免截断数值、单位和公式。"""
+    # 优先选取自成一句的事实，略过问候、感叹和没有上下文的引导语。
+    for s in sentences:
+        if (18 <= len(s) <= 150 and s.endswith("。")
+                and not re.match(r"^(?:你知道吗|没想到|就在刚刚|一觉睡醒|不得不说|有一说一|众所周知)", s)
+                and re.search(r"发布|提出|发现|展示|测得|报告|结果|采用|比较|开发|实现|完成|分析|表明|研究|评估", s)):
+            return s
     for s in sentences:
         if len(s) <= 175 and re.search(r"[。！？][”’）】]?$", s):
             return s
@@ -591,11 +604,35 @@ def _reader_field(text: str) -> str:
     return "" if _foreign_prose(text) or _READER_NOISE_RE.search(text) else text
 
 
+def _polish_reader_terms(value: str, *, agents: bool, microfluidics: bool) -> str:
+    """只在原文支持的语境中统一译名。保留代理模型、代理机构和微流体本身的物理属性。"""
+    if agents:
+        value = re.sub(r"人工智能代理人?(?!机构|商|服务|模型)", "智能体", value)
+        value = value.replace("编码代理", "编程智能体")
+        value = re.sub(
+            r"(?<!招标)(?<!采购)(?<!网络)(?<!反向)(?<!专利)代理(?!人|机构|商|服务|协议|模型|变量|指标|数据|任务|问题|目标|有限公司)",
+            "智能体", value)
+        value = value.replace("智能体智能体", "智能体")
+    if microfluidics:
+        value = re.sub(r"微流体(?=芯片|技术|装置|系统|平台|设备|器件|集成|制备|打印|印刷|通道|实验|方法|领域|应用|探针|工具|传感器|市场|行业|设计|制造|液滴)", "微流控", value)
+        value = value.replace("液滴微流体", "液滴微流控").replace("数字微流体", "数字微流控")
+    value = value.replace("大型语言模型", "大语言模型").replace("显着", "显著")
+    return value
+
+
 def normalize_reader_ai(item: dict) -> dict:
     """离线清理旧译文。只返回新字典，不改原文、手工标注或输入对象。"""
     ai = copy.deepcopy(item.get("ai") or {})
     # 限定在原文明确涉及模型的语境中，避免误改其他学科的学位和电气术语。
     original = (item.get("title") or "") + " " + (item.get("full_text") or "")
+    agents = (
+        item.get("col") in ("ai", "paper", "topic")
+        and re.search(r"\bagent(?:s|ic)?\b", item.get("title") or "", re.I)
+        and re.search(r"\b(?:LLMs?|AI|agentic|coding|multi-agent|tools?|memory|skills?|VLA|language models?)\b",
+                      original, re.I)
+        and not re.search(r"\b(?:therapeutic|contrast|reducing|biological|chemical) agents?\b", original, re.I)
+    )
+    microfluidics = bool(re.search(r"\bmicrofluidic\w*", original, re.I))
     llm = bool(re.search(r"\bLLMs?\b|large language models?", original, re.I))
     neural = bool(re.search(r"diffusion transformer|transformer[- ]based|neural network|attention mechanism", original, re.I))
     for key in ("title_zh", "abstract_zh", "tldr", "card_summary", "problem", "method", "result", "insight"):
@@ -608,15 +645,18 @@ def normalize_reader_ai(item: dict) -> dict:
             value = value.replace("变压器", "Transformer 模型")
         value = re.sub(r"^.{0,200}?查看 PDF\s*(?:HTML[（(]实验[）)])?\s*摘要[：:]\s*", "", value)
         value = re.sub(r"\\(?:emph|textit)\{([^{}]*)\}", r"\1", value)
-        ai[key] = value.replace("该存储库", "该代码库").replace("代理线束", "智能体运行框架")
+        value = value.replace("该存储库", "该代码库").replace("代理线束", "智能体运行框架")
+        ai[key] = _polish_reader_terms(value, agents=agents, microfluidics=microfluidics)
     title = _reader_field(ai.get("title_zh")) or _reader_field(item.get("title"))
-    if item.get("title") == "Async Attention" and (not title or title == _TITLE_PENDING):
-        title = "异步注意力"
-    ai["title_zh"] = title or _TITLE_PENDING
+    ai["title_zh"] = re.sub(r"\s*[｜|]#\S+[\s.…]*$", "", title).strip() or _TITLE_PENDING
     body = _reader_body(ai.get("abstract_zh"))
     if not body or _foreign_prose(body):
         raw = _reader_body(item.get("full_text") or item.get("sum"))
         body = _BODY_PENDING if _foreign_prose(raw) else (raw or _CITATION_ONLY)
+    # 保留订阅提示前的有效摘要，不把播客平台介绍、录音署名当成研究结论。
+    body = re.split(r"(?:千万不要|不要|不)错过任何一集[。！]|在 Apple Podcasts、Spotify", body, maxsplit=1)[0].strip()
+    body = re.sub(r"^(?:没有样式。|本集内容[：:]|[^。\n]{0,35}(?:免费|每天).{0,12}收件箱.{0,12}简报[^？\n]*？)\s*", "", body)
+    body = body or _CITATION_ONLY
     # 原始外文标题、专利著录、参考文献保留在来源文本中，不重复铺在中文正文前面。
     paragraphs = [p for p in body.split("\n\n") if not re.match(
         r"(?:《[A-Za-z][^》]*》[：:]\s*[A-Za-z]|【字体[：:]|申请人/专利权人[：:]|"
@@ -654,7 +694,8 @@ def normalize_reader_ai(item: dict) -> dict:
 
     def usable_preview(key: str) -> str:
         field = _reader_field(ai.get(key))
-        if field in (_BODY_PENDING, _CITATION_ONLY) or field.endswith(("…", "...")):
+        field = re.sub(r"^(.{12,175}?)\s*(?:-\s*)?\1$", r"\1", field)
+        if field in (_BODY_PENDING, _CITATION_ONLY) or field.endswith(("…", "...", "，", "；", "、")):
             return ""
         if len(field) > 75 and not field.endswith(("。", "！", "？", "”", "）")):
             if item.get("col") in ("paper", "topic", "ai", "patent") or field[-1] in "；：，":
@@ -668,7 +709,8 @@ def normalize_reader_ai(item: dict) -> dict:
         if stock and item.get("col") in ("paper", "topic"):
             _extract_reading_points(ai, sentences)
         if not preview and not tldr:
-            preview = _short_summary(sentences, body if len(body) <= 180 else ai["title_zh"])
+            fallback = _reader_field(body) if len(body) <= 180 else ""
+            preview = _short_summary(sentences, fallback or _CITATION_ONLY)
     ai["tldr"] = tldr or preview
     ai["card_summary"] = preview or tldr
     if project.get("kind") == "bid" and not re.search(r"更正|变更|延期|澄清|撤销|终止|流标|废标|作废", ai["title_zh"]):
@@ -942,16 +984,16 @@ def build_executive_briefing(items: list[dict], cfg: dict, use_llm: bool = False
     groups = [
         ("cap", "灭火微胶囊", "accent", "受热后何时释放灭火剂？",
          r"灭火微胶?囊|全氟己酮.{0,16}(?:微胶?囊|贴片)|微胶?囊.{0,12}灭火",
-         "分开记录实测释放温度和热重分析的分解温度。向供应方核实触发时间、用量、适用空间及复燃情况。"),
+         "分别记录灭火剂的实测释放温度和热重分析测得的分解温度。向供应方核实触发时间、用量、适用空间及复燃情况。"),
         ("mof", "金属有机框架", "blue", "连续合成的产能如何比较？",
          r"(?:微流控|微通道|连续流|连续合成|连续制备).{0,14}(?:金属有机[框骨]架|MOF|UTSA-16)|(?:金属有机[框骨]架|MOF).{0,18}(?:连续合成|连续制备|微通道.{0,5}制备|连续流合成)",
-         "先确认连续合成的是框架材料本身。比较时空产率时，核对干品质量、有效反应体积、运行时长和停留时间。"),
+         "先确认连续合成的产物是否为框架材料本身。比较单位体积、单位时间的产量时，核对干品质量、反应器有效体积、运行时长和停留时间。"),
         ("ps", "导电微球", "amber", "基球压缩后，镀层能否保持导通？",
          r"导电微球|镀镍微球|导电粒子|各向异性导电膜|种子溶胀",
-         "基球看粒径、压缩模量和回复率，镀后看接触电阻与镀层破裂。比较前先对齐压缩率和测试载荷。"),
+         "比较基球的粒径、压缩模量和回复率。镀镍后，在相同的压缩率和载荷下测量接触电阻，检查镀层是否开裂。"),
         ("silica", "二氧化硅微球", "green", "不同批次的粒径是否可比？",
          r"二氧化硅.{0,10}微球|硅胶微球|间隔物硅球|球形硅微粉",
-         "区分湿滴、干球和烧结后的粒径。对比显微图时记录标尺、样本数和变异系数，另列杂质含量及开裂率。"),
+         "分别记录液滴、干燥后微球和烧结后微球的粒径。比较显微图时注明标尺、样本数及粒径变异系数，并核对杂质含量和开裂率。"),
     ]
     latest = max((x["date"] for x in items if x.get("date")), default=today)
     sections = []
@@ -980,8 +1022,8 @@ def build_executive_briefing(items: list[dict], cfg: dict, use_llm: bool = False
         sections.append({"key": key, "badge": badge, "color": color, "title": title, "points": points})
     return {
         "date": latest,
-        "headline": "四个研发方向的资料与待核问题",
-        "lead": f"库内资料截至 {latest}。各方向列出匹配的论文或专利，日期为资料发布日期。招标、报名和会议时间请查看项目追踪。",
+        "headline": "四个研发方向，哪些问题值得跟进？",
+        "lead": f"资料更新至 {latest}。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。",
         "sections": sections,
         "mode": "structured_synthesis",
         "model": "本地资料整理",
@@ -998,7 +1040,9 @@ def _reader_fact(item: dict) -> str:
     ai = item.get("ai") or {}
     for value in (ai.get("card_summary"), ai.get("abstract_zh"), item.get("sum")):
         value = (value or "").replace("**", "").strip()
-        if re.search(r"[\u4e00-\u9fff]", value):
+        if re.search(r"[\u4e00-\u9fff]", value) and not _READER_NOISE_RE.search(value) and not _foreign_prose(value):
+            if 10 <= len(value) <= 128 and value.endswith(("。", "！", "？")) and "\n" not in value:
+                return value
             match = re.match(r"[^。！？…\n]{10,150}[。！？]", value)
             if match:
                 return match.group()
@@ -1049,7 +1093,7 @@ def build_weekly_archive(items: list[dict]) -> list[dict]:
                 })
         overview = (
             f"本周共收录 {len(arr)} 条资料。其中企业、融资与专利动态 {cnt['company']} 条，"
-            f"临床试验 {cnt['clinical']} 项，论文与专题 {cnt['paper']} 篇，开源工具 {cnt['tool']} 个。"
+            f"临床试验 {cnt['clinical']} 项，论文与专题 {cnt['paper']} 篇，开源工具 {cnt['tool']} 个，人工智能与行业资讯 {cnt['ai']} 条。"
         )
         archive.append({
             "week": wk,
@@ -3529,7 +3573,7 @@ def run_fetch_pipeline(cfg: dict | None = None, do_ai: bool = True, do_push: boo
         if item.get("full_text"):
             item["full_text"] = clean_reader_text(item["full_text"])
         summary = _reader_field(item.get("sum"))
-        if not summary or summary.endswith(("…", "...")) or summary in (_BODY_PENDING, _CITATION_ONLY):
+        if not summary or summary.endswith(("…", "...", "，", "；", "、")) or summary in (_BODY_PENDING, _CITATION_ONLY):
             summary = ai["tldr"]
         item["sum"] = summary
 

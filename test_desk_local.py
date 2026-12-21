@@ -147,6 +147,67 @@ class LocalDeskTests(unittest.TestCase):
         self.assertEqual(p.evaluate("[S.items[0].title,S.items[0].ai.abstract_zh,S.items[0].src]"),
                          ["Source title", "仅见于正文的中文术语", "公开期刊"])
 
+    def test_reading_layout_and_original_on_small_screens(self):
+        self.open()
+        p = self.page
+        p.evaluate("""()=>{
+          const it=normItem({id:'demo-paper',col:'paper',title:'Source paper title',src:'Discover Nano',
+            date:'2026-05-01',full_text:'Original report.',paper:{doi:'10.0000/demo'},
+            ai:{title_zh:'微流控芯片研究',card_summary:'对照实验结果。',abstract_zh:'研究报告了不同工况下的测试结果。'.repeat(18)}});
+          S.items.unshift(it); S.mode='reader'; S.ch='paper'; S.activeId=it.id; S.phoneReading=true; render();
+        }""")
+        self.assertEqual(p.locator(".art-title").inner_text(), "微流控芯片研究")
+        self.assertFalse(p.locator(".art-en-title").is_visible())
+        self.assertGreater(p.locator("#art-body-live p").count(), 1)
+        p.locator(".art-resources summary").click()
+        self.assertEqual(p.locator(".art-en-title").inner_text(), "Source paper title")
+        self.assertIn("10.0000/demo", p.locator(".doi-chip").first.inner_text())
+        for width in (320, 390, 821, 1366):
+            p.set_viewport_size({"width": width, "height": 820})
+            p.wait_for_function("()=>document.querySelector('.lg-dock')?.clientWidth>0")
+            self.assertTrue(p.evaluate("""()=>{
+              const d=document.querySelector('.lg-dock'),s=document.querySelector('.read-scroll');
+              return d.scrollWidth<=d.clientWidth+1 && s.scrollWidth<=s.clientWidth+1 &&
+                     s.getBoundingClientRect().bottom<=d.getBoundingClientRect().top+1;
+            }"""), width)
+
+    def test_translated_search_and_static_comparison(self):
+        self.open()
+        p = self.page
+        p.evaluate("""async()=>{
+          const sample=normItem({id:'example-a',col:'paper',title:'Trial title',src:'Discover Nano',
+            tags:['sparse attention'],ai:{title_zh:'示例甲',card_summary:'摘要甲。',result:'主要结果。'}});
+          const second=normItem({id:'example-b',col:'paper',title:'示例乙',sum:'摘要乙。'});
+          S.items=[sample,second]; S.selected=new Set(S.items.map(x=>x.id));
+          if(!matchQ(sample,'稀疏注意力 探索纳米科学'))throw Error('译名搜索失败');
+          if(!retrieveRagContext('稀疏注意力',null,'all').hits.includes(sample))throw Error('助手没有匹配中文标签');
+          await runCompare();
+        }""")
+        table = p.evaluate("COMP_DATA.markdown")
+        for label in ("示例甲", "示例乙", "主要结果。", "摘要乙。"):
+            self.assertIn(label, table)
+        self.assertTrue(p.evaluate("""()=>articleBody({
+            col:'company',project:{kind:'bid',amount:'预算 30 万元'},
+            ai:{card_summary:'开标时间有变更。',abstract_zh:'公告说明。'}}).includes('开标时间有变更。')"""))
+
+    def test_digest_counts_and_assistant_cover_all_sections(self):
+        self.open()
+        result = self.page.evaluate("""()=>{
+          S.digestDate='2026-05-01'; S.mode='digest'; S.digestTab='daily';
+          S.items=['ai','industry','paper','topic','company','funding','patent','clinical','tool']
+            .map((col,n)=>normItem({id:'item'+n,col,date:S.digestDate,title:'示例'+n}));
+          S.meta.briefing={sections:['甲','乙','丙','丁'].map((badge,n)=>({badge,points:[
+            {lead:'待核对',text:'详情',refs:[]},{lead:'文献',text:'结论',refs:[{id:'item'+n}]}]}))};
+          render();
+          const brief=smartLocalCopilot('本期简报','',null,'all');
+          return [Array.from(document.querySelectorAll('.dg-kpi strong'),s=>Number(s.textContent)),
+                  brief.answer,brief.citations.length];
+        }""")
+        self.assertEqual(sum(result[0]), 9)
+        self.assertEqual(result[0][2], 2)
+        self.assertTrue(all(x in result[1] for x in "甲乙丙丁"))
+        self.assertEqual(result[2], 4)
+
     def test_blocked_storage_does_not_stop_startup(self):
         self.page.add_init_script("""Object.defineProperty(window,'localStorage',{
           get(){throw new Error('storage unavailable')}})""")

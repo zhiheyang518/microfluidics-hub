@@ -536,7 +536,7 @@ body.ai-open .lg-dock{opacity:0;pointer-events:none;transform:translate(-50%,14p
 .pj-quick-pills button:hover{border-color:var(--accent-border);color:var(--accent);background:var(--accent-soft)}
 .pj-quick-pills button.accent{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent);font-weight:620}
 
-/* 阅读器内嵌：专项项目档案卡 */
+/* 阅读器内嵌：项目档案卡 */
 .pj-dossier{margin:14px 0 22px;padding:16px 18px;border-radius:14px;background:var(--page-bg);border:1px solid var(--hairline);display:flex;flex-direction:column;gap:12px}
 .pj-d-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .pj-d-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -799,7 +799,7 @@ body.ai-open .lg-dock{opacity:0;pointer-events:none;transform:translate(-50%,14p
 .sel-sep{width:1px;height:14px;background:var(--hairline);margin:0 2px}
 .aside-note.glow{animation:noteGlow .85s var(--ease-spring)}
 
-/* ========== AI 情报副驾（克制专业风格） ========== */
+/* ========== AI 助手（克制专业风格） ========== */
 .ai-fab{position:fixed;right:20px;bottom:18px;z-index:42;height:40px;padding:0 14px 0 10px;border:1px solid var(--hairline);border-radius:999px;background:var(--card-bg);box-shadow:var(--shadow-dock);display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-size:12.8px;font-weight:620;transition:border-color .16s,transform .18s var(--ease-spring),box-shadow .18s,opacity .18s}
 .ai-fab:hover{transform:translateY(-2px);border-color:var(--accent-border);box-shadow:var(--shadow-md);color:var(--accent)}
 .ai-fab:active{transform:scale(.96)}
@@ -968,16 +968,16 @@ body.ai-open .lg-dock{opacity:0;pointer-events:none;transform:translate(-50%,14p
       <span class="dot-live" id="live-dot"></span>
       <span id="sync-txt" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">同步中…</span>
       <button class="ibtn" data-act="new-item" title="手工录入" data-icon="plus"></button>
-      <button class="ibtn" data-act="settings" title="大模型 / 推送 / RSS 设置" data-icon="settings"></button>
+      <button class="ibtn" data-act="settings" title="模型、推送与订阅设置" data-icon="settings"></button>
       <div class="dropdown">
         <button class="ibtn" data-act="menu-more" title="更多导出与推送" data-icon="more"></button>
         <div class="menu" id="menu-more">
           <button class="m-item" data-act="push-now" data-icon="send"> 立即推送今日简报</button>
           <button class="m-item" data-act="export-opml" data-icon="rss"> 导出 OPML（导入 Folo）</button>
           <div class="m-sep"></div>
-          <button class="m-item" data-act="export-md" data-icon="file"> 导出日报 Markdown</button>
-          <button class="m-item" data-act="export-bib" data-icon="quote"> 导出论文 BibTeX</button>
-          <button class="m-item" data-act="export-csv" data-icon="table"> 导出表格 CSV</button>
+          <button class="m-item" data-act="export-md" data-icon="file"> 导出日报（Markdown）</button>
+          <button class="m-item" data-act="export-bib" data-icon="quote"> 导出论文引用（BibTeX）</button>
+          <button class="m-item" data-act="export-csv" data-icon="table"> 导出表格（CSV）</button>
           <button class="m-item" data-act="export-json" data-icon="download"> 导出 JSON 备份</button>
         </div>
       </div>
@@ -1000,12 +1000,12 @@ body.ai-open .lg-dock{opacity:0;pointer-events:none;transform:translate(-50%,14p
   <button class="sel-btn" data-act="sel-copy"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> 复制</button>
 </div>
 
-<!-- Apple Intelligence 悬浮球 + 液态玻璃 AI 情报副驾抽屉 -->
-<button class="ai-fab" id="ai-fab" data-act="ai-open" title="打开 AI 情报副驾（Alt + I）">
+<!-- Apple Intelligence 悬浮球 + 液态玻璃 AI 助手抽屉 -->
+<button class="ai-fab" id="ai-fab" data-act="ai-open" title="打开 AI 助手（Alt + I）">
   <span class="ai-orb-ic"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
-  <span>AI 副驾</span>
+  <span>AI 助手</span>
 </button>
-<aside class="ai-drawer" id="ai-drawer" aria-label="AI 情报副驾"></aside>
+<aside class="ai-drawer" id="ai-drawer" aria-label="AI 助手"></aside>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
@@ -1088,7 +1088,7 @@ const CHANNELS=[
   {key:'company',name:'微流控企业动态',icon:'building'},
   {key:'biz',name:'投融资与专利',icon:'trend'},
   {key:'clinical',name:'临床试验追踪',icon:'heart'},
-  {key:'paper',name:'顶刊与前沿论文',icon:'file'},
+  {key:'paper',name:'前沿论文',icon:'file'},
   {key:'topic',name:'重点学者追踪',icon:'target'},
   {key:'tool',name:'开源工具与代码',icon:'code'},
   {key:'ai',name:'AI 与监管热点',icon:'spark'},
@@ -1203,11 +1203,15 @@ function datePretty(d){
   const y=new Date(Date.now()-864e5);const ys=`${y.getFullYear()}-${String(y.getMonth()+1).padStart(2,'0')}-${String(y.getDate()).padStart(2,'0')}`;
   return d===ys?'昨天':d.slice(5);
 }
+function sourceAndTags(it){
+  const tags=it.tags||[];
+  return [it.src,zhSource(it.src),it.paper?.journal,...tags,...tags.map(zhTag)].join(' ');
+}
 function matchQ(it,q){
   if(!q)return true;
   const p=it.project||{};
-  const hay=[it.title,zhTitle(it),zhCard(it),it.ai?.abstract_zh,it.full_text,it.src,it.notes,it.paper?.authors,it.paper?.doi,
-    it.paper?.journal,p.number,p.buyer,p.supplier,p.assignee,p.doi,...(it.tags||[])].join(' ').toLowerCase();
+  const hay=[it.title,zhTitle(it),zhCard(it),it.ai?.abstract_zh,it.full_text,it.notes,it.paper?.authors,it.paper?.doi,
+    p.number,p.buyer,p.supplier,p.assignee,p.doi,sourceAndTags(it)].join(' ').toLowerCase();
   return q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w));
 }
 function channelItems(ch){
@@ -1301,7 +1305,7 @@ function projectViewShareUrl(){
 function formatChatCard(it){
   const kindMap={industry:'产业应用',bid:'采购招标',paper:'前沿论文',patent:'公开专利',funding:'投融资'};
   const tag=it.project?.kind?(kindMap[it.project.kind]||'项目追踪'):(COL_LABEL[it.col]||'微流控情报');
-  const sum=zhCard(it).replace(/\*\*/g,'').replace(/\s+/g,' ').trim().slice(0,140);
+  const sum=zhCard(it).replace(/\*\*/g,'').replace(/\s+/g,' ').trim();
   const facts=[];
   if(it.project?.amount)facts.push('金额：'+it.project.amount);
   if(it.project?.deadline)facts.push('截止：'+it.project.deadline);
@@ -1309,9 +1313,9 @@ function formatChatCard(it){
   if(it.project?.number)facts.push('编号：'+it.project.number);
   const lines=[
     `【微流控情报 · ${tag}】${zhTitle(it)}`,
-    `来源：${it.src||'公开来源'}（${it.date}）`,
+    `来源：${zhSource(it.src)||'公开来源'}（${it.date}）`,
     facts.length?`关键要素：${facts.join(' ｜ ')}`:'',
-    sum?`核心要点：${sum}${zhCard(it).length>140?'…':''}`:'',
+    sum?`核心要点：${sum}`:'',
     `直达阅读：${articleShareUrl(it)}`
   ].filter(Boolean);
   return lines.join('\n');
@@ -1434,7 +1438,7 @@ function renderSidebar(){
   const lf=S.meta.last_fetch?S.meta.last_fetch.replace('T',' ').slice(5,16):'未同步';
   const st=$('#sync-txt');
   st.textContent=S.live?lf:(isWebHost?`云端 ${lf}`:'离线模式');
-  st.title=S.live?`本地服务在线 · 最近同步 ${lf}`:(isWebHost?`GitHub Pages 云端托管 · 北京时间 06:37、08:43 计划更新（上次 ${lf}）`:'离线静态浏览模式');
+  st.title=S.live?`本地服务在线 · 最近同步 ${lf}`:(isWebHost?`在线版 · 最近同步 ${lf}`:'离线静态浏览模式');
 
   const modes=[['morning','早报','spark'],['projects','项目','target'],['reader','订阅','inbox'],['companies','企业','building'],['digest','简报','news']];
   const mIdx=Math.max(0,modes.findIndex(m=>m[0]===S.mode));
@@ -1455,15 +1459,374 @@ function renderSidebar(){
 }
 
 /* ================= 视图 1：Folo 标志性三栏阅读器 ================= */
+// 仅切换展示名称。引用、导出和原始题录保留来源原名。
+const SOURCE_ZH = {
+  "약업닷컴":"韩国药业网",
+  "뉴스핌":"韩国新闻通讯社",
+  "Коллоидный журнал":"胶体学杂志",
+  "DRYAD":"科研数据仓库（Dryad）",
+  "www.parkworld.net":"游乐园行业资讯",
+  "Discover Nano":"探索纳米科学",
+  "Next Bioengineering":"生物工程前沿（Next）",
+  "Integrated Research Advances":"综合研究进展",
+  "Next Nanotechnology":"纳米技术前沿（Next）",
+  "Hämostaseologie":"止血学",
+  "The Analyst":"分析化学（Analyst）",
+  "Discover Sensors":"探索传感器",
+  "BIOENGINEER":"生物工程资讯",
+  "Open Forum Infectious Diseases":"传染病开放论坛",
+  "Iterative International Publishers eBooks":"国际出版社电子书（Iterative）",
+  "Advances in Transdisciplinary Engineering":"跨学科工程进展",
+  "Results in Engineering":"工程研究成果",
+  "Korea Industrial Technology Convergence Society":"韩国产业技术融合学会",
+  "EPJ Web of Conferences":"欧洲物理学杂志会议论文集",
+  "Discover Fluid Mechanics":"探索流体力学",
+  "Spherical Cellulose":"球形纤维素",
+  "Materials Today Communications":"今日材料通讯",
+  "Systems and Control Transactions":"系统与控制学报",
+  "AIP Advances":"物理学进展（AIP）",
+  "EurekAlert!":"全球科研新闻平台",
+  "DigiTimes":"电子时报",
+  "NVA (Nasjonalt vitenarkiv)":"挪威国家科研资料库",
+  "newswise":"科研新闻资讯",
+  "Highlights in Science, Engineering and Technology":"科学、工程与技术研究精选",
+  "News Medical":"医学资讯",
+  "Polymer Science: Peer Review Journal":"高分子科学期刊",
+  "Journal of Applied Polymer Science":"应用高分子科学杂志",
+  "Yahoo Finance":"雅虎财经",
+  "Phys.org":"物理与科学资讯",
+  "irblog.prnewswire.com":"美通社",
+  "Biosensors & bioelectronics":"生物传感器与生物电子学",
+  "International Journal of Pharmaceutics":"国际药剂学杂志",
+  "Wiley eBooks":"威立电子图书",
+  "ACS Catalysis":"美国化学会催化期刊",
+  "Methods in molecular biology (Clifton, N.J.)":"分子生物学方法",
+  "Sohu":"搜狐",
+  "Crossref":"学术文献登记库",
+  "Scientific Reports":"科学报告",
+  "Polymers":"聚合物",
+  "ScienceDirect":"学术文献平台",
+  "ACS Applied Materials & Interfaces":"应用材料与界面",
+  "Advanced Materials":"先进材料",
+  "Sensors":"传感器",
+  "Google News":"谷歌新闻",
+  "量子位 QbitAI":"量子位",
+  "arXiv AI for Science":"科学智能预印本",
+  "arXiv Fluid Dynamics":"流体力学预印本",
+  "bioRxiv Bioengineering（免费预印本）":"生物工程预印本",
+  "Lab on a Chip":"芯片实验室",
+  "Micromachines":"微机械",
+  "Microsystems & Nanoengineering":"微系统与纳米工程",
+  "Advanced Functional Materials":"先进功能材料",
+  "Industrial & Engineering Chemistry Research":"工业与工程化学研究",
+  "AIChE Journal":"美国化学工程师学会期刊",
+  "news.sciencenet":"科学网",
+  "Langmuir":"朗缪尔",
+  "Science":"科学",
+  "Nature":"自然",
+  "Nature Communications":"自然通讯",
+  "ClinicalTrials":"临床试验登记",
+  "arXiv":"预印本平台 arXiv",
+  "bioRxiv":"生物学预印本",
+  "ChemRxiv":"化学预印本",
+  "bioRxiv (Cold Spring Harbor Laboratory)":"生物学预印本",
+  "Open Science Framework":"开放科学框架",
+  "Preprints.org":"预印本平台",
+  "Applied Thermal Engineering":"应用热工程",
+  "Maeil Business Newspaper":"韩国每日经济新闻",
+  "The Times of India":"印度时报",
+  "Frontiers in Bioengineering and Biotechnology":"生物工程与生物技术前沿",
+  "Frontiers in Cell and Developmental Biology":"细胞与发育生物学前沿",
+  "King Abdullah University of Science and Technology Repository (King Abdullah University of Science and Technology)":"阿卜杜拉国王科技大学知识库",
+  "Proceedings of the National Academy of Sciences":"美国国家科学院院刊",
+  "Journal of Drug Delivery and Therapeutics":"药物递送与治疗杂志",
+  "International Journal of Drug Delivery Technology":"国际药物递送技术杂志",
+  "Pharmaceutics":"药剂学",
+  "Communications Chemistry":"通讯化学",
+  "Clinica chimica acta; international journal of clinical chemistry":"国际临床化学杂志",
+  "Analytica chimica acta":"分析化学学报",
+  "Biotechnology advances":"生物技术进展",
+  "Biomaterials advances":"生物材料进展",
+  "npj Computational Materials":"npj 计算材料学",
+  "Results in Chemistry":"化学研究成果",
+  "Rochester Institute of Technology":"罗切斯特理工学院",
+  "Optics Express":"光学快报",
+  "Analytical Methods":"分析方法",
+  "Chemical Science":"化学科学",
+  "RSC Advances":"英国皇家化学学会进展",
+  "Drug Design Development and Therapy":"药物设计、开发与治疗",
+  "Organic Process Research & Development":"有机工艺研究与开发",
+  "Pest Management Science":"有害生物管理科学",
+  "Physics of Fluids":"流体物理",
+  "International Journal of Molecular Sciences":"国际分子科学杂志",
+  "Frontiers in Lab on a Chip Technologies":"芯片实验室技术前沿",
+  "Coatings":"涂层",
+  "Chemical Engineering Science":"化学工程科学",
+  "Nano Letters":"纳米快报",
+  "Journal of Instrumentation":"仪器学杂志",
+  "Chinese Journal of Chromatography":"色谱",
+  "Green Chemical Engineering":"绿色化学工程",
+  "Hong Kong Baptist University – HKBU":"香港浸会大学",
+  "Advanced Engineering Materials":"先进工程材料",
+  "ACS Photonics":"美国化学会光子学期刊",
+  "Frontiers in Food Science and Technology":"食品科学与技术前沿",
+  "Egyptian Journal of Chemistry":"埃及化学杂志",
+  "Analytical Chemistry":"分析化学",
+  "Advanced Science":"先进科学",
+  "ACS Applied Polymer Materials":"美国化学会应用高分子材料期刊",
+  "Research Portal (Queen's University Belfast)":"贝尔法斯特女王大学科研门户",
+  "Journal of University of Science and Technology Beijing":"北京科技大学学报",
+  "Polymer Science Series A":"高分子科学 A 辑",
+  "Materials":"材料",
+  "Advanced Materials Technologies":"先进材料技术",
+  "Science Advances":"科学进展",
+  "Zurich Open Repository and Archive (University of Zurich)":"苏黎世大学开放知识库",
+  "Biomaterials":"生物材料",
+  "Advanced Electromagnetics":"先进电磁学",
+  "Cell Reports Physical Science":"细胞报告·物理科学",
+  "Biophysics Reviews":"生物物理学评论",
+  "Sensors and Actuators A Physical":"传感器与执行器 A 辑（物理）",
+  "Journal of Physics Conference Series":"物理学杂志·会议系列",
+  "Journal of Physics: Conference Series":"物理学杂志·会议系列",
+  "Journal of Materials Chemistry B":"材料化学杂志 B 辑",
+  "Advanced Optical Materials":"先进光学材料",
+  "TSpace (University of Toronto)":"多伦多大学知识库",
+  "National Science Review":"国家科学评论",
+  "Nano-Micro Letters":"纳微快报",
+  "Reaction Chemistry & Engineering":"反应化学与工程",
+  "CNFOL":"中金在线",
+  "Accounts of Chemical Research":"化学研究述评",
+  "Journal of Chemical Education":"化学教育杂志",
+  "Frontiers of Chemical Science and Engineering":"化学科学与工程前沿",
+  "Chemical Reviews":"化学综述",
+  "Angewandte Chemie International Edition":"德国应用化学国际版",
+  "Environmental Technology":"环境技术",
+  "Colloid and Polymer Science":"胶体与高分子科学",
+  "Journal of Flow Chemistry":"流动化学杂志",
+  "ACS Nano":"美国化学会纳米期刊"
+};
+const TAG_ZH = {
+  "3D human mesh recovery":"三维人体网格重建",
+  "4-bit floating point":"4 位浮点数",
+  "8-bit floating point":"8 位浮点数",
+  "3d-reconstruction":"三维重建",
+  "LLMs":"大语言模型",
+  "VLMs":"视觉语言模型",
+  "search agents":"搜索智能体",
+  "post-training":"后训练",
+  "on-device inference":"端侧推理",
+  "local inference":"本地推理",
+  "frontier models":"前沿模型",
+  "Autoregressive image generators":"自回归图像生成模型",
+  "vector-quantized tokenizer":"向量量化分词器",
+  "discrete tokens":"离散词元",
+  "World-Action Models":"世界动作模型",
+  "pretrained video generators":"预训练视频生成模型",
+  "robot manipulation":"机器人操作",
+  "agentic systems":"智能体系统",
+  "System-One decision models":"快速决策模型",
+  "agent-native benchmark":"智能体评测基准",
+  "automatic turn detection":"自动识别对话轮次",
+  "streaming turn detector":"流式对话轮次检测",
+  "voice-agent pipelines":"语音智能体流程",
+  "large language models (LLMs)":"大语言模型",
+  "inference engines":"推理引擎",
+  "model-agnostic ad hoc inference":"模型无关的按需推理",
+  "lower-precision formats":"低精度数据格式",
+  "image forgery detection":"图像篡改检测",
+  "AI-generated images":"AI 生成图像",
+  "locally manipulated images":"局部篡改图像",
+  "recursive self-improvement":"递归自我改进",
+  "self-improvement":"自我改进",
+  "autonomous research":"自主科研",
+  "few-step text-to-image generation":"少步文生图",
+  "distilling pretrained diffusion model":"预训练扩散模型蒸馏",
+  "probabilistic forecasters":"概率预测模型",
+  "instruction-tuned LLMs":"指令微调大模型",
+  "output probability P(Y|X)":"输出概率 P(Y|X)",
+  "feed-forward 3D Gaussian Splatting":"前馈三维高斯泼溅",
+  "novel-view rendering":"新视角渲染",
+  "text-embedding models":"文本嵌入模型",
+  "mixture-of-experts encoder":"混合专家编码器",
+  "mean-pooled single vector":"均值池化向量",
+  "physics-informed-machine-learning":"物理信息机器学习",
+  "physics-informed-neural-networks":"物理信息神经网络",
+  "differential-equations":"微分方程",
+  "differentialequations":"微分方程",
+  "multimodal agents":"多模态智能体",
+  "historical visual observations":"历史视觉观测",
+  "long-horizon decisions":"长期决策",
+  "vision-and-language navigation (VLN)":"视觉语言导航",
+  "visual key-value (KV) cache":"视觉键值缓存",
+  "attention-based importance ranking":"基于注意力的重要性排序",
+  "coding agents":"编程智能体",
+  "formal verification":"形式化验证",
+  "proof-of-correctness":"正确性证明",
+  "metrology":"计量学",
+  "video-generative world models":"视频生成世界模型",
+  "behavioral hijacking":"行为劫持",
+  "imperceptible perturbation":"不可感知扰动",
+  "geometry world models":"几何世界模型",
+  "event cameras":"事件相机",
+  "lab-on-a-chip":"芯片实验室",
+  "instruction-guided image editing model":"指令引导的图像编辑模型",
+  "spatial reasoning":"空间推理",
+  "video question answering":"视频问答",
+  "model backbone":"模型主干网络",
+  "activation patching":"激活值替换",
+  "attention heads":"注意力头",
+  "sparse attention":"稀疏注意力",
+  "dense softmax attention":"稠密 Softmax 注意力",
+  "Level of Detail (LoD) Attention":"多层次细节注意力",
+  "affine-camera":"仿射相机",
+  "aerosols":"气溶胶",
+  "aggregates":"聚集体",
+  "chemical-engineering":"化学工程",
+  "computer-vision":"计算机视觉",
+  "data-analysis":"数据分析",
+  "geology":"地质学",
+  "geophysics":"地球物理学",
+  "HF精选":"每日论文精选",
+  "OA全文":"开放获取全文",
+  "AI前沿":"人工智能前沿",
+  "AI热点":"人工智能热点",
+  "GitHub开源":"开源项目",
+  "AI for Biology":"生物学中的人工智能",
+  "Nature子刊":"自然系列期刊",
+  "PubMed":"医学文献库",
+  "world model":"世界模型",
+  "world models":"世界模型",
+  "vision-language model (VLM)":"视觉语言模型（VLM）",
+  "large language models":"大语言模型",
+  "language models":"语言模型",
+  "language model":"语言模型",
+  "vision-language models":"视觉语言模型",
+  "AI agents":"智能体",
+  "foundation models":"基础模型",
+  "visual reasoning":"视觉推理",
+  "multimodal training":"多模态训练",
+  "multimodal benchmark":"多模态评测",
+  "optical character recognition":"光学字符识别",
+  "video spatial reasoning":"视频空间推理",
+  "automatic speech recognition":"自动语音识别",
+  "diffusion models":"扩散模型",
+  "context window":"上下文窗口",
+  "vision-language-action (VLA) model":"视觉语言动作模型（VLA）",
+  "vision-language-action (VLA) models":"视觉语言动作模型（VLA）",
+  "deep-learning":"深度学习",
+  "3d-printing":"3D 打印",
+  "microfluidics":"微流控",
+  "computational-microfluidics":"计算微流控",
+  "dissipative-particle-dynamics":"耗散粒子动力学",
+  "variational autoencoder":"变分自编码器",
+  "novel-view synthesis":"新视角合成",
+  "latent diffusion models":"潜在扩散模型",
+  "dense prediction":"密集预测",
+  "Mixture-of-Experts (MoE)":"混合专家模型（MoE）",
+  "active parameters":"激活参数",
+  "fine-grained visual perception":"细粒度视觉感知",
+  "embodied manipulation":"具身操作",
+  "diffusion generation":"扩散生成",
+  "video models":"视频模型",
+  "acoustic encoder":"声学编码器",
+  "task generation":"任务生成",
+  "weight pruning":"权重剪枝",
+  "conformal prediction":"保形预测",
+  "uncertainty quantification":"不确定性量化",
+  "scene graphs":"场景图",
+  "few-shot training":"少样本训练",
+  "multi-label image classification":"多标签图像分类",
+  "kinematic motion generators":"运动学生成器",
+  "motion manifold":"运动流形",
+  "physics-based tracking":"基于物理模型的跟踪",
+  "Recursive self-improvement":"递归自我改进",
+  "camera-controllable 360° video":"相机可控的 360° 视频",
+  "perspective images":"透视图像",
+  "pretrained backbones":"预训练骨干网络",
+  "sparse N-gram table":"稀疏 N 元语法表",
+  "multi-fingered dexterous hands":"多指灵巧手",
+  "simulation-based reinforcement learning":"基于仿真的强化学习",
+  "agentic robotic systems":"智能体机器人系统",
+  "recursive update-predict loop":"递归更新与预测",
+  "bounded memory layer":"有界记忆层",
+  "operator language model":"算子语言模型",
+  "compute-constrained active perceptual inference":"算力受限的主动感知推理",
+  "large language model-based information extraction":"用大语言模型提取信息",
+  "particle-based inference-time steering":"基于粒子的推理引导",
+  "inter-particle geometry":"粒子间的几何关系",
+  "feed-forward reconstructors":"前馈重建模型",
+  "image-to-3D generators":"从图像生成三维模型",
+  "3D generator":"三维生成模型",
+  "final-answer-only supervision":"仅用最终答案监督",
+  "AI forecasting agents":"预测智能体",
+  "agentic behavior":"智能体行为",
+  "Arrow of Time (AoT)":"时间之箭（AoT）",
+  "pre-trained large language model":"预训练大语言模型",
+  "pre-trained language model (PLM)-based evaluators":"基于预训练语言模型的评估器",
+  "prompted large language model (LLM) judges":"基于提示词的大模型评审",
+  "decision models":"决策模型",
+  "recursive self-play":"递归自博弈",
+  "calibrated uncertainty maps":"校准后的不确定性图",
+  "Concession Aversion":"让步厌恶",
+  "linear readout":"线性读出",
+  "prompt state":"提示状态",
+  "Sparse-view 3D Gaussian splatting (3DGS)":"稀疏视角三维高斯泼溅（3DGS）",
+  "refiners":"细化模型",
+  "open-vocabulary change localization":"开放词汇变化定位",
+  "training-free method":"无需训练的方法",
+  "language agents":"语言智能体",
+  "long-horizon benchmarks":"长程任务基准",
+  "Directable video generation":"可控视频生成",
+  "video diffusion model":"视频扩散模型",
+  "appearance routing":"外观路由",
+  "Large Audio Language Models (LALMs)":"大型音频语言模型（LALM）",
+  "pretrained text-only language model":"纯文本预训练语言模型",
+  "audio tokens":"音频词元",
+  "fuzzy decision problems":"模糊决策问题",
+  "vision-language orchestrator":"视觉语言协调器",
+  "world-action models":"世界动作模型",
+  "action generation":"动作生成",
+  "visual dynamics":"视觉动态",
+  "Distribution Matching Distillation (DMD)":"分布匹配蒸馏（DMD）",
+  "autoregressive video world models":"自回归视频世界模型",
+  "bidirectional teachers":"双向教师模型",
+  "text-to-video diffusion models":"文生视频扩散模型",
+  "box-based guidance":"基于边界框的引导",
+  "one2multi learning":"一对多学习"
+};
+function zhPhase(value){
+  const labels={EARLY_PHASE1:'早期Ⅰ期',PHASE1:'Ⅰ期',PHASE2:'Ⅱ期',PHASE3:'Ⅲ期',PHASE4:'Ⅳ期',NA:'分期不适用'};
+  const parts=value.split(/[,、]\s*/);
+  return parts.every(p=>Object.hasOwn(labels,p))?parts.map(p=>labels[p]).join('、'):value;
+}
 function zhSource(value){
-  const name=String(value||'').replace(/ on MSN$/,'').replace(/&amp;/g,'&');
+  const name=String(value||'').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim().replace(/ on MSN$/,'');
   if(name.startsWith('Nature, Published'))return '自然';
-  const names={'Journal of Applied Polymer Science':'应用高分子科学杂志','Yahoo Finance':'雅虎财经','Phys.org':'物理与科学资讯','irblog.prnewswire.com':'美通社','Biosensors & bioelectronics':'生物传感器与生物电子学','International Journal of Pharmaceutics':'国际药剂学杂志','Wiley eBooks':'威立电子图书','ACS Catalysis':'美国化学会催化期刊','Methods in molecular biology (Clifton, N.J.)':'分子生物学方法','Sohu':'搜狐','Crossref':'学术文献登记库','Scientific Reports':'科学报告','Polymers':'聚合物','ScienceDirect':'学术文献平台','ACS Applied Materials & Interfaces':'应用材料与界面','Advanced Materials':'先进材料','Sensors':'传感器','Google News':'谷歌新闻','量子位 QbitAI':'量子位','arXiv AI for Science':'科学智能预印本','arXiv Fluid Dynamics':'流体力学预印本','bioRxiv Bioengineering（免费预印本）':'生物工程预印本','Lab on a Chip':'芯片实验室','Micromachines':'微机械','Microsystems & Nanoengineering':'微系统与纳米工程','Advanced Functional Materials':'先进功能材料','Industrial & Engineering Chemistry Research':'工业与工程化学研究','AIChE Journal':'美国化学工程师学会期刊','news.sciencenet':'科学网','Langmuir':'朗缪尔','Science':'科学','Nature':'自然','Nature Communications':'自然通讯'};
-  if(Object.hasOwn(names,name))return names[name];
-  return name.replace(/^HuggingFace Daily Papers.*/,'每日论文精选').replace(/^Zenodo .*/,'开放科研资料库').replace(/^GitHub · /,'开源项目 · ').replace(/^ClinicalTrials · /,'临床试验登记 · ').replace(/PHASE([1-4])/g,(_,n)=>'第'+n+'期').replace(/ · NA$/,' · 未分期');
+  if(Object.hasOwn(SOURCE_ZH,name))return SOURCE_ZH[name];
+  if(name.startsWith('ClinicalTrials · '))return '临床试验登记 · '+zhPhase(name.slice('ClinicalTrials · '.length));
+  return name.replace(/^HuggingFace Daily Papers.*/,'每日论文精选').replace(/^Zenodo .*/,'开放科研资料库').replace(/^GitHub · /,'开源项目 · ');
+}
+function zhTag(tag){
+  return Object.hasOwn(TAG_ZH,tag)?TAG_ZH[tag]:zhSource(zhPhase(String(tag)));
 }
 function readerParagraphs(value,original=false){
-  return String(value||'').split(/\n{2,}/).filter(x=>x.trim()).map(x=>`<p>${(original?renderMath:renderBold)(x).replace(/\n/g,'<br>')}</p>`).join('');
+  const paragraphs=String(value||'').split(/\n{2,}/).filter(x=>x.trim());
+  const blocks=paragraphs.flatMap(p=>{
+    // 引用、公式和表格保留原结构，长段中文只在完整句子之间换段。
+    if(original||p.length<185||/[\n$|]|\\[(\[]|\*\*/.test(p))return [p];
+    const out=[];
+    let start=0;
+    for(const m of p.matchAll(/[。！？]+[”’」』）】]*/g)){
+      const end=m.index+m[0].length;
+      if(end-start>=96&&p.length-end>=45){
+        out.push(p.slice(start,end));
+        start=end;
+      }
+    }
+    out.push(p.slice(start));
+    return out;
+  });
+  return blocks.map(x=>'<p>'+(original?renderMath:renderBold)(x).replace(/\n/g,'<br>')+'</p>').join('');
 }
 function readerSections(it){
   const a=it.ai||{};
@@ -1485,7 +1848,7 @@ function articleBody(it){
   const compact=v=>v.replace(/\s|\*\*/g,'');
   const same=compact(body).includes(compact(zhCard(it)));
   const fields=it.ai?.model==='原文要点编译'?[]:readerSections(it);
-  const meta=[it.title!==zhTitle(it)?it.title:'',it.paper?.authors,it.paper?.journal||it.src].filter(Boolean).join('\n');
+  const meta=[!isPaper(it)&&it.title!==zhTitle(it)?it.title:'',it.paper?.authors,it.paper?.journal||it.src].filter(Boolean).join('\n');
   const extra=original.trim()!==body.trim()?original:'';
   const note=it.ai?.model==='原文要点编译'&&it.ai.insight?it.ai.insight:'';
   return `${fields.length>1||(!same&&zhCard(it)&&body)?`<section class="ai-summary">
@@ -1493,13 +1856,13 @@ function articleBody(it){
     ${fields.length>1?`<div class="ai-4grid">${fields.join('')}</div>`:`<p class="ai-sum-text">${renderBold(zhCard(it))}</p>`}
   </section>`:''}
   <div class="art-sec-div"><span>${it.project?.bodyUnverified?'原始题录':label}</span></div>
-  <div class="art-content" id="art-body-live">${loading?(S._bodyFailure?'<p class="muted">正文暂时无法加载，仍可阅读列表摘要。</p><button class="btn btn-sm" data-act="retry-body">重试加载</button>':'<p class="muted">正在加载资料…</p>'):readerParagraphs(body||zhCard(it))||'<p class="muted">暂未收录中文摘要，请查看原始来源。</p>'}</div>
+  <div class="art-content" id="art-body-live">${loading?(S._bodyFailure?'<p class="muted">正文暂时无法加载，仍可阅读列表摘要。</p><button class="btn btn-sm" data-act="retry-body">重试加载</button>':'<p class="muted">正在加载资料…</p>'):readerParagraphs(body||zhCard(it))||'<p class="muted">暂无中文摘要，请查看原文。</p>'}</div>
   ${note?`<p class="pj-guide"><strong>阅读提示</strong> ${esc(note)}</p>`:''}
-  ${meta||extra?`<details class="art-orig-fold"><summary>核对原始题录${extra?'和来源文本':''}</summary><div class="art-content">${readerParagraphs(meta,true)}${readerParagraphs(extra,true)}</div></details>`:''}`;
+  ${meta||extra?`<details class="art-orig-fold"><summary>查看${extra?'原始资料和来源文本':'原始资料'}</summary><div class="art-content">${readerParagraphs(meta,true)}${readerParagraphs(extra,true)}</div></details>`:''}`;
 }
 function mobileNav(){
   const modes=[['morning','早报'],['projects','项目'],['reader','订阅'],['companies','企业'],['digest','简报']];
-  return `<nav class="phone-nav no-print" aria-label="页面导航"><button data-act="phone-menu" aria-label="频道和搜索" aria-controls="sidebar">${icon('sidebar')}</button>${modes.map(([id,label])=>`<button data-act="mode" data-v="${id}" ${S.mode===id?'aria-current="page"':''}>${label}</button>`).join('')}</nav>`;
+  return `<nav class="phone-nav no-print" aria-label="页面导航"><button data-act="phone-menu" aria-label="频道和搜索" aria-controls="sidebar">${icon('sidebar')}</button>${modes.map(([id,label])=>`<button data-act="mode" data-v="${id}" ${S.mode===id?'aria-current="page"':''}>${label}</button>`).join('')}<button data-act="ai-open" aria-label="打开 AI 助手" class="phone-assistant">${icon('spark')}</button></nav>`;
 }
 function phoneMenu(open){
   $('#sidebar').classList.toggle('open',open);
@@ -1511,7 +1874,7 @@ function renderReader(){
   if(!S.activeId||!list.some(i=>i.id===S.activeId))S.activeId=list[0]?list[0].id:null;
   const cur=S.items.find(i=>i.id===S.activeId)||null;
   if(cur&&cur._has_body&&!S.q&&!S._bodiesLoaded&&!S._bodyFailure)ensureBodiesLoaded(true);
-  const EXTRA_CH={funding:{key:'funding',name:'投融资动态'},patent:{key:'patent',name:'专利动态'},papers_all:{key:'papers_all',name:'顶刊与学者'}};
+  const EXTRA_CH={funding:{key:'funding',name:'投融资动态'},patent:{key:'patent',name:'专利动态'},papers_all:{key:'papers_all',name:'论文与学者'}};
   const chObj=CHANNELS.find(c=>c.key===S.ch)||EXTRA_CH[S.ch]||CHANNELS[0];
 
   const animFeed=!!S._animFeed;S._animFeed=false;
@@ -1523,7 +1886,7 @@ function renderReader(){
       <div class="entry-body">
         <div class="entry-meta">
           ${it.read?'':'<span class="unread-dot"></span>'}
-          <span class="entry-src">${esc(zhSource(it.src))}</span><span>·</span><span>${datePretty(it.date)}</span>
+          <span class="entry-src" title="${esc(it.src||'')}">${esc(zhSource(it.src))}</span><span>·</span><span>${datePretty(it.date)}</span>
           ${it.repo?`<span class="entry-chip gh">★ ${it.repo.stars}</span>`:(it.col==='funding'?'<span class="entry-chip funding">融资</span>':(it.col==='patent'?'<span class="entry-chip patent">专利</span>':(it.col==='clinical'?'<span class="entry-chip clinical">临床</span>':(hasFull?'<span class="entry-chip full">原文</span>':(it.pdf_url?'<span class="entry-chip pdf">PDF</span>':'')))))}
         </div>
         <div class="entry-title">${hl(zhTitle(it))}</div>
@@ -1535,7 +1898,7 @@ function renderReader(){
   let readPane='<div class="read-scroll"><div class="article-sheet muted" style="text-align:center;padding:120px 32px">从左侧选择一篇文章开始阅读</div></div>';
   if(cur){
     const p=cur.paper||{},ai=cur.ai||{},paper=isPaper(cur);
-    const zhBody=zhFull(cur),origBody=cur.full_text||'';
+    const zhBody=zhFull(cur);
     const readMin=Math.max(1,Math.round(zhBody.length/360));
     const colCls=['company','funding','patent','clinical','paper','topic','tool','ai','industry'].includes(cur.col)?cur.col:'paper';
     const curIdx=list.findIndex(x=>x.id===cur.id);
@@ -1572,7 +1935,7 @@ function renderReader(){
             </div>
           </div>
           <button class="ibtn ${cur.star?'on':''} ${STAR_POP_ID===cur.id?'star-pop':''}" data-act="star" data-id="${cur.id}" title="收藏">${icon('star')}</button>
-          <button class="ibtn" id="btn-ai-one" data-act="ai-one" data-id="${cur.id}" title="大模型深度精读">${icon('spark')}</button>
+          <button class="ibtn" id="btn-ai-one" data-act="ai-one" data-id="${cur.id}" title="用大模型解读本文">${icon('spark')}</button>
           <button class="ibtn" data-act="cite" data-id="${cur.id}" title="复制引用格式">${icon('quote')}</button>
           <button class="ibtn" data-act="copy-link" data-id="${cur.id}" title="复制本文直达链接">${icon('link')}</button>
           <button class="ibtn" data-act="copy-chat" data-id="${cur.id}" title="复制微信/飞书群聊摘要卡片">${icon('chat')}</button>
@@ -1590,30 +1953,33 @@ function renderReader(){
         <article class="article-sheet">
           <div class="art-kicker">
             <span class="cat-pill ${colCls}">${esc(COL_LABEL[cur.col]||'情报')}</span>
-            <span class="meta-pill">${esc(zhSource(cur.src||p.journal))}</span>
+            <span class="meta-pill" title="${esc(cur.src||p.journal||'')}">${esc(zhSource(cur.src||p.journal))}</span>
             <span class="meta-pill">${esc(cur.date)} · 约 ${readMin} 分钟阅读</span>
-            ${cur.repo?`<span class="meta-pill ok">★ ${cur.repo.stars} 次收藏 · ${cur.repo.forks} 次派生 · ${esc(cur.repo.language)}</span>`:''}
+            ${cur.repo?`<span class="meta-pill ok">★ ${cur.repo.stars} 次收藏 · ${cur.repo.forks} 次派生 · ${esc(cur.repo.language||'未标明语言')}</span>`:''}
             ${cur.trial?`<span class="meta-pill" style="background:var(--rose-soft);color:var(--rose);font-weight:600">${esc(cur.trial.nct_id)} · ${esc(cur.trial.status)}</span>`:''}
-            ${!paper&&!cur.repo&&!cur.trial&&origBody.length>=200?`<span class="meta-pill ok">来源文本 · ${origBody.length} 字符</span>`:''}
-            ${paper&&isRealPdf(cur.pdf_url)?`<span class="meta-pill" style="background:var(--red-soft);color:var(--red);font-weight:600">PDF 可直达</span>`:''}
+            ${paper&&isRealPdf(cur.pdf_url)?`<span class="meta-pill" style="background:var(--red-soft);color:var(--red);font-weight:600">可查看 PDF</span>`:''}
           </div>
 
           <h1 class="art-title">${renderMath(zhTitle(cur))}</h1>
-          ${cur.title&&cur.title!==zhTitle(cur)&&!/[\u4e00-\u9fff]/.test(cur.title)?`<p class="art-en-title">${esc(cur.title)}</p>`:''}
-          <div class="art-byline">
-            ${p.doi?`<a class="doi-chip" href="${esc(doiHref(p.doi))}" target="_blank" rel="noopener">DOI: ${esc(p.doi)} ↗</a>`:''}
-            ${p.cited_by?`<span>被引 ${p.cited_by} 次</span>`:''}
+          ${paper?`<details class="art-resources">
+            <summary>原题与文献检索</summary>
+            ${cur.title&&cur.title!==zhTitle(cur)?`<p class="art-en-title">${esc(cur.title)}</p>`:''}
+            <div class="art-byline">
+              ${p.doi?`<a class="doi-chip" href="${esc(doiHref(p.doi))}" target="_blank" rel="noopener">DOI: ${esc(p.doi)} ↗</a>`:''}
+              ${p.cited_by?`<span>被引 ${p.cited_by} 次</span>`:''}
+            </div>
+            <div class="paper-links-bar">
+              <span class="pl-lbl">原文核验</span>
+              ${isRealPdf(cur.pdf_url)?`<a class="pl-btn pdf" href="${esc(cur.pdf_url)}" target="_blank" rel="noopener">${icon('file')} 打开 PDF ↗</a>`:''}
+              ${cur.url?`<a class="pl-btn" href="${esc(cur.url)}" target="_blank" rel="noopener">${icon('globe')} 出版社原文 ↗</a>`:''}
+              <a class="pl-btn" href="https://xueshu.baidu.com/s?wd=${encodeURIComponent(cur.title||zhTitle(cur))}" target="_blank" rel="noopener">${icon('search')} 百度学术 ↗</a>
+              <a class="pl-btn" href="https://www.semanticscholar.org/search?q=${encodeURIComponent(p.doi||cur.title)}" target="_blank" rel="noopener">${icon('book')} 语义学术 ↗</a>
+              <a class="pl-btn" href="https://scholar.google.com/scholar?q=${encodeURIComponent(p.doi||cur.title)}" target="_blank" rel="noopener">${icon('ext')} 谷歌学术 ↗</a>
+              <button class="pl-btn" data-act="copy-paper-ref" data-v="${esc(p.doi||cur.title)}">${icon('copy')} 复制 ${p.doi?'DOI':'标题'}</button>
+            </div>
+          </details>`:`<div class="art-byline">
             ${cur.repo&&cur.repo.license?`<span class="doi-chip">许可证：${esc(cur.repo.license)}</span>`:''}
-          </div>
-          ${paper?`<div class="paper-links-bar">
-            <span class="pl-lbl">原文核验</span>
-            ${isRealPdf(cur.pdf_url)?`<a class="pl-btn pdf" href="${esc(cur.pdf_url)}" target="_blank" rel="noopener">${icon('file')} PDF 直达 ↗</a>`:''}
-            ${cur.url?`<a class="pl-btn" href="${esc(cur.url)}" target="_blank" rel="noopener">${icon('globe')} 出版社原文 ↗</a>`:''}
-            <a class="pl-btn" href="https://xueshu.baidu.com/s?wd=${encodeURIComponent(cur.title||zhTitle(cur))}" target="_blank" rel="noopener">${icon('search')} 百度学术 ↗</a>
-            <a class="pl-btn" href="https://www.semanticscholar.org/search?q=${encodeURIComponent(p.doi||cur.title)}" target="_blank" rel="noopener">${icon('book')} 语义学术 ↗</a>
-            <a class="pl-btn" href="https://scholar.google.com/scholar?q=${encodeURIComponent(p.doi||cur.title)}" target="_blank" rel="noopener">${icon('ext')} 谷歌学术 ↗</a>
-            <button class="pl-btn" data-act="copy-paper-ref" data-v="${esc(p.doi||cur.title)}">${icon('copy')} 复制 ${p.doi?'DOI':'标题'}</button>
-          </div>`:''}
+          </div>`}
 
           ${cur.project?renderProjectDossier(cur):''}
           ${articleBody(cur)}
@@ -1625,15 +1991,15 @@ function renderReader(){
           const relArts=matchRelatedItems(cur);
           return `<aside class="read-aside">
             <div class="aside-card">
-              <h3 class="aside-title">${icon('target')}<span>关键技术与指标</span><span class="sub">点击检索</span></h3>
+              <h3 class="aside-title">${icon('target')}<span>关键技术与指标</span><span class="sub">点击搜索</span></h3>
               <div class="kw-wrap">
                 ${ins.nums.map(n=>`<button class="kw-chip num" data-act="quick-q" data-v="${esc(n)}">${esc(n)}</button>`).join('')}
-                ${ins.terms.map(t=>`<button class="kw-chip" data-act="quick-q" data-v="${esc(t)}"># ${esc(t)}</button>`).join('')}
-                ${!ins.nums.length&&!ins.terms.length?(cur.tags||[]).slice(0,6).map(t=>`<button class="kw-chip" data-act="quick-q" data-v="${esc(t)}"># ${esc(t)}</button>`).join('')||'<span class="muted small">常规行业动态</span>':''}
+                ${ins.terms.map(t=>`<button class="kw-chip" data-act="quick-q" data-v="${esc(zhTag(t))}"># ${esc(zhTag(t))}</button>`).join('')}
+                ${!ins.nums.length&&!ins.terms.length?(cur.tags||[]).slice(0,6).map(t=>`<button class="kw-chip" data-act="quick-q" data-v="${esc(zhTag(t))}"># ${esc(zhTag(t))}</button>`).join('')||'<span class="muted small">暂无关键词</span>':''}
               </div>
             </div>
             <div class="aside-card">
-              <h3 class="aside-title">${icon('building')}<span>关联微流控企业对照</span><span class="sub" style="cursor:pointer;color:var(--accent)" data-act="mode" data-v="companies">共 ${S.companies.length} 家</span></h3>
+              <h3 class="aside-title">${icon('building')}<span>相关企业</span><span class="sub" style="cursor:pointer;color:var(--accent)" data-act="mode" data-v="companies">共 ${S.companies.length} 家</span></h3>
               ${relCos.map(c=>`<div class="rel-co" data-act="open-company" data-id="${esc(c.id)}">
                 <div class="rel-co-av">${esc(c.name.slice(0,2))}</div>
                 <div class="rel-co-b">
@@ -1647,23 +2013,23 @@ function renderReader(){
               ${relArts.length?relArts.map(a=>`<div class="rel-art" data-act="pick" data-id="${a.id}">
                 <div class="rel-art-t">${esc(zhTitle(a))}</div>
                 <div class="rel-art-m"><span style="color:var(--accent)">${COL_LABEL[a.col]||'情报'}</span><span>·</span><span>${esc(zhSource(a.src))}</span><span>·</span><span>${datePretty(a.date)}</span></div>
-              </div>`).join(''):'<div class="muted small">暂无强关联推荐</div>'}
+              </div>`).join(''):'<div class="muted small">暂无相关条目</div>'}
             </div>
             <div class="aside-card aside-note">
-              <h3 class="aside-title">${icon('edit')}<span>随手研究批注</span><button class="btn btn-sm" style="margin-left:auto;height:24px;padding:0 8px;font-size:11.5px" data-act="save-note" data-id="${cur.id}">${icon('check')} 保存</button></h3>
+              <h3 class="aside-title">${icon('edit')}<span>我的批注</span><button class="btn btn-sm" style="margin-left:auto;height:24px;padding:0 8px;font-size:11.5px" data-act="save-note" data-id="${cur.id}">${icon('check')} 保存</button></h3>
               <textarea id="r-notes" placeholder="边读边记：核心参数、竞品差异或待核验线索…">${esc(cur.notes||'')}</textarea>
             </div>
           </aside>`;
         })():''}
         </div>
       </div>
-      <!-- iOS 26 底部悬浮液态玻璃阅读胶囊 Dock -->
+      <!-- 阅读操作栏独立占位，滚动时不遮挡正文 -->
       <nav class="lg-dock" aria-label="快捷阅读控制">
         <button class="dock-btn" ${prevId?`data-act="pick" data-id="${prevId}"`:'disabled'} title="上一篇（K）">${icon('chevL')}<span>上一篇</span></button>
         <div class="dock-sep"></div>
         <button class="dock-btn ${cur.star?'on':''}" data-act="star" data-id="${cur.id}" title="收藏">${icon('star')}<span>${cur.star?'已收藏':'收藏'}</span></button>
-        <button class="dock-btn" data-act="ai-open" title="打开 AI 副驾问答（Alt + I）">${icon('spark')}<span>问 AI</span></button>
-        <button class="dock-btn" data-act="scroll-top" title="回到顶部">${icon('arrowUp')}<span>回顶</span></button>
+        <button class="dock-btn" data-act="ai-open" title="打开 AI 助手（Alt + I）">${icon('spark')}<span>问 AI</span></button>
+        <button class="dock-btn" data-act="scroll-top" title="回到顶部">${icon('arrowUp')}<span>顶部</span></button>
         <div class="dock-sep"></div>
         <button class="dock-btn" ${nextId?`data-act="pick" data-id="${nextId}"`:'disabled'} title="下一篇（J）"><span>下一篇</span>${icon('chevR')}</button>
       </nav>`;
@@ -1929,7 +2295,7 @@ function projectFactsHTML(it){
     const isPermissive=/^(MIT|BSD|Apache|ISC|Unlicense|0BSD|CC0|Zlib|MPL)/i.test(lic);
     const isCopyleft=/agpl|gpl/i.test(lic)&&!/lgpl/i.test(lic);
     const cls=isPermissive?'ok':'warn';
-    const tag=!lic?`${icon('alert')} 未声明开源许可（商用需核实）`:isPermissive?`${icon('shield')} ${esc(lic)}（非 AGPL 商用友好）`:isCopyleft?`${icon('alert')} ${esc(lic)}（Copyleft 核对商用）`:`${icon('alert')} 许可待核（${esc(lic)}）`;
+    const tag=!lic?`${icon('alert')} 未声明开源许可（商用需核实）`:isPermissive?`${icon('shield')} ${esc(lic)}（请核对许可条款）`:isCopyleft?`${icon('alert')} ${esc(lic)}（请核对开源义务）`:`${icon('alert')} 许可待核（${esc(lic)}）`;
     chips.push(`<span class="pj-fact ${cls}">${tag}</span>`);
   }
   if((track.id==='mof'||/\bmofs?\b|UiO-66|MOF-801|ZIF-8|金属有机框架/i.test(sig))&&/电池|储能|传感器|电极|超级电容|光催化|吸附|分离膜|battery|sensor|electrode/i.test(sig)&&!/微流控|连续流|连续合成|微反应|微通道|continuous flow|microfluid|space-time yield/i.test(sig)){
@@ -1937,9 +2303,9 @@ function projectFactsHTML(it){
   }
   if(track.id==='cap'||/微胶囊|微囊|microcapsul/i.test(sig)){
     if(/全氟己酮|FK-5-1-12|Novec|perfluorohexanone/i.test(sig))chips.push(`<span class="pj-fact ok">${icon('flame')} 全氟己酮灭火</span>`);
-    if(/触发温度|破壳|热响应|trigger/i.test(sig))chips.push(`<span class="pj-fact time">${icon('alert')} 核对触发 vs 热分解</span>`);
-    if(/相变|phase change|\bPCM\b/i.test(sig))chips.push(`<span class="pj-fact">${icon('layers')} 相变 PCM</span>`);
-    if(/UV|光固化|双乳|O\/O\/W|double emulsion/i.test(sig))chips.push(`<span class="pj-fact">${icon('zap')} 双乳 / UV 固化</span>`);
+    if(/触发温度|破壳|热响应|trigger/i.test(sig))chips.push(`<span class="pj-fact time">${icon('alert')} 区分触发温度和热分解温度</span>`);
+    if(/相变|phase change|\bPCM\b/i.test(sig))chips.push(`<span class="pj-fact">${icon('layers')} 相变材料（PCM）</span>`);
+    if(/UV|光固化|双乳|O\/O\/W|double emulsion/i.test(sig))chips.push(`<span class="pj-fact">${icon('zap')} 双乳液或紫外固化</span>`);
   }
   return chips.length?`<div class="pj-facts-wrap">${chips.slice(0,5).join('')}</div>`:'';
 }
@@ -1979,12 +2345,12 @@ function renderProjectDossier(it){
   if(safeUrl(p.primary))links.push(`<a class="pl-btn" href="${esc(p.primary)}" target="_blank" rel="noopener noreferrer">${icon('building')} 原发布页 ↗</a>`);
   if(p.kind==='bid')links.push(`<a class="pl-btn" href="https://www.ccgp.gov.cn/" target="_blank" rel="noopener noreferrer">${icon('search')} 政采网核验 ↗</a>`);
   if(p.kind==='patent')links.push(`<a class="pl-btn" href="https://pss-system.cponline.cnipa.gov.cn/" target="_blank" rel="noopener noreferrer">${icon('search')} 国知局专利检索 ↗</a>`);
-  if(p.kind==='industry'||p.kind==='funding')links.push(`<a class="pl-btn" href="https://www.baidu.com/s?wd=${encodeURIComponent(zhTitle(it))}" target="_blank" rel="noopener noreferrer">${icon('search')} 百度深搜背景 ↗</a>`);
-  links.push(`<button class="pl-btn" data-act="ai-prompt" data-v="${esc('请结合本库与行业背景，深度分析「'+zhTitle(it)+'」的技术价值、产业进展与关注要点。')}">${icon('spark')} AI 副驾深挖</button>`);
+  if(p.kind==='industry'||p.kind==='funding')links.push(`<a class="pl-btn" href="https://www.baidu.com/s?wd=${encodeURIComponent(zhTitle(it))}" target="_blank" rel="noopener noreferrer">${icon('search')} 搜索相关报道 ↗</a>`);
+  links.push(`<button class="pl-btn" data-act="ai-prompt" data-v="${esc('请结合本库与行业背景，深度分析「'+zhTitle(it)+'」的技术价值、产业进展与关注要点。')}">${icon('spark')} 向 AI 提问</button>`);
   return `<section class="pj-dossier">
     <div class="pj-d-hd">
       <div class="pj-d-tags">
-        <span class="meta-pill" style="font-weight:700;color:var(--accent);background:var(--accent-soft)">专项项目档案</span>
+        <span class="meta-pill" style="font-weight:700;color:var(--accent);background:var(--accent-soft)">项目档案</span>
         ${projectBadgesHTML(it,kinds)}
         ${topics.map(t=>`<span class="pj-hit">${esc(projectTopics[t][0])}</span>`).join('')}
       </div>
@@ -2010,8 +2376,8 @@ function projectSourcesPanel(){
   return `<section class="pj-src-panel">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
       <div style="display:flex;align-items:center;gap:8px">
-        <strong style="font-size:13.2px">专项数据源抓取诊断</strong>
-        <span class="meta-pill ok">${okCount}/${logs.length} 路成功</span>
+        <strong style="font-size:13.2px">项目来源更新情况</strong>
+        <span class="meta-pill ok">${okCount}/${logs.length} 个来源正常</span>
         <span class="muted small">最近同步 ${esc(last)}</span>
       </div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
@@ -2020,10 +2386,10 @@ function projectSourcesPanel(){
         <button class="ibtn" data-act="proj-sources" title="收起">${icon('x')}</button>
       </div>
     </div>
-    <p class="muted small" style="margin:6px 0 0">数字为本轮逐源筛选结果（含历史已收录条目），补录的历史公告、专利文献与论文题录不计入当轮命中数。</p>
+    <p class="muted small" style="margin:6px 0 0">匹配数包含此前已收录的条目，不含手动补录的公告、专利和论文。</p>
     <div class="pj-src-grid">${logs.map(r=>`<div class="pj-stat">
       <span class="pj-stat-name" title="${esc(r.source.replace('项目追踪 · ',''))}"><i class="pj-stat-dot ${r.status==='ok'?'':'err'}"></i>${esc(r.source.replace('项目追踪 · ',''))}</span>
-      <span class="pj-stat-meta">${r.status==='ok'?(r.scanned!=null?`扫${Number(r.scanned)} · `:'')+`中${Number(r.count||0)}`:r.status==='warn'?esc(r.error||'海外受限'):'异常'}${safeUrl(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600">↗</a>`:''}</span>
+      <span class="pj-stat-meta">${r.status==='ok'?(r.scanned!=null?`检查 ${Number(r.scanned)} 条 · `:'')+`匹配 ${Number(r.count||0)} 条`:r.status==='warn'?esc(r.error||'海外受限'):'异常'}${safeUrl(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600">↗</a>`:''}</span>
     </div>`).join('')}</div>
   </section>`;
 }
@@ -2206,11 +2572,11 @@ function renderProjects(){
   return `<div class="full-scroll"><div class="container proj">
     <header class="pj-hero">
       <div>
-        <div class="morning-date">专项收录 ${stat} 条 · 覆盖 ${Object.keys(projectTopics).length-1} 大方向</div>
+        <div class="morning-date">收录 ${stat} 条 · 涵盖 ${Object.keys(projectTopics).length-1} 个方向</div>
         <h1 class="morning-title">项目追踪</h1>
         <div class="pj-hero-meta">
-          <button class="pj-src-pill ${okLogs<logs.length?'warn':''}" data-act="proj-sources" title="展开/收起专项源抓取诊断">
-            <i class="dot"></i><span>专项源 ${okLogs}/${logs.length} 正常${lastSync?' · '+esc(lastSync):''}</span>
+          <button class="pj-src-pill ${okLogs<logs.length?'warn':''}" data-act="proj-sources" title="查看项目来源更新情况">
+            <i class="dot"></i><span>来源正常 ${okLogs}/${logs.length}${lastSync?' · '+esc(lastSync):''}</span>
           </button>
           ${S.q?`<button class="pj-src-pill" data-act="proj-clear">搜索：${esc(S.q)} ✕</button>`:''}
         </div>
@@ -2223,9 +2589,9 @@ function renderProjects(){
         </div>
         <div class="pj-actions">
           ${queries.length?'<button class="btn btn-sm" data-act="watch-jump">'+icon('filter')+' 常用筛选 · '+queries.length+'</button>':''}
-          <button class="btn btn-sm" data-act="proj-events" data-v="${esc(track.id)}" title="查看 2027 即将召开的 MOF / 储能灭火 / 微球 / 封装会议与展会倒计时，并支持导出 CSV">${icon('calendar')} 会议日历</button>
-          <button class="btn btn-sm" data-act="proj-cos" data-v="${esc(track.id)}" title="查看四大方向目标企业公开联系方式并一键导出 Excel/CSV 对接表">${icon('building')} 企业对接表</button>
-          <button class="btn btn-sm btn-soft" data-act="proj-tool" data-v="" title="4 组痛点专属纯本地工具箱：MOF STY 换算 / PS K10+溶胀 / 海外专利表 / 微胶囊规格卡 / SEM 粒径 CV% 统计">${icon('wrench')} 研发工具箱</button>
+          <button class="btn btn-sm" data-act="proj-events" data-v="${esc(track.id)}" title="查看会议和展会日程，导出会议计划">${icon('calendar')} 会议日历</button>
+          <button class="btn btn-sm" data-act="proj-cos" data-v="${esc(track.id)}" title="查看企业公开联系方式，导出对接表">${icon('building')} 企业对接表</button>
+          <button class="btn btn-sm btn-soft" data-act="proj-tool" data-v="" title="换算产率、计算微球压缩与溶胀、查询专利、记录微胶囊规格或统计粒径">${icon('wrench')} 研发工具箱</button>
           <button class="btn btn-sm" data-act="proj-share-view" title="复制当前项目方向/细分路线的专属链接，方便发给对应研发组">${icon('share')} 分享视图</button>
           <button class="btn btn-sm" data-act="proj-brief" title="一键生成可发给各研发组的专题周报或导出试用反馈">${icon('news')} 分组周报</button>
           <button class="btn btn-sm" data-act="proj-edit">${icon('target')} 关注词</button>
@@ -2266,7 +2632,7 @@ function renderProjects(){
             ${[[7,'7天'],[30,'30天'],[180,'半年'],[0,'全部']].map(([d,lbl])=>`<button class="pj-seg" aria-pressed="${d===track.days}" data-act="proj-days" data-v="${d}">${lbl}</button>`).join('')}
           </div>
           <button class="pj-toggle" aria-pressed="${track.saved}" data-act="proj-saved" title="只显示标记为有用的条目">${icon('star')} 仅看有用</button>
-          <button class="pj-toggle src" aria-pressed="${track.noNoise}" data-act="proj-nonoise" title="过滤展会预告、大讲堂等低信号通稿">${icon('filter')} 去展会噪</button>
+          <button class="pj-toggle src" aria-pressed="${track.noNoise}" data-act="proj-nonoise" title="隐藏展会、讲座等活动预告">${icon('filter')} 隐藏活动预告</button>
           <button class="pj-toggle src" aria-pressed="${track.showSources}" data-act="proj-sources" title="查看专项数据源抓取日志">来源日志</button>
           <button class="pj-toggle" data-act="proj-view" title="切换双列网格 / 单列列表">${track.view==='grid'?icon('grid')+' 双列':icon('list')+' 列表'}</button>
         </div>
@@ -2288,7 +2654,7 @@ function renderProjects(){
 
     <div class="pj-list-bar">
       <div><strong>${rows.length} 条匹配情报</strong> <span style="margin-left:6px">当前展示 ${shown.length} 条 · 同条资料可跨多方向</span></div>
-      <span>${track.kind===2?'招采时间为北京时间，请分开核对领标与投标截止时间':track.kind===4?'专利申请与授权分列，法律状态请核对原文':'关注词、三态标记与短评仅保存在本机浏览器'}</span>
+      <span>${track.kind===2?'招采时间为北京时间，请分开核对领标与投标截止时间':track.kind===4?'专利申请与授权分列，法律状态请核对原文':'关注词、标记和短评只保存在当前浏览器'}</span>
     </div>
 
     ${shown.length?`<div class="pj-grid ${track.view==='list'?'list':''}">
@@ -2301,12 +2667,12 @@ function renderProjects(){
           <div class="pj-card-hd">
             ${fresh.has(it.id)?'<span class="pj-fresh">新匹配</span>':''}
             ${projectBadgesHTML(it,kinds)}
-            <span class="pj-src-txt" title="${esc(zhSource(it.src))}">${esc(zhSource(it.src))}</span>
+            <span class="pj-src-txt" title="${esc(it.src||'')}">${esc(zhSource(it.src))}</span>
             <span class="pj-date">${esc(it.date)}</span>
           </div>
           <button class="pj-title" data-act="proj-read" data-id="${esc(it.id)}">${esc(zhTitle(it))}</button>
           ${projectFactsHTML(it)}
-          <p class="pj-sum">${renderBold(zhCard(it).slice(0,170))}${zhCard(it).length>170?'…':''}</p>
+          <p class="pj-sum">${renderBold(zhCard(it))}</p>
           ${noteTxt?`<div><span class="pj-note-tag">${icon('chat')} ${esc(noteTxt)}</span></div>`:''}
           ${(relHTML||priHTML)?`<div class="pj-extra-links">${relHTML}${priHTML}</div>`:''}
           <div class="pj-card-ft">
@@ -2739,7 +3105,7 @@ function reachContactRow(c){
       <div class="muted small">${esc((c.takeaway||c.tagline||'').slice(0,85))}</div>
     </div>
     <div class="reach-channel">
-      <div class="reach-verify ${verified?'verified':''}">${verified?'已核 '+esc(ct.checked):'渠道待核'} ${link(source,'来源')}</div>
+      <div class="reach-verify ${verified?'verified':''}">${verified?'已核 '+esc(ct.checked):'联系方式待核实'} ${link(source,'来源')}</div>
       ${phones?`<div>${phones}</div>`:''}${email?`<div>${email}</div>`:''}
       <div class="muted small">${esc(ct.note||(!phones&&!email?'请通过官网确认联系渠道':''))}</div>
     </div>
@@ -2773,8 +3139,8 @@ function openTargetCompaniesModal(initTopic,eventId=''){
     ${meeting?`<div class="reach-event"><strong>${esc(meeting.name)}</strong><div>同方向推荐，参展情况请核实<button id="reach-unlink">取消会议限制</button></div></div>`:''}
     <div class="reach-filter">
       <input type="search" id="reach-query" class="input" aria-label="搜索企业" placeholder="搜索企业、地区、产品或联系方式">
-      <button class="btn" data-act="proj-cos-down" aria-pressed="${reachView.onlyDown}">国内下游 / 合作方</button>
-      <button class="btn" id="reach-verified" aria-pressed="false">仅已核渠道</button>
+      <button class="btn" data-act="proj-cos-down" aria-pressed="${reachView.onlyDown}">国内下游及合作方</button>
+      <button class="btn" id="reach-verified" aria-pressed="false">已核实联系方式</button>
     </div>
     <div class="tb-tabs">${Object.entries(reachTabs).map(([id,name])=>`<button class="tb-tab ${id===topic?'active':''}" aria-pressed="${id===topic}" data-act="proj-cos" data-v="${id}">${name}</button>`).join('')}</div>
     <div class="reach-bar"><label><input type="checkbox" id="reach-all">全选当前</label>
@@ -2829,19 +3195,19 @@ function buildTeamBriefMd(topicId){
   const topInd=rows.filter(r=>r.kinds.includes(1)||r.kinds.includes(5)).slice(0,5);
   const lines=[
     `# ${today()} ${label} · 公开情报专题简报`,
-    `> 来源：Microfluidics Hub 公开情报库（共匹配 ${rows.length} 条，全部基于公开论文/专利/招采，不含内部数据）`,
+    `> 本期从微流控情报库匹配到 ${rows.length} 条资料，以下按主题选录。`,
     ''
   ];
-  if(projectHints[topicId])lines.push(`**核验口径提示**：${projectHints[topicId]}`,'');
+  if(projectHints[topicId])lines.push(`**核对要点**：${projectHints[topicId]}`,'');
   const sec=(title,arr)=>{
     if(!arr.length)return;
     lines.push(`## ${title}（${arr.length} 条精选）`);
     arr.forEach((r,i)=>{
       const f=projectFacts(r.it);
       const nt=track.notes.get(r.it.id);
-      lines.push(`${i+1}. **${zhTitle(r.it)}**（${r.it.date} · ${r.it.src}${r.mark?' · ['+r.mark+']':''}）`);
+      lines.push(`${i+1}. **${zhTitle(r.it)}**（${r.it.date} · ${zhSource(r.it.src)}${r.mark?' · ['+r.mark+']':''}）`);
       if(f)lines.push(`   - 关键字段：${f}`);
-      lines.push(`   - 要点：${zhCard(r.it).replace(/\*\*/g,'').slice(0,130)}`);
+      lines.push(`   - 要点：${zhCard(r.it).replace(/\*\*/g,'')}`);
       if(nt)lines.push(`   - 试用备注：${nt}`);
       if(r.it.url)lines.push(`   - 原文核验：${r.it.url}`);
     });
@@ -2858,18 +3224,18 @@ function openTeamBriefModal(initTopic){
   const tid=initTopic&&projectTopics[initTopic]?initTopic:track.id;
   const md=buildTeamBriefMd(tid);
   const fbCnt=track.marks.size+track.notes.size;
-  openModal(`<div class="m-head"><h3>分团队公开情报周报与试用反馈导出</h3><button class="ibtn" data-act="close-modal" style="margin-left:auto">${icon('x')}</button></div>
+  openModal(`<div class="m-head"><h3>分组周报与试用反馈</h3><button class="ibtn" data-act="close-modal" style="margin-left:auto">${icon('x')}</button></div>
   <div class="m-body">
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
       ${Object.entries(projectTopics).map(([id,[name]])=>`<button class="pj-bid-pill" aria-pressed="${id===tid}" data-act="proj-brief-pick" data-v="${esc(id)}">${esc(name)}</button>`).join('')}
     </div>
     <textarea class="brief-pre" id="proj-brief-ta">${esc(md)}</textarea>
-    <p class="muted small" style="margin:8px 0 0">当前浏览器已记录 <strong>${track.marks.size} 条</strong>三态标记与 <strong>${track.notes.size} 条</strong>短评；可一键导出《本机试用反馈表.csv》用于内部复盘（纯本地生成，绝不上传云端）。</p>
+    <p class="muted small" style="margin:8px 0 0">当前浏览器已记录 <strong>${track.marks.size} 条</strong>标记和 <strong>${track.notes.size} 条</strong>短评。周报包含入选项目的标记和短评，分享前请核对。</p>
   </div>
   <div class="m-foot">
     <button class="btn" data-act="proj-fb-csv">导出试用反馈 CSV（${fbCnt}）</button>
-    <button class="btn" data-act="proj-brief-copy">复制 Markdown</button>
-    <button class="btn btn-accent" data-act="proj-brief-dl" data-v="${esc(tid)}">下载周报 .md</button>
+    <button class="btn" data-act="proj-brief-copy">复制周报</button>
+    <button class="btn btn-accent" data-act="proj-brief-dl" data-v="${esc(tid)}">下载周报</button>
   </div>`,'wide');
 }
 function projectEdit(){
@@ -2942,7 +3308,7 @@ function projectAction(act,id,v){
     case 'proj-k10':openK10Modal();return;
     case 'proj-brief':openTeamBriefModal(track.id);return;
     case 'proj-brief-pick':openTeamBriefModal(v);return;
-    case 'proj-brief-copy':{const ta=$('#proj-brief-ta');if(ta)copyText(ta.value).then(ok=>ok&&toast('已复制分组周报 Markdown'));return;}
+    case 'proj-brief-copy':{const ta=$('#proj-brief-ta');if(ta)copyText(ta.value).then(ok=>ok&&toast('已复制分组周报'));return;}
     case 'proj-brief-dl':{const ta=$('#proj-brief-ta');const nm=projectTopics[v]?.[0]||'全部方向';if(ta)dl(`${nm}_情报周报_${today()}.md`,ta.value,'text/markdown;charset=utf-8');return;}
     case 'proj-fb-csv':{
       const ids=new Set([...track.marks.keys(),...track.notes.keys()]);
@@ -2979,17 +3345,17 @@ function renderBriefingBlock(compact=false){
   const br=S.meta.briefing;
   if(!br||!br.sections||!br.sections.length){
     const summary=S.meta.daily_summary||[];
-    return `<div class="ed-grid">${summary.map(p=>`<p class="ed-para"><strong>${esc(p.title)}：</strong>${renderBold(p.text)}</p>`).join('')||'<p class="ed-para muted">点击右上角“重新生成”拉取最新早报。</p>'}</div>`;
+    return `<div class="ed-grid">${summary.map(p=>`<p class="ed-para"><strong>${esc(p.title)}：</strong>${renderBold(p.text)}</p>`).join('')||'<p class="ed-para muted">暂无早报，更新数据后即可查看。</p>'}</div>`;
   }
   const toolMap={cap:['cap','微胶囊规格卡'],mof:['mof','STY 产率换算'],ps:['ps','K10 / 溶胀工具'],silica:['sem','粒径 CV% 统计']};
   return `
     <div class="ed-hero">
       <div class="ed-hero-top">
         <span class="brief-badge accent">${icon('spark')} 四组研发动态</span>
-        <span class="meta-pill">${esc(br.model||'事实提炼引擎')}</span>
+        <span class="meta-pill">${esc(br.model||'本地摘要')}</span>
         <button ${compact?'hidden':''} class="btn btn-sm btn-soft no-print" id="btn-re-brief" style="margin-left:auto" data-act="rebuild-briefing">${icon('spark')} 重新生成</button>
       </div>
-      <h2>${esc(br.headline||'AI + 微流控本期核心研判')}</h2>
+      <h2>${esc(br.headline||'本期微流控与 AI 动态')}</h2>
       <p>${renderBold(br.lead||'')}</p>
     </div>
     <div class="brief-grid" ${compact?'style="grid-template-columns:1fr;gap:14px"':''}>
@@ -3008,7 +3374,7 @@ function renderBriefingBlock(compact=false){
           ${(pt.refs&&pt.refs.length)?`<div class="brief-refs no-print">${pt.refs.map(r=>`<button class="brief-ref" data-act="jump-read" data-id="${esc(r.id)}">${esc(r.label)} →</button>`).join('')}</div>`:''}
         </div>`).join('')}
         ${!compact&&sec.key&&Object.hasOwn(projectTopics,sec.key)?`<div class="brief-sec-ft no-print">
-          <button data-act="proj-go-topic" data-v="${esc(sec.key)}">${icon('target')} 进入该组追踪 →</button>
+          <button data-act="proj-go-topic" data-v="${esc(sec.key)}">${icon('target')} 查看该组项目 →</button>
           ${tm?`<button data-act="proj-tool" data-v="${tm[0]}">${icon('wrench')} ${tm[1]}</button>`:''}
         </div>`:''}
       </div>`;}).join('')}
@@ -3035,14 +3401,14 @@ function renderTodoStrip(ag=agendaData('all')){
       <button class="todo-pill ${ag.verify.length?'hot':''}" data-act="proj-focus" data-v="verify">${icon('alert')} 变更及待核 <b>${ag.verify.length}</b></button>
       ${nearEv?`<button class="todo-pill blue" data-act="ag-event" data-id="${esc(nearEv.id)}">${icon('calendar')} 会议 <b>${nearEv.daysLeft<0?'进行中':nearEv.daysLeft===0?'今天开幕':nearEv.daysLeft+' 天后'}</b></button>`:''}
     </div>
-    ${S.q?`<button class="btn btn-sm btn-soft" data-act="clear-q">搜索：${esc(S.q)} ×</button>`:'<span class="muted small">点击任意指标直达核对</span>'}
+    ${S.q?`<button class="btn btn-sm btn-soft" data-act="clear-q">搜索：${esc(S.q)} ×</button>`:'<span class="muted small">点击数字查看详情</span>'}
   </div>`;
 }
 
 function renderMorning(){
   const all=S.items.filter(i=>matchQ(i,S.q)).sort((a,b)=>morningScore(b)-morningScore(a)||(b.date||'').localeCompare(a.date||'')||(b.updated||0)-(a.updated||0));
   const list=S.morningCat==='all'?all:all.filter(i=>S.morningCat==='ai'?(i.col==='ai'||i.col==='industry'):S.morningCat==='biz'?(i.col==='funding'||i.col==='patent'):i.col===S.morningCat);
-  const cats=[['all','全部精选'],['company','微流控企业'],['biz','融资与专利'],['clinical','临床试验'],['paper','顶刊论文'],['tool','开源工具'],['ai','AI 与监管']];
+  const cats=[['all','全部精选'],['company','微流控企业'],['biz','融资与专利'],['clinical','临床试验'],['paper','前沿论文'],['tool','开源工具'],['ai','AI 与监管']];
   const trackCounts=TRACK_RADAR.map(tr=>({...tr,cnt:S.items.filter(i=>tr.re.test(`${zhTitle(i)} ${i.title} ${zhCard(i)}`)).length}));
   const maxTrack=Math.max(1,...trackCounts.map(x=>x.cnt));
   const hotKws=['全氟己酮','MOF','UiO-66','导电微球','二氧化硅微球','微胶囊','液滴','PINN','器官芯片','LNP','自驱动实验室','开源'];
@@ -3055,7 +3421,7 @@ function renderMorning(){
         <div class="pj-quick-pills">
           <button class="accent" data-act="project-home" data-v="1">${icon('trend')} 产业应用</button>
           <button data-act="project-home" data-v="2">${icon('calendar')} 采购招标</button>
-          <button data-act="project-home" data-v="0">${icon('target')} 项目追踪 →</button>
+          <button data-act="project-home" data-v="0">${icon('target')} 项目追踪</button>
           <button data-act="proj-tool" data-v="">${icon('wrench')} 研发工具箱</button>
         </div>
       </div>
@@ -3071,7 +3437,7 @@ function renderMorning(){
     <section class="editorial-card">${renderBriefingBlock(false)}</section>
     <section class="radar-strip">
       <div>
-        <div class="aside-title" style="margin-bottom:12px">${icon('target')}<span>四组研发与细分赛道热度</span><span class="sub">点击直达相关情报</span></div>
+        <div class="aside-title" style="margin-bottom:12px">${icon('target')}<span>各研究方向的动态数量</span><span class="sub">点击查看相关动态</span></div>
         <div class="radar-bars">
           ${trackCounts.map(tr=>`<div class="r-bar-item" data-act="quick-q" data-v="${esc(tr.q)}">
             <div class="r-bar-top"><span>${tr.name}</span><strong>${tr.cnt} 条</strong></div>
@@ -3080,12 +3446,12 @@ function renderMorning(){
         </div>
       </div>
       <div>
-        <div class="aside-title" style="margin-bottom:12px">${icon('spark')}<span>高频技术热词速查</span><span class="sub">一键全库过滤</span></div>
+        <div class="aside-title" style="margin-bottom:12px">${icon('spark')}<span>热门关键词</span><span class="sub">点击搜索全库</span></div>
         <div class="kw-wrap">${hotKws.map(w=>`<button class="kw-chip" data-act="quick-q" data-v="${esc(w)}"># ${esc(w)}</button>`).join('')}</div>
       </div>
     </section>
     <div class="sec-hdr">
-      <h2>精选动态（点击直达全文）</h2>
+      <h2>精选动态</h2>
       <div class="seg">${cats.map(([k,l])=>`<button class="${S.morningCat===k?'active':''}" data-act="m-cat" data-v="${k}">${l}</button>`).join('')}</div>
     </div>
     <div class="bento-grid">
@@ -3099,7 +3465,7 @@ function renderMorning(){
           <h3>${hl(zhTitle(it))}</h3>
           <div class="tile-ai">${renderBold(zhCard(it))}</div>
           <div class="tile-foot">
-            <span>${hasFull?'<span style="color:var(--green);font-weight:600">完整原文已载入</span>':(it.pdf_url?'<span style="color:var(--red);font-weight:600">PDF 原文</span>':'中文摘要精读')}</span>
+            <span>${hasFull?'<span style="color:var(--green);font-weight:600">含来源文本</span>':(it.pdf_url?'<span style="color:var(--red);font-weight:600">PDF 原文</span>':'中文摘要')}</span>
             <span style="color:var(--accent);font-weight:600">阅读 →</span>
           </div>
         </article>`;}).join('')}
@@ -3143,11 +3509,11 @@ function renderCompanies(){
   return `<div class="full-scroll"><div class="container">
     <div class="morning-head" style="margin-bottom:16px">
       <div>
-        <div class="morning-date">企业名录 · 共 ${S.companies.length} 家 · 已核渠道 ${verTotal} 家 · 国内下游及合作方 ${downTotal} 家</div>
-        <h1 class="morning-title">企业对接与生态雷达</h1>
+        <div class="morning-date co-counts"><span>共 ${S.companies.length} 家</span><span>已核实联系方式 ${verTotal} 家</span><span>国内下游及合作方 ${downTotal} 家</span></div>
+        <h1 class="morning-title">企业对接名录</h1>
       </div>
       <div class="co-toolbar">
-        <button class="btn" data-act="co-export-csv" title="导出当前筛选的企业对接名录（含企业角色、公开电话、邮箱与官网，Excel 直接打开）">${icon('download')} 导出对接表 CSV</button>
+        <button class="btn" data-act="co-export-csv" title="导出当前筛选的企业对接名录（含企业角色、公开电话、邮箱与官网，Excel 直接打开）">${icon('download')} 导出名录</button>
         <div class="seg"><button class="${S.coView==='cards'?'active':''}" data-act="co-view" data-v="cards">${icon('grid')} 卡片</button><button class="${S.coView==='table'?'active':''}" data-act="co-view" data-v="table">${icon('table')} 对比表</button></div>
         <button class="btn btn-accent" data-act="new-company">${icon('plus')} 添加企业</button>
       </div>
@@ -3158,10 +3524,10 @@ function renderCompanies(){
       </div>
       <div class="co-filter-row">
         <select class="co-cat-select" id="co-cat-sel" aria-label="按细分类别筛选">
-          ${cats.map(c=>`<option value="${esc(c)}" ${S.coCat===c?'selected':''}>${c==='all'?'全部赛道分类（'+S.companies.length+'）':esc(c)}</option>`).join('')}
+          ${cats.map(c=>`<option value="${esc(c)}" ${S.coCat===c?'selected':''}>${c==='all'?'全部类别（'+S.companies.length+'）':esc(c)}</option>`).join('')}
         </select>
-        <button class="pj-toggle" aria-pressed="${S.coOnlyDown}" data-act="co-only-down" title="仅筛选国内可直接业务对接的下游客户与合作集成商">${icon('target')} 国内下游 / 合作方</button>
-        <button class="pj-toggle" aria-pressed="${S.coOnlyVerified}" data-act="co-only-verified" title="仅查看有已核验公开电话或邮箱的企业">${icon('shield')} 仅已核渠道</button>
+        <button class="pj-toggle" aria-pressed="${S.coOnlyDown}" data-act="co-only-down" title="仅筛选国内可直接业务对接的下游客户与合作集成商">${icon('target')} 国内下游及合作方</button>
+        <button class="pj-toggle" aria-pressed="${S.coOnlyVerified}" data-act="co-only-verified" title="仅查看有已核验公开电话或邮箱的企业">${icon('shield')} 已核实联系方式</button>
         <button class="pj-toggle src" aria-pressed="${S.coOnlyFollowed}" data-act="co-only-followed" title="仅查看已加入个人跟进清单的企业">${icon('check')} 已跟进 <span id="co-follow-cnt">${followedTotal}</span></button>
         ${S.q?`<button class="pj-toggle src" aria-pressed="true" data-act="clear-q">搜索：${esc(S.q)} ×</button>`:''}
         ${(S.coTopic!=='all'||S.coCat!=='all'||S.coOnlyDown||S.coOnlyVerified||S.coOnlyFollowed||S.q)?'<button class="btn btn-sm btn-ghost" data-act="co-reset">重置筛选</button>':''}
@@ -3170,7 +3536,7 @@ function renderCompanies(){
     </section>
     ${!list.length?`<section class="editorial-card" style="text-align:center;padding:36px 20px">
       <h3 style="margin:0 0 8px;font-size:16px">当前筛选条件下暂无匹配企业</h3>
-      <p class="muted small" style="margin:0 0 14px">可放宽研究方向、渠道或搜索词限制，查看完整名录。</p>
+      <p class="muted small" style="margin:0 0 14px">请调整筛选条件或搜索词，也可以重置筛选查看全部企业。</p>
       <button class="btn btn-accent" data-act="co-reset">重置企业筛选</button>
     </section>`:S.coView==='table'?`<div class="tbl-card"><table class="tbl">
       <thead><tr><th>企业与定位</th><th>角色 / 地区与赛道</th><th>核心产品</th><th>公开联系方式</th><th>跟进状态</th><th>入口</th></tr></thead>
@@ -3181,7 +3547,7 @@ function renderCompanies(){
         <td><strong>${esc(c.name)}</strong><div class="muted small">${esc(c.en_name||'')}</div><div class="muted small" style="margin-top:3px;max-width:260px">${esc((c.tagline||'').slice(0,68))}</div></td>
         <td>${c.role?`<span class="reach-role" style="margin-right:5px">${esc(c.role)}</span>`:''}${esc(c.region)}<div class="muted small" style="margin-top:3px">${esc(c.category)}</div></td>
         <td>${(c.products||[]).slice(0,2).map(p=>`<div style="margin-bottom:2px">• <strong>${esc(p.name)}</strong></div>`).join('')}</td>
-        <td><div style="display:flex;align-items:center;gap:5px;font-size:11.5px;margin-bottom:3px;color:var(--muted)"><i class="co-verified-dot ${ver?'ok':''}"></i>${ver?'已核 '+esc(c.contact.checked):'渠道待核'}</div>
+        <td><div style="display:flex;align-items:center;gap:5px;font-size:11.5px;margin-bottom:3px;color:var(--muted)"><i class="co-verified-dot ${ver?'ok':''}"></i>${ver?'已核 '+esc(c.contact.checked):'联系方式待核实'}</div>
           <div style="display:grid;gap:2px;font-family:var(--mono);font-size:11.8px">${coPhoneLinks(c.contact?.phone)}${coEmailLink(c.contact?.email)}${!c.contact?.phone&&!c.contact?.email?'<span class="muted">见官网联系页</span>':''}</div></td>
         <td>${followButton('company',c.id)}</td>
         <td style="white-space:nowrap">${safeUrl(c.website)?`<a href="${esc(c.website)}" target="_blank" rel="noopener" data-stop="1">${siteLbl} ↗</a>`:'—'}</td>
@@ -3198,7 +3564,7 @@ function renderCompanies(){
         <p class="co-desc">${esc(c.tagline)}</p>
         <div class="co-prods">${(c.products||[]).slice(0,3).map(p=>`<div><strong>${esc(p.name)}</strong> · ${esc(p.spec)}</div>`).join('')}</div>
         <div class="co-contact-bar">
-          <span style="font-family:var(--font);color:var(--muted)"><i class="co-verified-dot ${ver?'ok':''}"></i>${ver?'已核 '+esc(c.contact.checked):'渠道待核'}</span>
+          <span style="font-family:var(--font);color:var(--muted)"><i class="co-verified-dot ${ver?'ok':''}"></i>${ver?'已核 '+esc(c.contact.checked):'联系方式待核实'}</span>
           ${coPhoneLinks(c.contact?.phone)}${coEmailLink(c.contact?.email)}
           ${!c.contact?.phone&&!c.contact?.email?'<span class="muted" style="font-family:var(--font)">请通过官网确认联系渠道</span>':''}
         </div>
@@ -3246,13 +3612,13 @@ function renderDigest(){
     <div class="dg-toolbar no-print">
       <div class="seg">
         <button class="${S.digestTab==='daily'?'active':''}" data-act="dg-tab" data-v="daily">每日简报</button>
-        <button class="${S.digestTab==='weekly'?'active':''}" data-act="dg-tab" data-v="weekly">每周深度综述归档（${weeks.length} 周）</button>
+        <button class="${S.digestTab==='weekly'?'active':''}" data-act="dg-tab" data-v="weekly">周报归档（${weeks.length} 周）</button>
       </div>
       ${S.digestTab==='daily'?`<input type="date" class="input" style="width:155px" id="digest-date" value="${d}">`:''}
-      <div class="dg-toolbar-acts">
+      <div class="dg-toolbar-acts${S.digestTab==='weekly'?' weekly':''}">
         <button class="btn btn-soft" data-act="rebuild-briefing">${icon('spark')} 重新生成</button>
-        <button class="btn btn-accent" data-act="push-now">${icon('send')} 推送简报</button>
-        <button class="btn" data-act="copy-md">${icon('copy')} 复制 MD</button>
+        <button class="btn btn-accent" data-act="push-now">${icon('send')} 推送最新简报</button>
+        <button class="btn" data-act="copy-md">${icon('copy')} 复制简报</button>
         <button class="btn" data-act="export-md">${icon('download')} 下载</button>
         <button class="btn" data-act="print">${icon('printer')} 打印 / PDF</button>
       </div>
@@ -3261,10 +3627,11 @@ function renderDigest(){
       (weeks.length?weeks.map((wk,idx)=>`
       <article class="digest-sheet" style="max-width:none;margin-bottom:22px;animation:cardRise .38s var(--ease-spring) backwards;animation-delay:${idx*55}ms">
         <div class="morning-date">周报归档 · ${esc(wk.span)}</div>
-        <h1 class="morning-title" style="font-size:26px;margin-bottom:10px">${esc(wk.week)} 每周深度综述</h1>
+        <h1 class="morning-title" style="font-size:26px;margin-bottom:10px">${esc(wk.week)} 每周简报</h1>
         <p class="ed-para" style="margin-bottom:16px">${renderBold(wk.overview||'')}</p>
         <div class="kw-wrap" style="margin-bottom:18px">
-          <span class="meta-pill">企业/行业 ${wk.counts.company}</span>
+          <span class="meta-pill">企业动态 ${wk.counts.company-(wk.counts.funding||0)-(wk.counts.patent||0)}</span>
+          <span class="meta-pill">AI 与行业 ${wk.counts.ai||0}</span>
           <span class="meta-pill" style="background:var(--amber-soft);color:var(--amber)">融资 ${wk.counts.funding}</span>
           <span class="meta-pill" style="background:var(--cyan-soft);color:var(--cyan)">专利 ${wk.counts.patent}</span>
           <span class="meta-pill" style="background:var(--rose-soft);color:var(--rose)">临床 ${wk.counts.clinical}</span>
@@ -3272,7 +3639,7 @@ function renderDigest(){
           <span class="meta-pill ok">开源 ${wk.counts.tool}</span>
         </div>
         <section class="dg-sec" style="margin-top:14px">
-          <h2>本周精选高信号动态</h2>
+          <h2>本周精选</h2>
           ${(wk.highlights||[]).map(h=>`<div class="dg-row" data-act="jump-read" data-id="${esc(h.id)}">
             <h3><span class="cat-pill ${esc(h.col)}" style="margin-right:6px;vertical-align:1px">${COL_LABEL[h.col]||'情报'}</span>${esc(h.title)}</h3>
             <p>${renderBold(h.summary)}</p>
@@ -3281,19 +3648,19 @@ function renderDigest(){
         </section>
       </article>`).join(''):'<article class="digest-sheet"><p class="muted">暂无周报归档，请点击左上角刷新获取最新数据。</p></article>'):
     `<article class="digest-sheet" style="max-width:none">
-      <div class="morning-date">微流控与人工智能 · ${d}</div>
+      <div class="morning-date">微流控与人工智能</div>
       <h1 class="morning-title" style="margin-bottom:8px">${d} 每日简报</h1>
-      <div class="muted small" style="margin-bottom:20px">可直接复制 Markdown 或打印为 PDF 归档汇报 · 当日新发 ${dayItems.length} 条 · 全库累计 ${S.items.length} 条</div>
+      <div class="muted small" style="margin-bottom:20px">当日收录 ${dayItems.length} 条 · 全库累计 ${S.items.length} 条</div>
       <div class="dg-kpi-row">
         <div class="dg-kpi" data-act="ch" data-v="company" title="点击查看全部企业动态"><strong>${cCnt('company')}</strong><span>企业动态</span></div>
-        <div class="dg-kpi" data-act="ch" data-v="funding" title="点击查看全部投融资动态"><strong style="color:var(--amber)">${cCnt('funding')}</strong><span>投融资</span></div>
-        <div class="dg-kpi" data-act="ch" data-v="patent" title="点击查看全部专利动态"><strong style="color:var(--cyan)">${cCnt('patent')}</strong><span>专利动态</span></div>
+        <div class="dg-kpi" data-act="ch" data-v="biz" title="查看全部投融资与专利"><strong style="color:var(--amber)">${cCnt('funding')+cCnt('patent')}</strong><span>投融资与专利</span></div>
+        <div class="dg-kpi" data-act="ch" data-v="ai" title="查看全部人工智能与行业资讯"><strong style="color:var(--cyan)">${cCnt('ai')+cCnt('industry')}</strong><span>AI 与行业</span></div>
         <div class="dg-kpi" data-act="ch" data-v="clinical" title="点击查看全部临床试验"><strong style="color:var(--rose)">${cCnt('clinical')}</strong><span>临床试验</span></div>
-        <div class="dg-kpi" data-act="ch" data-v="papers_all" title="点击查看全部顶刊与学者论文"><strong style="color:var(--blue)">${cCnt('paper')+cCnt('topic')}</strong><span>顶刊与学者</span></div>
-        <div class="dg-kpi" data-act="ch" data-v="tool" title="点击查看全部 GitHub 开源工具"><strong style="color:var(--green)">${cCnt('tool')}</strong><span>GitHub开源</span></div>
+        <div class="dg-kpi" data-act="ch" data-v="papers_all" title="点击查看全部论文与学者动态"><strong style="color:var(--blue)">${cCnt('paper')+cCnt('topic')}</strong><span>论文与学者</span></div>
+        <div class="dg-kpi" data-act="ch" data-v="tool" title="点击查看全部 GitHub 开源工具"><strong style="color:var(--green)">${cCnt('tool')}</strong><span>开源项目</span></div>
       </div>
       ${S.meta.briefing?.date===d?renderBriefingBlock(true):''}
-      <div class="art-sec-div" style="margin-top:30px"><span>${d} 当日收录明细（已按微流控相关度排序）</span></div>
+      <div class="art-sec-div" style="margin-top:30px"><span>${d} 收录明细</span></div>
       ${['funding','patent','clinical','company','tool','paper','topic','ai','industry'].map(k=>{
         const arr=dayItems.filter(i=>i.col===k);if(!arr.length)return '';
         return `<section class="dg-sec" style="margin-top:20px"><h2>${COL_LABEL[k]}（${arr.length}）</h2>${arr.map(it=>`<div class="dg-row" data-act="jump-read" data-id="${it.id}"><h3>${esc(zhTitle(it))}</h3><p>${renderBold(zhCard(it))}</p><div class="muted small">${esc(zhSource(it.src))}</div></div>`).join('')}</section>`;
@@ -3374,17 +3741,17 @@ function openCompanyModal(id){
     <div class="m-body">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">${followButton('company',c.id)}${c.localOnly?'<span class="meta-pill">仅此浏览器</span>':''}${c.role?`<span class="reach-role">${esc(c.role)}</span>`:''}<span class="meta-pill">${esc(c.category||'')}</span></div>
       <p style="font-size:14.5px;line-height:1.72;margin:0 0 14px;color:var(--ink)">${esc(c.tagline)}</p>
-      ${c.contact?`<div class="co-contact-bar" style="margin:0 0 18px;padding:10px 14px;font-size:12.5px"><span style="font-family:var(--font);font-weight:620;color:var(--ink)"><i class="co-verified-dot ${ver?'ok':''}"></i>${ver?'已核渠道 '+esc(c.contact.checked):'公开渠道待核'}</span>${coPhoneLinks(c.contact.phone)}${coEmailLink(c.contact.email)}${src?`<a href="${esc(src)}" target="_blank" rel="noopener" style="font-family:var(--font)">核验来源 ↗</a>`:''}${c.contact.note?`<span class="muted" style="font-family:var(--font)">（${esc(c.contact.note)}）</span>`:''}</div>`:''}
+      ${c.contact?`<div class="co-contact-bar" style="margin:0 0 18px;padding:10px 14px;font-size:12.5px"><span style="font-family:var(--font);font-weight:620;color:var(--ink)"><i class="co-verified-dot ${ver?'ok':''}"></i>${ver?'联系方式已核实 '+esc(c.contact.checked):'联系方式待核实'}</span>${coPhoneLinks(c.contact.phone)}${coEmailLink(c.contact.email)}${src?`<a href="${esc(src)}" target="_blank" rel="noopener" style="font-family:var(--font)">核验来源 ↗</a>`:''}${c.contact.note?`<span class="muted" style="font-family:var(--font)">（${esc(c.contact.note)}）</span>`:''}</div>`:''}
       <div class="ai-summary" style="margin-bottom:20px"><div class="ai-4grid" style="margin:0;padding:0;border:0">
         <div class="ai-4box"><h4>行业定位</h4><p>${esc(c.stage||'—')}</p></div>
-        <div class="ai-4box"><h4>AI 融合度</h4><p>${esc(c.ai_level||'—')}</p></div>
+        <div class="ai-4box"><h4>AI 应用情况</h4><p>${esc(c.ai_level||'—')}</p></div>
         <div class="ai-4box"><h4>核心优势</h4><p>${esc(c.strengths||'—')}</p></div>
-        <div class="ai-4box"><h4>可借鉴点</h4><p>${esc(c.takeaway||'—')}</p></div>
+        <div class="ai-4box"><h4>可供参考的做法</h4><p>${esc(c.takeaway||'—')}</p></div>
       </div></div>
       <h4 style="margin:0 0 10px;font-size:14px">代表产品与参数</h4>
       <div class="co-prods" style="margin-bottom:20px">${(c.products||[]).map(p=>`<div><strong>${esc(p.name)}</strong>：${esc(p.spec)}</div>`).join('')}</div>
-      <h4 style="margin:0 0 10px;font-size:14px">关联最新动态（${news.length}）</h4>
-      ${news.length?news.slice(0,8).map(n=>`<div class="dg-row" data-act="jump-read" data-id="${n.id}"><h3>${esc(zhTitle(n))}</h3><p>${renderBold(zhCard(n))}</p><div class="muted small">${esc(n.date)} · ${esc(n.src)}</div></div>`).join(''):'<div class="muted small">暂未匹配到近期直接新闻报道。</div>'}
+      <h4 style="margin:0 0 10px;font-size:14px">近期相关动态（${news.length}）</h4>
+      ${news.length?news.slice(0,8).map(n=>`<div class="dg-row" data-act="jump-read" data-id="${n.id}"><h3>${esc(zhTitle(n))}</h3><p>${renderBold(zhCard(n))}</p><div class="muted small">${esc(n.date)} · ${esc(zhSource(n.src))}</div></div>`).join(''):'<div class="muted small">近期暂无相关报道。</div>'}
     </div>`,'wide');
 }
 
@@ -3433,7 +3800,7 @@ function openNewCompanyModal(){
       <div class="field"><label>跟进方向（可多选）</label><div style="display:flex;flex-wrap:wrap;gap:8px">${Object.entries(reachTabs).filter(([id])=>id!=='all').map(([id,name])=>`<label><input type="checkbox" name="nc-topic" value="${id}" ${S.coTopic===id?'checked':''}> ${esc(name)}</label>`).join('')}</div></div>
       <div class="field"><label>一句话定位</label><input class="input" id="nc-tag"></div>
       <div class="field"><label>核心产品（每行一条：产品名：说明）</label><textarea class="input" id="nc-prods" rows="3"></textarea></div>
-      <div class="row2"><div class="field"><label>AI 融合水平</label><input class="input" id="nc-ai"></div><div class="field"><label>官网</label><input class="input" id="nc-web" placeholder="https://"></div></div>
+      <div class="row2"><div class="field"><label>AI 应用情况</label><input class="input" id="nc-ai"></div><div class="field"><label>官网</label><input class="input" id="nc-web" placeholder="https://"></div></div>
       <div class="field"><label>核心优势</label><textarea class="input" id="nc-str" rows="2"></textarea></div>
     </div>
     <div class="m-foot"><button class="btn" data-act="close-modal">取消</button><button class="btn btn-accent" data-act="save-company">仅保存到此浏览器</button></div>`,'narrow');
@@ -3442,28 +3809,28 @@ function openNewCompanyModal(){
 async function openSettings(tab='llm'){
   SET_TAB=tab;if(S.live){try{const r=await fetch('/api/config');const d=await r.json();if(d.ok)S.config=d.config;}catch(e){}}
   const cfg=S.config||{},llm=cfg.llm||{},push=cfg.push||{},em=push.email||{},feeds=cfg.rss_feeds||[];
-  const tabs=[['llm','大模型 API'],['push','每日推送'],['feeds','RSS 与 OPML']];
+  const tabs=[['llm','模型接口'],['push','每日推送'],['feeds','订阅管理']];
   let body='';
-  if(!S.live){body='<p class="muted">请双击 <code>启动咨询台.bat</code> 运行本地服务后可视化修改配置。</p>';}
+  if(!S.live){body='<p class="muted">请双击 <code>启动咨询台.bat</code>，再进入本地版修改设置。</p>';}
   else if(SET_TAB==='llm'){
-    body=`<div class="sw-row"><div><strong>启用大模型深度精读与多篇对比</strong><div class="muted small">密钥仅存本地 <code>config.local.json</code></div></div><label><input type="checkbox" id="s-llm-on" ${llm.enabled?'checked':''}> 启用</label></div>
-      <div class="field"><label>服务商预设</label><select class="input" id="s-llm-prov" onchange="applyPreset(this.value)">${Object.entries(LLM_PRESETS).map(([k,v])=>`<option value="${k}" ${llm.provider===k?'selected':''}>${v.name}</option>`).join('')}</select></div>
-      <div class="row2"><div class="field"><label>Base URL</label><input class="input" id="s-llm-url" value="${esc(llm.base_url||'https://api.deepseek.com/v1')}"></div><div class="field"><label>模型名称</label><input class="input" id="s-llm-model" value="${esc(llm.model||'deepseek-chat')}"></div></div>
-      <div class="field"><label>API Key ${llm.api_key_set?`（已配置 ${esc(llm.api_key_mask)}）`:''}</label><input class="input" type="password" id="s-llm-key" placeholder="${llm.api_key_set?'留空不变':'sk-…'}"></div>`;
+    body=`<div class="sw-row"><div><strong>用大模型解读和对比文章</strong><div class="muted small">密钥保存在本地配置文件中。使用模型时，所选服务商会收到请求和相关资料。</div></div><label><input type="checkbox" id="s-llm-on" ${llm.enabled?'checked':''}> 启用</label></div>
+      <div class="field"><label>模型服务商</label><select class="input" id="s-llm-prov" onchange="applyPreset(this.value)">${Object.entries(LLM_PRESETS).map(([k,v])=>`<option value="${k}" ${llm.provider===k?'selected':''}>${v.name}</option>`).join('')}</select></div>
+      <div class="row2"><div class="field"><label>接口地址</label><input class="input" id="s-llm-url" value="${esc(llm.base_url||'https://api.deepseek.com/v1')}"></div><div class="field"><label>模型名称</label><input class="input" id="s-llm-model" value="${esc(llm.model||'deepseek-chat')}"></div></div>
+      <div class="field"><label>接口密钥 ${llm.api_key_set?`（已配置 ${esc(llm.api_key_mask)}）`:''}</label><input class="input" type="password" id="s-llm-key" placeholder="${llm.api_key_set?'留空不变':'sk-…'}"></div>`;
   }else if(SET_TAB==='push'){
     body=`<div class="sw-row"><div><strong>每日抓取后自动推送</strong><div class="muted small">支持飞书 / 企业微信 / SMTP 邮箱</div></div><label><input type="checkbox" id="s-push-on" ${push.enabled?'checked':''}> 启用</label></div>
-      <div class="field"><label>飞书 Webhook ${push.feishu_set?'（已配置）':''}</label><input class="input" type="password" id="s-feishu"></div>
-      <div class="field"><label>企业微信 Webhook ${push.wecom_set?'（已配置）':''}</label><input class="input" type="password" id="s-wecom"></div>
+      <div class="field"><label>飞书机器人地址 ${push.feishu_set?'（已配置）':''}</label><input class="input" type="password" id="s-feishu"></div>
+      <div class="field"><label>企业微信机器人地址 ${push.wecom_set?'（已配置）':''}</label><input class="input" type="password" id="s-wecom"></div>
       <div class="sw-row"><span>启用 SMTP 邮件</span><label><input type="checkbox" id="s-em-on" ${em.enabled?'checked':''}> 启用</label></div>
-      <div class="row2"><div class="field"><label>SMTP 主机</label><input class="input" id="s-em-host" value="${esc(em.smtp_host||'')}"></div><div class="field"><label>端口</label><input class="input" id="s-em-port" value="${esc(em.smtp_port||465)}"></div></div>
+      <div class="row2"><div class="field"><label>发件服务器（SMTP）</label><input class="input" id="s-em-host" value="${esc(em.smtp_host||'')}"></div><div class="field"><label>端口</label><input class="input" id="s-em-port" value="${esc(em.smtp_port||465)}"></div></div>
       <div class="row2"><div class="field"><label>邮箱账号</label><input class="input" id="s-em-user" value="${esc(em.username||'')}"></div><div class="field"><label>授权码</label><input class="input" type="password" id="s-em-pass"></div></div>
       <div class="field"><label>收件人（逗号分隔）</label><input class="input" id="s-em-to" value="${esc((em.to_addrs||[]).join(', '))}"></div>
       <button class="btn" data-act="push-now">${icon('send')} 测试发送今日简报</button>`;
   }else{
-    body=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span class="muted small">可一键导出 OPML 导入 Folo / FreshRSS</span><button class="btn btn-sm btn-accent" data-act="export-opml">下载 feeds.opml</button></div>
+    body=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span class="muted small">导出订阅列表后，可在 Folo 或 FreshRSS 中导入。</span><button class="btn btn-sm btn-accent" data-act="export-opml">下载订阅列表（OPML）</button></div>
       ${feeds.map((f,i)=>`<div class="sw-row" style="margin-bottom:6px;padding:8px 12px"><div style="min-width:0"><strong>${esc(f.name)}</strong><div class="muted small" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.url)}</div></div><button class="ibtn" data-act="feed-del" data-v="${i}">${icon('trash')}</button></div>`).join('')}
-      <div class="row2" style="margin-top:12px"><div class="field"><label>新增 RSS 名称</label><input class="input" id="nf-name"></div><div class="field"><label>栏目</label><select class="input" id="nf-col">${Object.entries(COL_LABEL).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div></div>
-      <div class="field"><label>RSS URL</label><input class="input" id="nf-url" placeholder="https://…"></div>
+      <div class="row2" style="margin-top:12px"><div class="field"><label>订阅源名称</label><input class="input" id="nf-name"></div><div class="field"><label>栏目</label><select class="input" id="nf-col">${Object.entries(COL_LABEL).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div></div>
+      <div class="field"><label>订阅地址（RSS）</label><input class="input" id="nf-url" placeholder="https://…"></div>
       <button class="btn btn-accent" data-act="feed-add">添加订阅源</button>`;
   }
   openModal(`<div class="m-head"><h3>系统设置</h3><div class="seg" style="margin-left:14px">${tabs.map(([k,l])=>`<button class="${SET_TAB===k?'active':''}" data-act="set-tab" data-v="${k}">${l}</button>`).join('')}</div><button class="ibtn" style="margin-left:auto" data-act="close-modal">${icon('x')}</button></div>
@@ -3514,12 +3881,22 @@ async function runCompare(){
   try{
     let comp=null;
     if(S.live){const r=await fetch('/api/ai/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids:sel.map(x=>x.id),items:sel,use_llm:true})});const d=await r.json();if(!d.ok)throw new Error(d.error);comp=d.comparison;}
-    else{comp={rows:sel.map(i=>({title:zhTitle(i),meta:i.src,problem:'—',method:'—',result:zhCard(i).replace(/\*\*/g,''),insight:'—'})),synthesis:'配置大模型 Key 可升级为 AI 深度对比。',markdown:'# 对比\n'};}
+    else{
+      const rows=sel.map(i=>({
+        title:zhTitle(i),meta:zhSource(i.src),problem:i.ai?.problem,method:i.ai?.method,
+        result:i.ai?.result||zhCard(i).replace(/\*\*/g,''),insight:i.ai?.insight,
+      }));
+      const cell=v=>String(v||'—').replace(/\|/g,'\\|').replace(/[\r\n]+/g,' ');
+      const lines=rows.map(r=>[r.title,r.meta,r.problem,r.method,r.result,r.insight].map(cell).join(' | '));
+      const markdown=['# 文献对比','','文献 | 来源 | 研究问题 | 方法 | 结论或摘要 | 阅读提示',
+        '--- | --- | --- | --- | --- | ---',...lines].join('\n');
+      comp={rows,markdown,synthesis:'各栏取自已收录的研究要点。未单列结论时显示摘要，缺少的内容以“—”表示。'};
+    }
     COMP_DATA=comp;
-    openModal(`<div class="m-head"><h3>多篇文献横向对比（${comp.rows.length} 篇）</h3><div style="margin-left:auto;display:flex;gap:8px"><button class="btn btn-sm" data-act="comp-copy">复制 MD</button><button class="ibtn" data-act="close-modal">${icon('x')}</button></div></div>
-      <div class="m-body"><div class="tbl-card"><table class="tbl"><thead><tr><th>文献</th><th>来源</th><th>核心问题</th><th>方法</th><th>主要结论</th><th>启发</th></tr></thead>
+    openModal(`<div class="m-head"><h3>多篇文献横向对比（${comp.rows.length} 篇）</h3><div style="margin-left:auto;display:flex;gap:8px"><button class="btn btn-sm" data-act="comp-copy">复制对比表</button><button class="ibtn" data-act="close-modal">${icon('x')}</button></div></div>
+      <div class="m-body"><div class="tbl-card"><table class="tbl"><thead><tr><th>文献</th><th>来源</th><th>研究问题</th><th>方法</th><th>结论或摘要</th><th>阅读提示</th></tr></thead>
       <tbody>${comp.rows.map(r=>`<tr><td><strong>${esc(r.title)}</strong></td><td class="muted">${esc(r.meta||'')}</td><td>${esc(r.problem||'—')}</td><td>${esc(r.method||'—')}</td><td>${esc(r.result||'—')}</td><td>${esc(r.insight||'—')}</td></tr>`).join('')}</tbody></table></div>
-      ${comp.synthesis?`<div class="ai-summary" style="margin-top:16px"><strong>综合研判：</strong>${esc(comp.synthesis)}</div>`:''}</div>`,'wide');
+      ${comp.synthesis?`<div class="ai-summary" style="margin-top:16px"><strong>对比说明：</strong>${esc(comp.synthesis)}</div>`:''}</div>`,'wide');
   }catch(e){toast(e.message,true);closeModal();}
 }
 async function pushNow(){
@@ -3554,7 +3931,7 @@ let TYPO_OPEN=false,STAR_POP_ID=null;
 
 /* 保留轻量化交互，不启用 3D 卡片倾斜与水波装饰 */
 
-/* ================= 划词悬浮液态玻璃胶囊 & AI 情报副驾抽屉 ================= */
+/* ================= 划词悬浮液态玻璃胶囊 & AI 助手抽屉 ================= */
 const AI_STATE={open:false,scope:'article',busy:false,msgs:[],selText:''};
 function hideSelPill(){$('#sel-pill')?.classList.remove('show');}
 function showSelPillAt(x,y,txt){
@@ -3640,11 +4017,11 @@ function renderAiDrawer(){
   const byok=loadByokLlm();
   const srvLlmOn=!!(S.config&&S.config.llm&&S.config.llm.ready);
   const byokOn=byokReady();
-  const llmLabel=byokOn?`已直连 ${byok.model}（流式）`:(srvLlmOn?`本地服务大模型 · ${S.config.llm.model}`:'智能研判引擎 · 点右侧可直连大模型');
+  const llmLabel=byokOn?`当前模型 · ${byok.model}`:(srvLlmOn?`本地服务大模型 · ${S.config.llm.model}`:'本地检索 · 可连接外部模型');
   const prompts=AI_STATE.scope==='article'&&cur?[
     '这篇文章的核心创新点与方法亮点是什么？',
     '提取原文中的关键量化指标与实验数据',
-    '结合本库 20 家微流控企业，有哪些同类竞品或借鉴点？',
+    '企业名录里有哪些同类产品？',
     '帮我整理一段 100 字以内、可直接用于汇报的精炼摘要'
   ]:[
     '总结本期微流控与 AI 最值得关注的 3 个趋势',
@@ -3655,17 +4032,17 @@ function renderAiDrawer(){
 
   const cfgHTML=AI_STATE.showCfg?`<div class="ai-cfg-box">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-      <strong style="display:inline-flex;align-items:center;gap:5px">${icon('zap')} 浏览器直连大模型（公网可用）</strong>
-      <span class="muted" style="font-size:10.5px">Key 仅存本机浏览器，不上传云端</span>
+      <strong style="display:inline-flex;align-items:center;gap:5px">${icon('zap')} 连接模型服务</strong>
+      <span class="muted" style="font-size:10.5px">密钥保存在当前浏览器。提问时，浏览器会将密钥、问题、近期对话和相关资料发送给所选服务商。</span>
     </div>
     <div class="ai-cfg-presets">${Object.entries(BYOK_PRESETS).map(([k,p])=>`<button class="${byok.provider===k?'on':''}" data-act="byok-preset" data-v="${k}">${p.name}</button>`).join('')}</div>
     <div class="ai-cfg-row">
-      <input id="byok-url" placeholder="Base URL（OpenAI 兼容）" value="${esc(byok.base_url||'')}">
+      <input id="byok-url" placeholder="接口地址（OpenAI 兼容）" value="${esc(byok.base_url||'')}">
       <input id="byok-model" placeholder="模型名（如 deepseek-chat）" value="${esc(byok.model||'')}">
     </div>
-    <input id="byok-key" type="password" placeholder="粘贴你的 API Key（如 sk-...，留空则使用免 Key 智能引擎）" value="${esc(byok.api_key||'')}">
+    <input id="byok-key" type="password" placeholder="输入接口密钥，留空则关闭浏览器直连" value="${esc(byok.api_key||'')}">
     <div style="display:flex;gap:6px;justify-content:flex-end">
-      ${byokOn?`<button class="btn" style="height:28px;font-size:11.5px" data-act="byok-clear">清除 Key</button>`:''}
+      ${byokOn?`<button class="btn" style="height:28px;font-size:11.5px" data-act="byok-clear">清除密钥</button>`:''}
       <button class="btn primary" style="height:28px;font-size:11.5px" data-act="byok-save">保存并启用</button>
     </div>
   </div>`:'';
@@ -3675,23 +4052,23 @@ function renderAiDrawer(){
       return `<div class="msg-u">${m.sel?`<span class="q-sel">「${esc(m.sel.slice(0,72))}${m.sel.length>72?'…':''}」</span>`:''}${esc(m.content)}</div>`;
     }
     if(m.loading&&!m.content){
-      return `<div class="msg-a"><div class="ai-dots"><i></i><i></i><i></i><span class="muted small" style="margin-left:6px">正在检索情报库并深度研判…</span></div></div>`;
+      return `<div class="msg-a"><div class="ai-dots"><i></i><i></i><i></i><span class="muted small" style="margin-left:6px">正在查找资料并整理回答…</span></div></div>`;
     }
     const bodyHTML=renderAiMd(m.content||'')+(m.streaming?'<span class="ai-cursor"></span>':'');
     const cites=m.citations||[],cos=m.companies||[],fups=m.followups||[];
     return `<div class="msg-a">
       <div class="ai-ans-body" id="ai-ans-${idx}">${bodyHTML}</div>
-      ${cites.length?`<div class="msg-cites"><div class="cite-lbl">参考来源（点击直达正文）</div>${cites.map(c=>`<button class="cite-card" data-act="jump-read" data-id="${esc(c.id)}"><span class="cat-pill ${esc(c.col)}" style="padding:1px 7px;font-size:10.5px">${COL_LABEL[c.col]||'情报'}</span><span class="t">${esc(c.title)}</span><span class="muted" style="font-size:10.5px;flex:none">${esc((c.date||'').slice(5))}</span></button>`).join('')}</div>`:''}
-      ${cos.length?`<div class="msg-cites"><div class="cite-lbl">关联企业档案</div><div class="kw-wrap">${cos.map(c=>`<button class="kw-chip" data-act="open-company" data-id="${esc(c.id)}">${esc(c.name)} · ${esc(c.top_product||'档案')} ↗</button>`).join('')}</div></div>`:''}
-      ${(!m.streaming&&fups.length&&idx===AI_STATE.msgs.length-1)?`<div class="ai-followups"><div class="cite-lbl">猜你想继续追问</div>${fups.map(q=>`<button class="ai-fup" data-act="ai-prompt" data-v="${esc(q)}"><span>↳</span><span>${esc(q)}</span></button>`).join('')}</div>`:''}
+      ${cites.length?`<div class="msg-cites"><div class="cite-lbl">参考来源</div>${cites.map(c=>`<button class="cite-card" data-act="jump-read" data-id="${esc(c.id)}"><span class="cat-pill ${esc(c.col)}" style="padding:1px 7px;font-size:10.5px">${COL_LABEL[c.col]||'情报'}</span><span class="t">${esc(c.title)}</span><span class="muted" style="font-size:10.5px;flex:none">${esc((c.date||'').slice(5))}</span></button>`).join('')}</div>`:''}
+      ${cos.length?`<div class="msg-cites"><div class="cite-lbl">关联企业档案</div><div class="kw-wrap">${cos.map(c=>`<button class="kw-chip" data-act="open-company" data-id="${esc(c.id)}">${esc(c.name)} · ${esc(c.top_product?.name||c.top_product||'档案')} ↗</button>`).join('')}</div></div>`:''}
+      ${(!m.streaming&&fups.length&&idx===AI_STATE.msgs.length-1)?`<div class="ai-followups"><div class="cite-lbl">还可以问</div>${fups.map(q=>`<button class="ai-fup" data-act="ai-prompt" data-v="${esc(q)}"><span>↳</span><span>${esc(q)}</span></button>`).join('')}</div>`:''}
       <div class="msg-acts">
-        <span>${esc(m.model||'智能研判引擎')}</span>
+        <span>${esc(m.model||'本地检索')}</span>
         <button style="margin-left:auto" data-act="ai-to-note" data-v="${idx}">${icon('edit')} 存入批注</button>
         <button data-act="ai-copy" data-v="${idx}">${icon('copy')} 复制</button>
       </div>
     </div>`;
   }).join(''):`<div class="aid-empty">
-    <p class="aid-hero">${AI_STATE.scope==='article'&&cur?`你可以直接针对当前文章追问技术细节、指标或竞品对照；在正文中<strong>鼠标划词</strong>也能随时唤起快捷操作条提问。`:`已挂载全库 <strong>${S.items.length} 条</strong>微流控/AI 情报（含融资、专利、临床、顶刊、开源）与 <strong>${S.companies.length} 家</strong>企业档案，支持对比表格、趋势研判与可点击出处；右上角<strong>「接模型」</strong>可在公网直连 DeepSeek / 通义千问等大模型。`}</p>
+    <p class="aid-hero">${AI_STATE.scope==='article'&&cur?`可以询问本文的技术细节和实验指标，也可以选中一段文字提问。`:`可检索 <strong>${S.items.length} 条</strong>动态和 <strong>${S.companies.length} 家</strong>企业的档案。试试对比产品、查找论文或了解近期融资，再点开来源核对。`}</p>
     <div class="aid-chips">${prompts.map(q=>`<button class="aid-chip" data-act="ai-prompt" data-v="${esc(q)}">${icon('spark')}<span>${esc(q)}</span></button>`).join('')}</div>
   </div>`;
 
@@ -3699,28 +4076,28 @@ function renderAiDrawer(){
     <div class="aid-head">
       <span class="ai-orb-ic">${icon('spark')}</span>
       <div>
-        <div class="aid-title">AI 情报副驾</div>
+        <div class="aid-title">AI 助手</div>
         <div class="muted" style="font-size:11px;cursor:pointer" data-act="ai-toggle-cfg">${esc(llmLabel)}</div>
       </div>
       <div style="margin-left:auto;display:flex;gap:4px;align-items:center">
-        <button class="btn" style="height:26px;padding:0 9px;font-size:11.5px;border-radius:8px;${byokOn?'border-color:var(--accent-border);color:var(--accent);background:var(--accent-soft)':''}" data-act="ai-toggle-cfg" title="在浏览器直连 DeepSeek/千问/Gemini 等大模型">${icon('zap')} ${byokOn?'已连模型':'接模型'}</button>
+        <button class="btn" style="height:26px;padding:0 9px;font-size:11.5px;border-radius:8px;${byokOn?'border-color:var(--accent-border);color:var(--accent);background:var(--accent-soft)':''}" data-act="ai-toggle-cfg" title="设置模型服务商和密钥">${icon('zap')} ${byokOn?'模型设置':'连接模型'}</button>
         ${AI_STATE.msgs.length?`<button class="ibtn" data-act="ai-clear" title="清空对话">${icon('trash')}</button>`:''}
-        <button class="ibtn" data-act="ai-close" title="收起副驾（Esc）">${icon('x')}</button>
+        <button class="ibtn" data-act="ai-close" title="收起助手（Esc）">${icon('x')}</button>
       </div>
     </div>
     ${cfgHTML}
     <div class="aid-scope">
       <div class="aid-lens" style="transform:translateX(${AI_STATE.scope==='library'?'100%':'0'})"></div>
       <button class="${AI_STATE.scope==='article'?'active':''}" data-act="ai-scope" data-v="article">问本文</button>
-      <button class="${AI_STATE.scope==='library'?'active':''}" data-act="ai-scope" data-v="library">问全库（${S.items.length} 篇）</button>
+      <button class="${AI_STATE.scope==='library'?'active':''}" data-act="ai-scope" data-v="library">问全库（${S.items.length} 条）</button>
     </div>
     <div class="aid-ctx">
       ${icon(AI_STATE.scope==='article'?'file':'inbox')}
-      <strong>${AI_STATE.scope==='article'&&cur?esc(zhTitle(cur)):`全库 ${S.items.length} 篇情报 + ${S.companies.length} 家微流控企业`}</strong>
+      <strong>${AI_STATE.scope==='article'&&cur?esc(zhTitle(cur)):`全库 ${S.items.length} 条动态 · ${S.companies.length} 家企业`}</strong>
     </div>
     <div class="aid-msgs" id="aid-msgs">${msgsHTML}</div>
     <div class="aid-foot">
-      <textarea id="ai-input" rows="1" placeholder="${AI_STATE.scope==='article'?'追问本文创新点、实验指标或术语…':'问全库：如“对比毫厘与 Dolomite”或“总结本期 3 个趋势”…'}"></textarea>
+      <textarea id="ai-input" rows="1" placeholder="${AI_STATE.scope==='article'?'追问本文创新点、实验指标或术语…':'例如，对比两家企业的产品或总结近期动态…'}"></textarea>
       <button class="aid-send" data-act="ai-send" title="发送（Enter）">${icon('send')}</button>
     </div>`;
   const box=$('#aid-msgs');if(box)box.scrollTop=box.scrollHeight;
@@ -3756,18 +4133,21 @@ function retrieveRagContext(rawQ, cur, scope){
   };
   const pool=(scope==='article'&&cur)?[cur]:S.items;
   const hits=pool.map(x=>{
-    let sc=scoreTxt(zhTitle(x)+' '+x.title,true)+scoreTxt(zhCard(x)+' '+(x.full_text||'').slice(0,900)+' '+(x.tags||[]).join(' '),false);
+    let sc=scoreTxt(zhTitle(x)+' '+x.title,true)+scoreTxt([zhCard(x),(x.ai?.abstract_zh||'').slice(0,900),(x.full_text||'').slice(0,900),sourceAndTags(x)].join(' '),false);
     if(wantCol&&x.col===wantCol)sc+=8;
     return {x,sc};
   }).filter(o=>o.sc>0).sort((a,b)=>b.sc-a.sc||(b.x.date||'').localeCompare(a.x.date||'')).slice(0,6).map(o=>o.x);
   const coHits=S.companies.filter(c=>!c.localOnly).map(c=>{
-    const sc=scoreTxt(c.name+' '+(c.en_name||'')+' '+(c.keywords||[]).join(' '),true)+scoreTxt((c.tagline||'')+' '+(c.strengths||'')+' '+(c.category||'')+' '+(c.products||[]).join(' '),false);
+    const sc=scoreTxt(c.name+' '+(c.en_name||'')+' '+(c.keywords||[]).join(' '),true)+scoreTxt((c.tagline||'')+' '+(c.strengths||'')+' '+(c.category||'')+' '+productNames(c).join(' '),false);
     return {c,sc};
   }).filter(o=>o.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,4).map(o=>o.c);
   return {hits,coHits,baseToks,wantCol};
 }
 
-function packCoRef(c){return {id:c.id,name:c.name,top_product:(c.products&&c.products[0])||c.category||'企业档案'};}
+function productNames(c){
+  return (c.products||[]).map(p=>typeof p==='string'?p:p?.name).filter(Boolean);
+}
+function packCoRef(c){return {id:c.id,name:c.name,top_product:productNames(c)[0]||c.category||'企业档案'};}
 function packCite(x){return {id:x.id,col:x.col,date:x.date,src:x.src,title:zhTitle(x)};}
 
 function smartLocalCopilot(userTxt, sel, cur, scope){
@@ -3777,33 +4157,34 @@ function smartLocalCopilot(userTxt, sel, cur, scope){
   // 1) 当前文章深度精读
   if(scope==='article'&&cur){
     const ai=cur.ai||{};
+    const problem=ai.problem||ai.core_problem, result=ai.result||ai.key_result;
     const ft=zhFull(cur)||zhCard(cur);
     const {terms,nums}=extractArticleInsights(cur);
     const relCos=matchRelatedCompanies(cur);
     let ans='';
     if(sel){
       const para=(ft.split(/\n+/).find(p=>p.toLowerCase().includes(sel.toLowerCase()))||'').slice(0,260);
-      ans=`### 术语 / 片段精读：「${sel}」\n\n`;
+      ans=`### 选中文本：「${sel}」\n\n`;
       if(para)ans+=`- **原文语境**：${para}${para.length>=260?'…':''}\n`;
       if(ai.method)ans+=`- **技术机制**：${ai.method}\n`;
       if(ai.takeaway)ans+=`- **工程价值**：${ai.takeaway}\n`;
-      if(hits.length>1)ans+=`\n全库另有 **${hits.length-1} 篇**相关文献提及同类技术，可点击下方出处延伸阅读。`;
+      if(hits.length>1)ans+=`\n下方列出了相关资料，可点开查看。`;
     }else if(/指标|数据|量化|实验|结果/.test(userTxt)){
-      ans=`### 原文关键量化指标与结论\n\n`;
-      ans+=nums.length?`- **提取指标**：${nums.map(n=>'`'+n+'`').join(' · ')}\n`:`- **核心结论**：${ai.key_result||zhCard(cur)}\n`;
-      if(ai.key_result)ans+=`- **实验验证**：${ai.key_result}\n`;
+      ans=`### 主要指标与研究结果\n\n`;
+      ans+=nums.length?`- **提取指标**：${nums.map(n=>'`'+n+'`').join(' · ')}\n`:result?'':`- **内容提要**：${zhCard(cur)}\n`;
+      if(result)ans+=`- **主要发现**：${result}\n`;
       if(ai.method)ans+=`- **实现方法**：${ai.method}\n`;
     }else if(/汇报|摘要|100字|精炼/.test(userTxt)){
-      ans=`### 可直接用于汇报的精炼摘要\n\n**【${COL_LABEL[cur.col]||'前沿动态'}】《${zhTitle(cur)}》**：${(ai.tldr||zhCard(cur)).replace(/\*\*/g,'')} ${ai.takeaway?`核心价值在于${ai.takeaway.replace(/^建议/,'')}`:''}`;
-    }else if(/竞品|企业|对标|借鉴/.test(userTxt)){
-      ans=`### 关联竞品与对标企业分析\n\n| 企业 | 定位与方向 | 核心优势 |\n| --- | --- | --- |\n`+relCos.map(c=>`| **${c.name}** | ${c.tagline||c.category} | ${(c.strengths||'').slice(0,55)} |`).join('\n')+`\n\n- **技术借鉴点**：${ai.takeaway||zhCard(cur)}`;
+      ans=`### 文章摘要\n\n**【${COL_LABEL[cur.col]||'前沿动态'}】《${zhTitle(cur)}》**：${(ai.tldr||zhCard(cur)).replace(/\*\*/g,'')} ${ai.takeaway?`核心价值在于${ai.takeaway.replace(/^建议/,'')}`:''}`;
+    }else if(/竞品|企业|同类产品|对标|借鉴/.test(userTxt)){
+      ans=`### 相关企业与产品方向\n\n| 企业 | 定位与方向 | 核心优势 |\n| --- | --- | --- |\n`+relCos.map(c=>`| **${c.name}** | ${c.tagline||c.category} | ${c.strengths||'—'} |`).join('\n')+`\n\n- **文章提要**：${ai.takeaway||zhCard(cur)}`;
     }else{
       ans=`### 《${zhTitle(cur)}》结构化精读\n\n`;
-      if(ai.core_problem)ans+=`- **解决痛点**：${ai.core_problem}\n`;
+      if(problem)ans+=`- **研究问题**：${problem}\n`;
       if(ai.method)ans+=`- **核心方法**：${ai.method}\n`;
-      if(ai.key_result)ans+=`- **关键成果**：${ai.key_result}\n`;
-      if(ai.takeaway)ans+=`- **落地启示**：${ai.takeaway}\n`;
-      if(!ai.core_problem&&!ai.method)ans+=`${zhCard(cur)}\n\n${ft.slice(0,320)}${ft.length>320?'…':''}`;
+      if(result)ans+=`- **主要发现**：${result}\n`;
+      if(ai.insight||ai.takeaway)ans+=`- **阅读提示**：${ai.insight||ai.takeaway}\n`;
+      if(!problem&&!ai.method&&!result)ans+=zhCard(cur);
       if(terms.length)ans+=`\n**关键技术词**：${terms.slice(0,6).map(t=>'`'+t+'`').join(' ')}`;
     }
     return {
@@ -3812,10 +4193,10 @@ function smartLocalCopilot(userTxt, sel, cur, scope){
       companies:relCos.map(packCoRef),
       followups:[
         '提取本文中的关键量化指标与实验数据',
-        '结合本库 20 家微流控企业，有哪些同类竞品？',
+        '哪些企业有同类产品？',
         '帮我整理一段 100 字以内的汇报摘要'
       ],
-      model:'本地文章深度精读引擎'
+      model:'本文要点'
     };
   }
 
@@ -3825,41 +4206,43 @@ function smartLocalCopilot(userTxt, sel, cur, scope){
     const tbl=`| 对比维度 | ${pick.map(c=>`**${c.name}**`).join(' | ')} |\n| --- | ${pick.map(()=>'---').join(' | ')} |\n`
       +`| 地区/类别 | ${pick.map(c=>`${c.region||'-'} · ${c.category||'-'}`).join(' | ')} |\n`
       +`| 核心定位 | ${pick.map(c=>c.tagline||'-').join(' | ')} |\n`
-      +`| 代表产品 | ${pick.map(c=>(c.products||[]).slice(0,2).join('、')||'-').join(' | ')} |\n`
-      +`| 核心壁垒 | ${pick.map(c=>(c.strengths||'-').slice(0,64)).join(' | ')} |`;
-    const ans=`### ${pick.map(c=>c.name).join(' vs ')} 核心路线对比\n\n${tbl}\n\n- **研判建议**：${pick[0].name} 侧重「${pick[0].tagline}」，而 ${pick[1].name} 聚焦「${pick[1].tagline}」。点击下方企业卡片可查看完整产品与最新动态。`;
+      +`| 代表产品 | ${pick.map(c=>productNames(c).slice(0,2).join('、')||'-').join(' | ')} |\n`
+      +`| 核心壁垒 | ${pick.map(c=>c.strengths||'-').join(' | ')} |`;
+    const ans=`### ${pick.map(c=>c.name).join('、')} 的产品与技术对比\n\n${tbl}\n\n点击下方企业卡片，查看产品参数和近期动态。`;
     return {
       answer:ans,
       citations:hits.slice(0,3).map(packCite),
       companies:pick.map(packCoRef),
       followups:[
-        `${pick[0].name} 最近有哪些最新动态或融资？`,
-        `微球高通量量产如何解决压降均衡与防堵管？`,
+        `${pick[0].name} 近期有哪些新动态？`,
+        `批量制备微球时，如何平衡各通道的压降并减少堵塞？`,
         `还有哪些国产微流控芯片企业值得关注？`
       ],
-      model:'智能对比研判引擎'
+      model:'企业对比'
     };
   }
 
   // 3) 全景趋势 / 本期早报总结模式
   if(/今天|本期|本周|趋势|亮点|总结|最值得|概览|早报|简报/.test(userTxt)&&S.meta&&S.meta.briefing){
     const br=S.meta.briefing;
-    const sec0=(br.sections||[])[0];
-    const pts=(sec0&&sec0.points||[]).slice(0,3);
+    const pts=(br.sections||[]).map(sec=>{
+      const point=sec.points?.find(p=>p.refs?.length)||sec.points?.[0];
+      return point&&{...point,lead:[sec.badge,point.lead].filter(Boolean).join(' · ')};
+    }).filter(Boolean);
     const refIds=new Set(pts.flatMap(p=>(p.refs||[]).map(r=>r.id)));
     const refItems=S.items.filter(x=>refIds.has(x.id)).slice(0,4);
-    const ans=`### ${br.headline||'本期微流控与 AI 核心研判'}\n\n${br.lead||''}\n\n`
+    const ans=`### ${br.headline||'本期微流控与 AI 动态'}\n\n${br.lead||''}\n\n`
       +pts.map((p,i)=>`- **${i+1}. ${p.lead}**：${p.text}`).join('\n');
     return {
       answer:ans,
-      citations:(refItems.length?refItems:hits.slice(0,4)).map(packCite),
+      citations:refItems.map(packCite),
       companies:coHits.slice(0,3).map(packCoRef),
       followups:[
         '近期哪些微流控或器官芯片公司拿了融资？',
         '推荐几个可直接复用的微流控与 PINN 开源工具',
         '对比毫厘科技、Dolomite 与澎赞生物的微球路线'
       ],
-      model:'主编研判综合引擎'
+      model:'本期简报'
     };
   }
 
@@ -3867,12 +4250,12 @@ function smartLocalCopilot(userTxt, sel, cur, scope){
   if(coHits.length>=1&&coHits[0].name&&userTxt.toLowerCase().includes(coHits[0].name.slice(0,2).toLowerCase())){
     const c=coHits[0];
     const relNews=companyNews(c).slice(0,4);
-    let ans=`### 企业深度档案：${c.name}${c.en_name?`（${c.en_name}）`:''}\n\n`
+    let ans=`### 企业档案：${c.name}${c.en_name?`（${c.en_name}）`:''}\n\n`
       +`- **赛道定位**：${c.region||''} · ${c.category||''} —— ${c.tagline||''}\n`
-      +`- **核心产品**：${(c.products||[]).join('、')||'见企业档案'}\n`
+      +`- **核心产品**：${productNames(c).join('、')||'见企业档案'}\n`
       +`- **核心壁垒**：${c.strengths||''}\n`;
     if(relNews.length){
-      ans+=`\n#### 本库最新关联动态（${relNews.length} 条）\n`+relNews.map(x=>`- **《${zhTitle(x)}》**（${x.date}）：${zhCard(x)}`).join('\n');
+      ans+=`\n#### 近期相关动态（${relNews.length} 条）\n`+relNews.map(x=>`- **《${zhTitle(x)}》**（${x.date}）：${zhCard(x)}`).join('\n');
     }
     return {
       answer:ans,
@@ -3883,14 +4266,14 @@ function smartLocalCopilot(userTxt, sel, cur, scope){
         `${c.category||'微流控'} 赛道近期还有哪些融资与专利？`,
         `总结本期微流控与 AI 最值得关注的 3 个趋势`
       ],
-      model:'企业情报画像引擎'
+      model:'企业档案'
     };
   }
 
   // 5) 通用主题深度综合
   if(hits.length){
-    const lead=`围绕「**${userTxt.slice(0,24)}**」，从全库 ${S.items.length} 条情报中提炼出 **${hits.length} 条**核心依据（覆盖 ${Array.from(new Set(hits.map(x=>COL_LABEL[x.col]||'情报'))).join('、')}）：`;
-    const body=hits.slice(0,5).map((x,i)=>`- **[${i+1}]《${zhTitle(x)}》**（${x.src} · ${x.date}）：${zhCard(x)}`).join('\n');
+    const lead=`找到 **${hits.length} 条**相关资料${hits.length>5?'，以下列出前 5 条':''}。`;
+    const body=hits.slice(0,5).map((x,i)=>`- **[${i+1}]《${zhTitle(x)}》**（${zhSource(x.src)} · ${x.date}）：${zhCard(x)}`).join('\n');
     const coSec=coHits.length?`\n\n**关联重点企业**：${coHits.slice(0,3).map(c=>`**${c.name}**（${c.tagline||c.category}）`).join('；')}`:'';
     return {
       answer:`${lead}\n\n${body}${coSec}`,
@@ -3901,15 +4284,15 @@ function smartLocalCopilot(userTxt, sel, cur, scope){
         '这些方向上有哪些可直接复用的 GitHub 开源工具？',
         '近期相关的专利动态与临床转化进展有哪些？'
       ],
-      model:'语义扩充研判引擎'
+      model:'本地检索'
     };
   }
   return {
-    answer:`暂未在当前 ${S.items.length} 条情报中匹配到直接条目。你可以尝试：\n- 换用领域核心词（如 \`全氟己酮\`、\`MOF\`、\`导电微球\`、\`二氧化硅微球\`、\`器官芯片\`、\`PINN\`、\`LNP\`、\`融资\`、\`专利\`）；\n- 或点击右上角 **接模型**，填入 DeepSeek / 通义千问等 API Key 开启开放域深度对话。`,
+    answer:`暂未找到匹配的资料。\n- 试试更具体的关键词（如 \`全氟己酮\`、\`MOF\`、\`导电微球\`、\`二氧化硅微球\`、\`器官芯片\`、\`PINN\`、\`LNP\`、\`融资\`、\`专利\`）；\n- 或点击右上角的 **连接模型**，填写服务商提供的接口密钥后再提问。`,
     citations:[],
     companies:coHits.slice(0,3).map(packCoRef),
     followups:['总结本期微流控与 AI 最值得关注的 3 个趋势','近期哪些微流控或器官芯片公司拿了融资？','对比毫厘科技、Dolomite 与澎赞生物的微球路线'],
-    model:'智能研判引擎'
+    model:'本地检索'
   };
 }
 
@@ -3918,7 +4301,7 @@ async function streamByokLlm(userTxt, sel, cur, scope, hist, msgObj){
   const {hits,coHits}=retrieveRagContext(sel||userTxt,cur,scope);
   const ctxItems=(scope==='article'&&cur)?[cur,...hits.filter(x=>x.id!==cur.id).slice(0,3)]:hits.slice(0,6);
   const ctxText=ctxItems.map((x,i)=>`[${i+1}] (${COL_LABEL[x.col]||x.col} | ${x.date} | ${x.src}) 《${zhTitle(x)}》\n摘要：${zhCard(x)}\n正文节选：${(zhFull(x)||'').slice(0,600)}`).join('\n\n');
-  const coText=coHits.slice(0,4).map(c=>`- ${c.name}（${c.region}/${c.category}）：${c.tagline}；产品：${(c.products||[]).join('、')}；壁垒：${c.strengths}`).join('\n');
+  const coText=coHits.slice(0,4).map(c=>`- ${c.name}（${c.region}/${c.category}）：${c.tagline}；产品：${productNames(c).join('、')}；壁垒：${c.strengths}`).join('\n');
   const sysPrompt=`你是顶级微流控与 AI4S 产业及科研情报副驾，全部使用大陆简体中文回答。
 要求：
 1. 优先严格依据下方真实情报库与企业档案作答，引用时标注 [1]、[2] 等编号；严禁臆造数据或论文。
@@ -4007,7 +4390,7 @@ async function askAiCopilot(question, opts={}){
         return;
       }catch(byokErr){
         const fallback=smartLocalCopilot(userTxt,sel,cur,AI_STATE.scope);
-        Object.assign(msgObj,fallback,{loading:false,streaming:false,content:`> 提示：大模型直连失败（${byokErr.message}），已自动切换至智能研判引擎：\n\n`+fallback.answer});
+        Object.assign(msgObj,fallback,{loading:false,streaming:false,content:`> 提示：大模型直连失败（${byokErr.message}），已自动切换至本地检索。\n\n`+fallback.answer});
         return;
       }
     }
@@ -4091,13 +4474,13 @@ document.addEventListener('click',async e=>{
       if(S.rebuildingBrief)return;
       S.rebuildingBrief=true;
       const label=el.innerHTML;
-      el.disabled=true;el.innerHTML='<span class="spin"></span> 撰稿中…';
-      toast('正在重撰本期专题简报…');
+      el.disabled=true;el.innerHTML='<span class="spin"></span> 正在生成…';
+      toast('正在重新生成本期简报…');
       try{
         const r=await fetch('/api/ai/briefing',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"use_llm":true}'});
         const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'生成失败');
         S.meta=d.meta||S.meta;render();
-        toast(d.briefing&&d.briefing.mode==='llm'?`已由 ${d.briefing.model} 重撰完成`:'已按最新事实重撰（配置大模型 Key 可升级深度撰稿）');
+        toast(d.briefing&&d.briefing.mode==='llm'?`已用 ${d.briefing.model} 重新生成简报`:'已根据最新资料生成简报');
       }catch(err){toast(err.message,true);}
       finally{S.rebuildingBrief=false;el.disabled=false;el.innerHTML=label;}
       break;
@@ -4125,10 +4508,10 @@ document.addEventListener('click',async e=>{
       const base_url=($('#byok-url')?.value||'').trim(),model=($('#byok-model')?.value||'').trim(),api_key=($('#byok-key')?.value||'').trim();
       saveByokLlm({...curC,base_url,model,api_key});
       AI_STATE.showCfg=false;renderAiDrawer();
-      toast(api_key?`已保存并直连 ${model}（仅存本机浏览器）`:'已切换回免 Key 智能研判引擎');
+      toast(api_key?`已保存 ${model} 的连接设置`:'已关闭浏览器直连');
       break;
     }
-    case 'byok-clear':{const curC=loadByokLlm();saveByokLlm({...curC,api_key:''});AI_STATE.showCfg=false;renderAiDrawer();toast('已清除本机 API Key');break;}
+    case 'byok-clear':{const curC=loadByokLlm();saveByokLlm({...curC,api_key:''});AI_STATE.showCfg=false;renderAiDrawer();toast('已清除当前浏览器保存的密钥');break;}
     case 'ai-scope':{AI_STATE.scope=v;renderAiDrawer();break;}
     case 'ai-clear':{AI_STATE.msgs=[];renderAiDrawer();break;}
     case 'ai-prompt':{askAiCopilot(v);break;}
@@ -4137,7 +4520,7 @@ document.addEventListener('click',async e=>{
     case 'ai-to-note':{
       const m=AI_STATE.msgs[+v],it=S.items.find(x=>x.id===S.activeId);
       if(m&&m.content&&it){
-        it.notes=(it.notes?it.notes.trimEnd()+'\n\n':'')+`【AI 副驾摘记】\n${m.content.replace(/\*\*/g,'')}`;
+        it.notes=(it.notes?it.notes.trimEnd()+'\n\n':'')+`【AI 助手摘记】\n${m.content.replace(/\*\*/g,'')}`;
         persist([],it.id,['notes']);
         const ta=$('#r-notes');if(ta){ta.value=it.notes;ta.closest('.aside-note')?.classList.add('glow');setTimeout(()=>ta.closest('.aside-note')?.classList.remove('glow'),950);}
         toast('AI 回答已存入本文批注');
@@ -4248,7 +4631,7 @@ document.addEventListener('click',async e=>{
     case 'close-modal':closeModal();break;
     case 'push-now':pushNow();break;
     case 'export-opml':if(S.live)location.href='/api/opml';else{const a=document.createElement('a');a.href='data/feeds.opml';a.download='feeds.opml';a.click();}toast('正在导出 OPML');break;
-    case 'copy-md':copyText(mdForDate(S.digestDate||latestDate())).then(ok=>ok&&toast('已复制 Markdown'));break;
+    case 'copy-md':copyText(mdForDate(S.digestDate||latestDate())).then(ok=>ok&&toast('已复制每日简报'));break;
     case 'export-md':dl(`每日简报_${S.digestDate||latestDate()}.md`,mdForDate(S.digestDate||latestDate()),'text/markdown;charset=utf-8');break;
     case 'export-bib':{const ps=S.items.filter(isPaper);dl(`微流控论文_${today()}.bib`,ps.map((it,i)=>`@article{ref${i+1},\n  title={${it.title}},\n  journal={${(it.paper&&it.paper.journal)||it.src}},\n  year={${(it.paper&&it.paper.year)||it.date.slice(0,4)}},\n  doi={${(it.paper&&it.paper.doi)||''}}\n}`).join('\n\n'),'application/x-bibtex');toast(`已导出 ${ps.length} 篇 BibTeX`);break;}
     case 'export-csv':{const q=csvField;dl(`微流控情报_${today()}.csv`,'\ufeff'+['日期,栏目,中文标题,摘要,来源,链接',...S.items.map(i=>[i.date,COL_LABEL[i.col]||'',zhTitle(i),zhCard(i).replace(/\*\*/g,''),i.src,i.url].map(q).join(','))].join('\r\n'),'text/csv');break;}

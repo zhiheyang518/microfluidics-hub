@@ -123,6 +123,46 @@ class ReaderTests(unittest.TestCase):
         self.assertIn(desc, items[0]["ai"]["abstract_zh"])
         self.assertNotIn(" Stars", items[0]["ai"]["abstract_zh"])
 
+    def test_foreign_sentence_inside_chinese_is_retried(self):
+        context = "模型在长文本生成期间把注意力计算和后续层的处理并行安排。" * 5
+        mixed = context + " Prefill and sequence-parallel training are not sped up. " + context
+        self.assertTrue(f._foreign_prose(mixed))
+        self.assertTrue(f._foreign_prose("실험 결과를 소개합니다"))
+        self.assertFalse(f._foreign_prose(context + "相关论文《This is an English paper title》发表于 ACS Omega。"))
+        item = dict(title="实验结果", full_text="The original report describes model accuracy.",
+                    ai=dict(title_zh="实验结果", card_summary=context, abstract_zh=mixed))
+        self.assertTrue(f.needs_zh(item))
+        with patch.object(f, "_google_translate_chunk", return_value="原文报告了模型的准确率。"):
+            item["ai"] = f._build_local_zh_summary(item)
+        self.assertFalse(f.needs_zh(item))
+        self.assertIn("准确率", item["ai"]["abstract_zh"])
+        self.assertIn("original report", item["full_text"])
+
+    def test_scientific_language_depends_on_the_source(self):
+        item = dict(title="LLM coding agents in microfluidic design", col="paper", ai={
+            "title_zh": "编码代理如何设计微流体芯片？",
+            "abstract_zh": "人工智能代理使用代理模型。代理机构负责招标代理业务。微流体的温度显着升高。",
+        })
+        ai = f.normalize_reader_ai(item)
+        self.assertEqual(ai["title_zh"], "编程智能体如何设计微流控芯片？")
+        self.assertEqual(ai["abstract_zh"], "智能体使用代理模型。代理机构负责招标代理业务。微流体的温度显著升高。")
+        self.assertEqual(ai, f.normalize_reader_ai(dict(item, ai=ai)))
+        business = dict(title="采购代理人委托书", col="company", ai={"title_zh": "采购代理人委托书"})
+        self.assertEqual(f.normalize_reader_ai(business)["title_zh"], business["title"])
+
+    def test_previews_skip_prompts_and_repeated_lines(self):
+        fact = "研究者比较了两种传感器在不同温度下的测量误差。"
+        raw = {"title": "传感器测试", "ai": {
+            "card_summary": "没有样式。", "tldr": "本集内容：千万不要错过任何一集。",
+            "abstract_zh": "没有样式。你知道测量时会发生什么吗？" + fact + "千万不要错过任何一集。",
+        }}
+        ai = f.normalize_reader_ai(raw)
+        self.assertEqual(ai["card_summary"], fact)
+        self.assertNotIn("错过", ai["abstract_zh"])
+        self.assertIn("错过", raw["ai"]["abstract_zh"])
+        ai["card_summary"] = fact + " " + fact
+        self.assertEqual(f.normalize_reader_ai(dict(raw, ai=ai))["card_summary"], fact)
+
 
 class BriefingTests(unittest.TestCase):
     def test_news_requires_a_matching_headline_and_body(self):
