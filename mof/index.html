@@ -57,6 +57,15 @@ h1{font-size:clamp(37px,10.5vw,52px);margin:7px 0 22px}
 h2{font-size:22px;margin-bottom:20px}
 }
 @media(max-width:385px){nav{display:none}.art{width:27%;top:33px}.meta{gap:4px 10px}}
+.migrate-link{display:inline-block;margin-top:18px;font-size:15px;font-weight:600}
+#from338{border-top:1px solid var(--line);scroll-margin-top:12px}
+#from338 h2{margin-bottom:10px}
+#from338 ol{grid-template-columns:1fr;gap:18px;margin:24px 0 20px}
+#from338 li{padding-left:43px;position:relative}
+#from338 .step{position:absolute;top:0;left:0}
+#from338 h3{margin-bottom:4px}
+#from338 .check{background:#eef8f6;padding:14px 18px;border-radius:12px;color:#155b54}
+@media(max-width:620px){.migrate-link{font-size:14px}#from338 li{padding-left:38px}}
 </style>
 </head>
 <body>
@@ -67,11 +76,12 @@ h2{font-size:22px;margin-bottom:20px}
 <main>
 <div class="hero"><div class="wrap intro">
 <div>
-<div class="version">组员桌面版　v3.5.1</div>
+<div class="version">组员桌面版　v3.5.2</div>
 <h1>MOF表征</h1>
-<p class="lead">在自己的电脑上分析 XRD、SEM、BET、TG、FTIR 和 XPS 数据，归档 TEM 图像。完成授权后可离线使用。</p>
+<p class="lead">在自己的电脑上分析 XRD、SEM、BET、TG、FTIR 和 XPS 数据，归档 TEM 图像。授权有效期内可离线分析。</p>
 <a class="install" href="./MOF-Setup.exe" download="MOF-Setup.exe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Windows 安装程序</a>
-<p class="meta"><span>仅限 64 位 Windows</span><span>首次安装共需下载约 176.1 MiB</span></p>
+<a class="migrate-link" href="#from338">还在用 3.3.8？先看数据迁移步骤 ↓</a>
+<p class="meta"><span>仅限 64 位 Windows</span><span>约 176.1 MiB<span>　·　分析内核 3.5.1</span></span></p>
 </div>
 <svg class="art" viewBox="0 0 438 352" aria-hidden="true" fill="none">
 <defs>
@@ -103,15 +113,28 @@ h2{font-size:22px;margin-bottom:20px}
 <section id="start" class="wrap">
 <h2>首次安装与授权</h2>
 <ol>
-<li><h3><span class="step">1</span>联网安装</h3><p>运行 <code>MOF-Setup.exe</code>，保持联网直到下载和安装完成。以后双击 <strong>MOF表征.exe</strong> 即可启动。</p></li>
-<li><h3><span class="step">2</span>向管理员申请</h3><p>填写<strong>姓名或工号</strong>，点「导出申请」。将 <code>.mofreq</code> 文件发给组内管理员，另发窗口底部的 <strong>12 位本机标识</strong>供核对。</p></li>
-<li><h3><span class="step">3</span>导入授权</h3><p>在原电脑和 Windows 账户下点「导入授权」，选择管理员发回的 <code>.moflic</code>。核对信息后，用 Edge 或 Chrome 打开。</p></li>
+<li><h3><span class="step">1</span>联网安装</h3><p>运行 <code>MOF-Setup.exe</code>，新装选非 C 盘的空目录。已有 3.5.0 或 3.5.1 请先备份，再关闭旧版并选择原组员目录。以后双击 <strong>MOF表征.exe</strong>。</p></li>
+<li><h3><span class="step">2</span>在线申请</h3><p>已有有效授权可直接使用。首次申请请填写<strong>姓名或工号</strong>，点「在线申请 / 续期」并确认，再用组内账号将 <strong>12 位线上核对码</strong>私发给管理员。</p></li>
+<li><h3><span class="step">3</span>自动领取</h3><p>待审时保持启动窗口打开，约每 30 秒查询一次。通过后自动领取授权。关窗后重新打开也能领取，或点「查询审批」。请沿用原来的 Edge 或 Chrome 浏览器。</p></li>
 </ol>
+<p style="margin-top:24px"><strong>没有网络？</strong> 点「导出离线申请」，把 <code>.mofreq</code> 和窗口底部的离线标识私发给管理员。收到 <code>.moflic</code> 后在原电脑、原 Windows 账户下点「导入离线授权」。</p>
+</section>
+<section id="from338" class="wrap" aria-labelledby="migration-title">
+<h2 id="migration-title">从 3.3.8 迁移到 3.5.2</h2>
+<p><strong>先备份，再装到新目录。</strong>保留旧版文件夹和浏览器数据。实验档案只在自己的电脑上迁移，无需上传到网站。</p>
+<ol>
+<li><h3><span class="step">1</span>在 3.3.8 下载完整备份</h3><p>用平时的浏览器和用户配置打开旧版，确认能看到原记录。点「备份与恢复」，记下材料和实验记录数量，再点<strong>「下载完整 JSON」</strong>。等文件保存完毕，另存仪器原件和 Weka 模型，再关闭旧版。若显示临时会话或记录意外为空，先找回原档案再继续。</p></li>
+<li><h3><span class="step">2</span>安装新版并申请授权</h3><p><a href="./MOF-Setup.exe" download="MOF-Setup.exe">下载 Windows 安装程序</a>，联网运行，选择 D 盘或 E 盘的<strong>新空文件夹</strong>，不要选 3.3.8 旧目录。打开 <code>MOF表征.exe</code>，填姓名或工号，点「在线申请 / 续期」。把 12 位线上核对码私发给组内管理员，等审批通过。</p></li>
+<li><h3><span class="step">3</span>用原浏览器打开，先核对再导入</h3><p>沿用原 Windows 账户和浏览器配置。<strong>记录齐全就不用导入。</strong>如果缺少记录，先备份新版已有内容，再点「备份与恢复」→「导入档案文件」，选第 1 步的 JSON。在「恢复本机档案」核对数量，保持默认不勾选覆盖，点<strong>「合并档案」</strong>。如提示同一目录对应不同批次，先取消并核对。</p></li>
+</ol>
+<p class="check">最后，重开新版，核对批次、记录数量，并抽查一张谱图或电镜图。组员客户端为 3.5.2，分析界面显示 3.5.1 属正常情况。请继续保留原始备份。</p>
 </section>
 <section id="keep" class="wrap">
-<h2>更新与备份</h2>
+<h2>授权、更新与备份</h2>
 <div class="notes">
-<div><h3>联网更新，离线分析</h3><p>客户端联网时自动检查并下载程序更新。分析在本机完成，不上传实验档案。组员授权自签发起有效 <strong>30 天</strong>，续期时请用相同的姓名或工号重新申请。</p></div>
+<div><h3>授权何时生效</h3><p>授权自签发起有效 <strong>30 天</strong>，续期沿用原姓名或工号。线上授权被停用后，下次联网查询成功时生效。断网时已有授权可用至到期。</p></div>
+<div><h3>在线申请发送什么</h3><p>确认后，组内审批服务会收到姓名或工号、设备与账户摘要、公钥和申请校验信息。此后启动时会查询审批和授权状态。实验档案留在本机。</p></div>
+<div><h3>已开启自动更新</h3><p>保持联网，客户端会在后台下载并校验新版，下次启动时安装。本次升级保留原授权和分析内核，工作台仍显示 3.5.1。关闭自动更新不影响在线审批查询。</p></div>
 <div><h3>换机前先备份</h3><p>档案保存在本机浏览器，请沿用相同的浏览器和用户配置。换机前在「备份与恢复」中下载<strong>完整 JSON</strong>，另存仪器原件和 Weka 模型。新电脑获授权后再导入备份。</p></div>
 </div>
 </section>
