@@ -1,16 +1,16 @@
 {
-  "last_fetch": "2026-12-21T14:17:48",
-  "project_fetch": "2026-12-22T10:20:02+08:00",
-  "total_items": 971,
-  "new_items": 1,
+  "last_fetch": "2026-12-22T11:32:56",
+  "project_fetch": "2026-12-22T11:32:56+08:00",
+  "total_items": 998,
+  "new_items": 27,
   "ai_summarized": 0,
-  "zh_translated": 1,
+  "zh_translated": 24,
   "ai_errors": [],
   "llm_ready": false,
   "briefing": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "headline": "四个研发方向，哪些问题值得跟进？",
-    "lead": "资料更新至 2026-12-21。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。",
+    "lead": "资料更新至 2026-12-22。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。",
     "sections": [
       {
         "key": "cap",
@@ -119,12 +119,12 @@
     ],
     "mode": "structured_synthesis",
     "model": "本地资料整理",
-    "generated_at": "2026-12-21T14:17:48"
+    "generated_at": "2026-12-22T11:32:56"
   },
   "daily_summary": [
     {
       "title": "四个研发方向，哪些问题值得跟进？",
-      "text": "资料更新至 2026-12-21。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。"
+      "text": "资料更新至 2026-12-22。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。"
     },
     {
       "title": "受热后何时释放灭火剂？",
@@ -146,19 +146,59 @@
   "weekly_archive": [
     {
       "week": "2026-W52",
-      "span": "12-21 ~ 12-21",
+      "span": "12-21 ~ 12-22",
       "counts": {
-        "total": 8,
-        "company": 0,
+        "total": 31,
+        "company": 2,
         "funding": 0,
         "patent": 0,
-        "clinical": 0,
-        "paper": 2,
+        "clinical": 3,
+        "paper": 6,
         "tool": 0,
-        "ai": 6
+        "ai": 20
       },
-      "overview": "本周共收录 8 条资料。其中企业、融资与专利动态 0 条，临床试验 0 项，论文与专题 2 篇，开源工具 0 个，人工智能与行业资讯 6 条。",
+      "overview": "本周共收录 31 条资料。其中企业、融资与专利动态 2 条，临床试验 3 项，论文与专题 6 篇，开源工具 0 个，人工智能与行业资讯 20 条。",
       "highlights": [
+        {
+          "id": "item_640309992f5f",
+          "col": "company",
+          "date": "2026-12-21",
+          "src": "中国政府采购网",
+          "title": "山西省疾病预防控制中心竞争性谈判山西省疾病预防控制中心器官芯片智能成像分析系统采购项目结果公告",
+          "summary": "采购单位：山西省疾病预防控制中心。中标 93.96 万元。供应商：北京宇昊鸿阳科技有限公司。"
+        },
+        {
+          "id": "item_221a36b2872e",
+          "col": "company",
+          "date": "2026-12-21",
+          "src": "中国政府采购网",
+          "title": "眉山职业技术学院分析检测实验室设备采购(二次)中标（成交）结果公告",
+          "summary": "采购单位：眉山职业技术学院。成交 115.8 万元。"
+        },
+        {
+          "id": "item_464ba721544d",
+          "col": "clinical",
+          "date": "2026-12-21",
+          "src": "ClinicalTrials · EARLY_PHASE1",
+          "title": "艾塞那肽环状RNA脂质纳米颗粒注射液（CR059）在中国2型糖尿病受试者中的单中心、开放标签、单剂量递增研究",
+          "summary": "•评价单剂量艾塞那肽环状RNA脂质纳米颗粒注射液（CR059）在中国T2DM受试者中的安全性和耐受性。"
+        },
+        {
+          "id": "item_c6ad3061be6d",
+          "col": "clinical",
+          "date": "2026-12-21",
+          "src": "ClinicalTrials · PHASE1",
+          "title": "STX-1150 在低密度脂蛋白胆固醇 (LDL-C) 升高的参与者中的研究",
+          "summary": "STX-1150 是一种研究疗法，旨在通过沉默肝脏中名为 PCSK9 的基因来降低 LDL-C。"
+        },
+        {
+          "id": "item_9ae13d9a6043",
+          "col": "paper",
+          "date": "2026-12-21",
+          "src": "bioRxiv Bioengineering（免费预印本）",
+          "title": "桥接体外、类器官、离体和体内模型揭示了不同的脂质纳米颗粒在 mRNA 递送方面的性能",
+          "summary": "在这里，我们在视网膜细胞系、人视网膜类器官和牛视网膜外植体中筛选了十种 mRNA-LNP，它们由五种可电离脂质组成，每种脂质与辅助脂质 DSPC 或 DOPE 配对，并在视网膜下注射后将每种模型与小鼠视网膜进行比较。"
+        },
         {
           "id": "item_befcb87764bc",
           "col": "paper",
@@ -168,28 +208,20 @@
           "summary": "对这种流动的动力学特征以及液滴加速向下时形成的自由表面波进行了数值研究。"
         },
         {
-          "id": "item_1a7c05305908",
-          "col": "paper",
-          "date": "2026-12-21",
-          "src": "arXiv Fluid Dynamics",
-          "title": "使用积分势对偶残差和梯度降权求解双曲守恒定律并学习解算子",
-          "summary": "我们开发了一种基于积分势的梯度加权物理信息神经网络（gwPINN），并将其扩展到学习参数化初始值问题的解算子。"
+          "id": "item_d423e6667577",
+          "col": "ai",
+          "date": "2026-12-22",
+          "src": "量子位 QbitAI",
+          "title": "魏牌混合固液超充电池上车，26.98万元起！自燃报废赔新车",
+          "summary": "龙鳞甲电池引入了固态电解质，采用固态电解质隔膜转印技术，在极片表面形成均匀的固态防护层，以提高电芯本征安全性。"
         },
         {
-          "id": "item_d9cd44b95f40",
+          "id": "item_a6c91eb2d7e1",
           "col": "ai",
-          "date": "2026-12-21",
-          "src": "arXiv AI for Science",
-          "title": "使用 Hanabi 提示对移动建议进行编码",
-          "summary": "我们的结果表明，合法提示之间的位置区别可以支持人类玩家可以掌握的简单、紧凑、高性能的推荐约定。"
-        },
-        {
-          "id": "item_8e8b2e0352ec",
-          "col": "ai",
-          "date": "2026-12-21",
-          "src": "arXiv AI for Science",
-          "title": "根据智能苹果传感器记录进行历史条件苹果硬度预测：循环模型和表格模型的比较",
-          "summary": "我们提出并评估了历史条件的硬度预测工作流程，该工作流程结合了观察到的智能苹果传感器读数前缀、请求的预测范围以及声明的未来温度和相对湿度。"
+          "date": "2026-12-22",
+          "src": "量子位 QbitAI",
+          "title": "Claude 5.6连发两弹！编程双超GPT-6.3 Astra，重夺基模王座",
+          "summary": "不过，前两天让开发者集体炸毛的AI科研限制，A社也是真没手软。"
         }
       ]
     },
@@ -197,16 +229,16 @@
       "week": "2026-W51",
       "span": "12-14 ~ 12-20",
       "counts": {
-        "total": 243,
-        "company": 20,
+        "total": 251,
+        "company": 26,
         "funding": 1,
         "patent": 0,
         "clinical": 8,
         "paper": 75,
         "tool": 0,
-        "ai": 140
+        "ai": 142
       },
-      "overview": "本周共收录 243 条资料。其中企业、融资与专利动态 20 条，临床试验 8 项，论文与专题 75 篇，开源工具 0 个，人工智能与行业资讯 140 条。",
+      "overview": "本周共收录 251 条资料。其中企业、融资与专利动态 26 条，临床试验 8 项，论文与专题 75 篇，开源工具 0 个，人工智能与行业资讯 142 条。",
       "highlights": [
         {
           "id": "item_a1a39f7bccbf",
@@ -217,20 +249,20 @@
           "summary": "证券之星消息，根据天眼查APP于12月8日公布的信息整理，上海澎赞生物科技有限公司B轮融资，融资额未披露，参与投资的机构包括星良投资，接力基金。"
         },
         {
-          "id": "item_9fc69abe2fa3",
+          "id": "item_2768dd51e9d1",
           "col": "company",
-          "date": "2026-12-15",
-          "src": "搜狐",
-          "title": "晶泰科技与韩国药企 JW 合作推广人工智能自主实验室",
-          "summary": "根据合作协议，JW Holdings 将作为晶泰科技在韩国的本地化商业合作伙伴，依托其在韩国市场的产业资源与客户网络，推动晶泰科技自主合成实验室系统及相关 AI 制药服务的市场拓展与商业化应用。"
+          "date": "2026-12-18",
+          "src": "中国政府采购网",
+          "title": "江苏省人民医院类器官/ 器官芯片自动化生物反应系统采购项目的公开招标公告",
+          "summary": "采购单位：江苏省人民医院。预算 180 万元。领标截止：2026-12-25。投标截止：2027-01-12 09:30。"
         },
         {
-          "id": "item_e375fb302662",
+          "id": "item_351fd38e0f5a",
           "col": "company",
           "date": "2026-12-16",
-          "src": "东方财富网财经频道",
-          "title": "晶泰科技与韩国 JW 控股达成五年战略合作",
-          "summary": "12月16日，晶泰科技（XtalPi Holdings Limited，2228.HK）宣布与韩国制药集团控股平台JW Holdings达成五年战略合作。"
+          "src": "中国政府采购网",
+          "title": "中国科学院动物研究所疾病电生理分析平台-复合微流控膜片钳检测系统采购项目中标公告",
+          "summary": "采购单位：中国科学院动物研究所。中标 229 万元。供应商：北京金科颐科技发展有限公司。"
         },
         {
           "id": "item_9cd6528e8339",
@@ -294,16 +326,16 @@
       "week": "2026-W50",
       "span": "12-07 ~ 12-13",
       "counts": {
-        "total": 245,
+        "total": 248,
         "company": 13,
         "funding": 1,
         "patent": 0,
         "clinical": 4,
         "paper": 78,
         "tool": 2,
-        "ai": 148
+        "ai": 151
       },
-      "overview": "本周共收录 245 条资料。其中企业、融资与专利动态 13 条，临床试验 4 项，论文与专题 78 篇，开源工具 2 个，人工智能与行业资讯 148 条。",
+      "overview": "本周共收录 248 条资料。其中企业、融资与专利动态 13 条，临床试验 4 项，论文与专题 78 篇，开源工具 2 个，人工智能与行业资讯 151 条。",
       "highlights": [
         {
           "id": "item_fabd31a743e7",
@@ -488,16 +520,16 @@
       "week": "2026-W48",
       "span": "11-23 ~ 11-29",
       "counts": {
-        "total": 22,
+        "total": 23,
         "company": 4,
         "funding": 1,
         "patent": 0,
         "clinical": 0,
         "paper": 9,
         "tool": 1,
-        "ai": 8
+        "ai": 9
       },
-      "overview": "本周共收录 22 条资料。其中企业、融资与专利动态 4 条，临床试验 0 项，论文与专题 9 篇，开源工具 1 个，人工智能与行业资讯 8 条。",
+      "overview": "本周共收录 23 条资料。其中企业、融资与专利动态 4 条，临床试验 0 项，论文与专题 9 篇，开源工具 1 个，人工智能与行业资讯 9 条。",
       "highlights": [
         {
           "id": "item_1cce05b20df9",
@@ -797,6 +829,11 @@
       "count": 8
     },
     {
+      "source": "ClinicalTrials.gov 临床试验",
+      "status": "ok",
+      "count": 8
+    },
+    {
       "source": "顶刊追踪: Lab on a Chip (RSC 顶刊)",
       "status": "ok",
       "count": 6
@@ -805,6 +842,31 @@
       "source": "顶刊追踪: Microsystems & Nanoengineering (Nature)",
       "status": "ok",
       "count": 6
+    },
+    {
+      "source": "GitHub 开源: 微流控仿真与芯片开源工具",
+      "status": "ok",
+      "count": 5
+    },
+    {
+      "source": "GitHub 开源: PINN 与流体 AI 开源框架",
+      "status": "ok",
+      "count": 5
+    },
+    {
+      "source": "GitHub 开源: 自驱动实验室与自动化移液",
+      "status": "ok",
+      "count": 4
+    },
+    {
+      "source": "GitHub 开源: SEM 与显微微球自动粒径统计工具",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "source": "GitHub 开源: SEM 粒径分布与微球图像分析开源库",
+      "status": "ok",
+      "count": 5
     },
     {
       "source": "RSS: 微流控行业与公司报道（中文）",
@@ -852,14 +914,14 @@
       "count": 0
     },
     {
+      "source": "RSS: Micromachines（开放获取微流控期刊）",
+      "status": "ok",
+      "count": 6
+    },
+    {
       "source": "RSS: AI 制药与自动化实验公司动态",
       "status": "ok",
       "count": 0
-    },
-    {
-      "source": "RSS: Nature 综合科研动态",
-      "status": "ok",
-      "count": 6
     },
     {
       "source": "RSS: arXiv Fluid Dynamics",
@@ -877,9 +939,19 @@
       "count": 6
     },
     {
+      "source": "RSS: Nature 综合科研动态",
+      "status": "ok",
+      "count": 6
+    },
+    {
       "source": "RSS: 全球微流控产业报道（国际）",
       "status": "ok",
       "count": 5
+    },
+    {
+      "source": "RSS: 量子位 QbitAI",
+      "status": "ok",
+      "count": 8
     },
     {
       "source": "RSS: 储能消防与全氟己酮招采动态（中文）",
@@ -890,46 +962,6 @@
       "source": "RSS: MOF与微球设备招采动态（中文）",
       "status": "ok",
       "count": 0
-    },
-    {
-      "source": "RSS: 量子位 QbitAI",
-      "status": "ok",
-      "count": 8
-    },
-    {
-      "source": "RSS: Micromachines（开放获取微流控期刊）",
-      "status": "ok",
-      "count": 6
-    },
-    {
-      "source": "ClinicalTrials.gov 临床试验",
-      "status": "ok",
-      "count": 8
-    },
-    {
-      "source": "GitHub 开源: 微流控仿真与芯片开源工具",
-      "status": "ok",
-      "count": 5
-    },
-    {
-      "source": "GitHub 开源: PINN 与流体 AI 开源框架",
-      "status": "ok",
-      "count": 5
-    },
-    {
-      "source": "GitHub 开源: 自驱动实验室与自动化移液",
-      "status": "ok",
-      "count": 4
-    },
-    {
-      "source": "GitHub 开源: SEM 与显微微球自动粒径统计工具",
-      "status": "ok",
-      "count": 1
-    },
-    {
-      "source": "GitHub 开源: SEM 粒径分布与微球图像分析开源库",
-      "status": "ok",
-      "count": 5
     },
     {
       "source": "学者追踪: 褚良银教授团队（四川大学）",
@@ -1066,12 +1098,12 @@
       "count": 0,
       "failed": 2,
       "status": "warn",
-      "error": "连续 2 次无有效响应，本轮已熔断（可能为海外IP限制、限流或网络异常）"
+      "error": "连续 2 次无有效响应，本轮已熔断，请检查海外IP访问限制或网络状态（政采网站提示访问频繁）"
     },
     {
       "source": "项目追踪 · 政采云采购意向公示",
       "url": "https://zfcg.czt.zj.gov.cn",
-      "scanned": 30,
+      "scanned": 32,
       "count": 0,
       "failed": 0,
       "status": "ok"
@@ -1096,6 +1128,41 @@
       "status": "ok",
       "count": 0,
       "scanned": 15
+    },
+    {
+      "source": "项目追踪 · 华北电力大学 · 货物采购",
+      "url": "https://zcc.ncepu.edu.cn/hwcggg/index.htm",
+      "status": "ok",
+      "count": 0,
+      "scanned": 20
+    },
+    {
+      "source": "项目追踪 · 太原理工大学 · 校内采购",
+      "url": "https://cgzb.tyut.edu.cn/xxgk/xjtycg/cggg.htm",
+      "status": "ok",
+      "count": 0,
+      "scanned": 15
+    },
+    {
+      "source": "项目追踪 · 太原理工大学 · 政府采购",
+      "url": "https://cgzb.tyut.edu.cn/xxgk/zfcg/cggg.htm",
+      "status": "ok",
+      "count": 0,
+      "scanned": 15
+    },
+    {
+      "source": "项目追踪 · 上海电机学院 · 设备采购",
+      "url": "https://zbb.sdju.edu.cn/sbl/list.htm",
+      "status": "ok",
+      "count": 1,
+      "scanned": 14
+    },
+    {
+      "source": "项目追踪 · 上海电机学院 · 设备结果",
+      "url": "https://zbb.sdju.edu.cn/sbl_4617/list.htm",
+      "status": "ok",
+      "count": 1,
+      "scanned": 14
     },
     {
       "source": "项目追踪 · 华北电力大学 · 中标结果",
@@ -1158,14 +1225,14 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E8%83%B6%E5%9B%8A+%E5%BA%94%E7%94%A8&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 2,
-      "scanned": 64
+      "scanned": 65
     },
     {
       "source": "项目追踪 · 产业应用 · 二氧化硅微球",
       "url": "https://news.google.com/rss/search?q=%E4%BA%8C%E6%B0%A7%E5%8C%96%E7%A1%85%E5%BE%AE%E7%90%83&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 40
+      "scanned": 36
     },
     {
       "source": "项目追踪 · 产业应用 · 导电微球",
@@ -1186,7 +1253,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%90%84%E5%90%91%E5%BC%82%E6%80%A7%E5%AF%BC%E7%94%B5%E8%86%9C+%E5%9B%BD%E4%BA%A7%E5%8C%96&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 4
+      "scanned": 3
     },
     {
       "source": "项目追踪 · 产业应用 · 间隔物微球",
@@ -1200,7 +1267,7 @@
       "url": "https://news.google.com/rss/search?q=%E9%87%91%E5%B1%9E%E6%9C%89%E6%9C%BA%E6%A1%86%E6%9E%B6+%E4%BA%A7%E4%B8%9A%E5%8C%96&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 1,
-      "scanned": 53
+      "scanned": 56
     },
     {
       "source": "项目追踪 · 产业应用 · 微反应器 产业化",
@@ -1213,8 +1280,8 @@
       "source": "项目追踪 · 产业应用 · 全氟己酮 微胶囊",
       "url": "https://news.google.com/rss/search?q=%E5%85%A8%E6%B0%9F%E5%B7%B1%E9%85%AE+%E5%BE%AE%E8%83%B6%E5%9B%8A&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
-      "count": 1,
-      "scanned": 6
+      "count": 0,
+      "scanned": 5
     },
     {
       "source": "项目追踪 · 产业应用 · 相变微胶囊 热管理",
@@ -1249,7 +1316,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%82%A8%E8%83%BD+%E6%B6%88%E9%98%B2+%E6%8B%9B%E6%A0%87&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 46
+      "scanned": 48
     },
     {
       "source": "项目追踪 · 采购招标 · 碳捕集 吸附 招标",
@@ -1277,14 +1344,14 @@
       "url": "https://news.google.com/rss/search?q=%E5%82%A8%E8%83%BD+%E7%81%AD%E7%81%AB%E5%BE%AE%E8%83%B6%E5%9B%8A&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 8
+      "scanned": 7
     },
     {
       "source": "项目追踪 · 产业应用 · 球形硅微粉 低阿尔法",
       "url": "https://news.google.com/rss/search?q=%E7%90%83%E5%BD%A2%E7%A1%85%E5%BE%AE%E7%B2%89+%E4%BD%8E%E9%98%BF%E5%B0%94%E6%B3%95&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 8
+      "scanned": 7
     },
     {
       "source": "项目追踪 · 专利 · 全氟己酮 微胶囊 专利",
@@ -1298,7 +1365,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E6%B5%81%E6%8E%A7+%E8%9E%8D%E8%B5%84&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 2,
-      "scanned": 73
+      "scanned": 68
     },
     {
       "source": "项目追踪 · 融资 · 单分散微球 融资",
@@ -1319,7 +1386,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E5%8F%8D%E5%BA%94%E5%99%A8+%E8%9E%8D%E8%B5%84&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 13
+      "scanned": 14
     },
     {
       "source": "项目追踪 · 专利 · 微流控芯片 专利",
@@ -1340,14 +1407,14 @@
       "url": "https://news.google.com/rss/search?q=%E4%BA%8C%E6%B0%A7%E5%8C%96%E7%A1%85%E5%BE%AE%E7%90%83+%E4%B8%93%E5%88%A9&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 11
+      "scanned": 12
     },
     {
       "source": "项目追踪 · 专利 · 微胶囊 专利",
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E8%83%B6%E5%9B%8A+%E4%B8%93%E5%88%A9&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 37
+      "scanned": 38
     },
     {
       "source": "会议 · ESIE 储能国际峰会暨展览会",
@@ -1390,69 +1457,14 @@
       "count": 0,
       "status": "ok",
       "scanned": 1
-    },
-    {
-      "source": "项目追踪 · 中国政府采购网检索（设备专项补抓）",
-      "url": "https://www.ccgp.gov.cn/",
-      "scanned": 4,
-      "count": 4,
-      "failed": 0,
-      "status": "ok"
-    },
-    {
-      "source": "项目追踪 · 华北电力大学 · 货物采购",
-      "url": "https://zcc.ncepu.edu.cn/hwcggg/index.htm",
-      "status": "ok",
-      "count": 0,
-      "scanned": 20
-    },
-    {
-      "source": "项目追踪 · 太原理工大学 · 校内采购",
-      "url": "https://cgzb.tyut.edu.cn/xxgk/xjtycg/cggg.htm",
-      "status": "ok",
-      "count": 0,
-      "scanned": 15
-    },
-    {
-      "source": "项目追踪 · 太原理工大学 · 政府采购",
-      "url": "https://cgzb.tyut.edu.cn/xxgk/zfcg/cggg.htm",
-      "status": "ok",
-      "count": 0,
-      "scanned": 15
-    },
-    {
-      "source": "项目追踪 · 上海电机学院 · 设备采购",
-      "url": "https://zbb.sdju.edu.cn/sbl/list.htm",
-      "status": "ok",
-      "count": 1,
-      "scanned": 14
-    },
-    {
-      "source": "项目追踪 · 上海电机学院 · 设备结果",
-      "url": "https://zbb.sdju.edu.cn/sbl_4617/list.htm",
-      "status": "ok",
-      "count": 1,
-      "scanned": 14
-    },
-    {
-      "source": "项目追踪 · 中国政府采购网定向补抓",
-      "url": "https://www.ccgp.gov.cn/",
-      "status": "ok",
-      "count": 8,
-      "scanned": 34,
-      "failed": 0,
-      "added": 2,
-      "updated": 6,
-      "retried": 1,
-      "recovered": 1
     }
   ],
   "rate_limits": {
     "news.google.com": {
-      "requests": 34,
-      "http_429": 4,
-      "retries": 4,
-      "recovered": 4,
+      "requests": 36,
+      "http_429": 6,
+      "retries": 6,
+      "recovered": 5,
       "skipped": 0,
       "stopped": ""
     }
