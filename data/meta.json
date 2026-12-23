@@ -1,16 +1,16 @@
 {
-  "last_fetch": "2026-12-22T15:03:28",
-  "project_fetch": "2026-12-23T10:20:01+08:00",
-  "total_items": 1010,
-  "new_items": 12,
+  "last_fetch": "2026-12-23T10:56:30",
+  "project_fetch": "2026-12-23T10:56:30+08:00",
+  "total_items": 1043,
+  "new_items": 33,
   "ai_summarized": 0,
-  "zh_translated": 12,
+  "zh_translated": 33,
   "ai_errors": [],
   "llm_ready": false,
   "briefing": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "headline": "四个研发方向，哪些问题值得跟进？",
-    "lead": "资料更新至 2026-12-22。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。",
+    "lead": "资料更新至 2026-12-23。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。",
     "sections": [
       {
         "key": "cap",
@@ -119,12 +119,12 @@
     ],
     "mode": "structured_synthesis",
     "model": "本地资料整理",
-    "generated_at": "2026-12-22T15:03:28"
+    "generated_at": "2026-12-23T10:56:29"
   },
   "daily_summary": [
     {
       "title": "四个研发方向，哪些问题值得跟进？",
-      "text": "资料更新至 2026-12-22。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。"
+      "text": "资料更新至 2026-12-23。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。"
     },
     {
       "title": "受热后何时释放灭火剂？",
@@ -146,18 +146,18 @@
   "weekly_archive": [
     {
       "week": "2026-W52",
-      "span": "12-21 ~ 12-22",
+      "span": "12-21 ~ 12-23",
       "counts": {
-        "total": 36,
+        "total": 61,
         "company": 2,
         "funding": 0,
         "patent": 0,
         "clinical": 3,
-        "paper": 6,
+        "paper": 13,
         "tool": 0,
-        "ai": 25
+        "ai": 43
       },
-      "overview": "本周共收录 36 条资料。其中企业、融资与专利动态 2 条，临床试验 3 项，论文与专题 6 篇，开源工具 0 个，人工智能与行业资讯 25 条。",
+      "overview": "本周共收录 61 条资料。其中企业、融资与专利动态 2 条，临床试验 3 项，论文与专题 13 篇，开源工具 0 个，人工智能与行业资讯 43 条。",
       "highlights": [
         {
           "id": "item_640309992f5f",
@@ -192,6 +192,14 @@
           "summary": "STX-1150 是一种研究疗法，旨在通过沉默肝脏中名为 PCSK9 的基因来降低 LDL-C。"
         },
         {
+          "id": "item_71eae7a142c3",
+          "col": "paper",
+          "date": "2026-12-22",
+          "src": "Micromachines",
+          "title": "双 T 形连接微通道中的交替剪切动力学和高通量液滴生成机制",
+          "summary": "为了解决高通量微流控微球制造的流体动力学设计，本工作通过数值模拟和实验研究了双 T 形连接微通道中的交替剪切动力学和高通量液滴生成机制。"
+        },
+        {
           "id": "item_9ae13d9a6043",
           "col": "paper",
           "date": "2026-12-21",
@@ -200,28 +208,20 @@
           "summary": "在这里，我们在视网膜细胞系、人视网膜类器官和牛视网膜外植体中筛选了十种 mRNA-LNP，它们由五种可电离脂质组成，每种脂质与辅助脂质 DSPC 或 DOPE 配对，并在视网膜下注射后将每种模型与小鼠视网膜进行比较。"
         },
         {
-          "id": "item_befcb87764bc",
-          "col": "paper",
-          "date": "2026-12-21",
-          "src": "arXiv Fluid Dynamics",
-          "title": "垂直振动板上屈服应力材料的塌落",
-          "summary": "对这种流动的动力学特征以及液滴加速向下时形成的自由表面波进行了数值研究。"
+          "id": "item_e161351a57f5",
+          "col": "ai",
+          "date": "2026-12-23",
+          "src": "量子位 QbitAI",
+          "title": "奇点已至！刚刚，Claude Code之父发表长文：人类只剩想象力",
+          "summary": "刚刚，Claude Code团队负责人Boris Cherny，在其最新发布的博客文章中，抛出了这样一个极具现实冲击力的切面。"
         },
         {
-          "id": "item_a90f66928831",
+          "id": "item_93c4d2c5cd69",
           "col": "ai",
           "date": "2026-12-22",
-          "src": "量子位 QbitAI",
-          "title": "报告：万亿市场实际收入38亿，具身智能的泡沫挤到哪一步了？",
-          "summary": "现场，北京第四波科技智库与中关村天成创新研究中心联合发布《中国具身智能商业化报告（2026）》。"
-        },
-        {
-          "id": "item_d423e6667577",
-          "col": "ai",
-          "date": "2026-12-22",
-          "src": "量子位 QbitAI",
-          "title": "魏牌混合固液超充电池上车，26.98万元起！自燃报废赔新车",
-          "summary": "龙鳞甲电池引入了固态电解质，采用固态电解质隔膜转印技术，在极片表面形成均匀的固态防护层，以提高电芯本征安全性。"
+          "src": "arXiv AI for Science",
+          "title": "DeskEval-Slides：面向生产的 AI 演示生成的细粒度基准",
+          "summary": "演示文稿的生成体现了这一挑战，但对其评估仍然很困难。"
         }
       ]
     },
@@ -229,16 +229,16 @@
       "week": "2026-W51",
       "span": "12-14 ~ 12-20",
       "counts": {
-        "total": 257,
+        "total": 265,
         "company": 26,
         "funding": 1,
         "patent": 0,
         "clinical": 8,
-        "paper": 75,
+        "paper": 77,
         "tool": 0,
-        "ai": 148
+        "ai": 154
       },
-      "overview": "本周共收录 257 条资料。其中企业、融资与专利动态 26 条，临床试验 8 项，论文与专题 75 篇，开源工具 0 个，人工智能与行业资讯 148 条。",
+      "overview": "本周共收录 265 条资料。其中企业、融资与专利动态 26 条，临床试验 8 项，论文与专题 77 篇，开源工具 0 个，人工智能与行业资讯 154 条。",
       "highlights": [
         {
           "id": "item_a1a39f7bccbf",
@@ -839,6 +839,36 @@
       "count": 6
     },
     {
+      "source": "ClinicalTrials.gov 临床试验",
+      "status": "ok",
+      "count": 8
+    },
+    {
+      "source": "GitHub 开源: 微流控仿真与芯片开源工具",
+      "status": "ok",
+      "count": 5
+    },
+    {
+      "source": "GitHub 开源: PINN 与流体 AI 开源框架",
+      "status": "ok",
+      "count": 5
+    },
+    {
+      "source": "GitHub 开源: 自驱动实验室与自动化移液",
+      "status": "ok",
+      "count": 4
+    },
+    {
+      "source": "GitHub 开源: SEM 与显微微球自动粒径统计工具",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "source": "GitHub 开源: SEM 粒径分布与微球图像分析开源库",
+      "status": "ok",
+      "count": 5
+    },
+    {
       "source": "RSS: 微流控行业与公司报道（中文）",
       "status": "ok",
       "count": 0
@@ -865,20 +895,18 @@
     },
     {
       "source": "RSS: 器官芯片与 FDA/NMPA 监管动态",
-      "count": 0,
-      "status": "error",
-      "error": "检索响应解析失败"
-    },
-    {
-      "source": "RSS: 微流控与微球投融资动态",
-      "count": 0,
-      "status": "error",
-      "error": "检索响应解析失败"
+      "status": "ok",
+      "count": 0
     },
     {
       "source": "RSS: Fluigent 官方动态与产品",
       "status": "ok",
       "count": 6
+    },
+    {
+      "source": "RSS: 微流控与微球投融资动态",
+      "status": "ok",
+      "count": 0
     },
     {
       "source": "RSS: 微流控芯片与工艺专利动态",
@@ -891,24 +919,24 @@
       "count": 6
     },
     {
-      "source": "RSS: AI 制药与自动化实验公司动态",
-      "status": "ok",
-      "count": 0
-    },
-    {
       "source": "RSS: bioRxiv Bioengineering（免费预印本）",
       "status": "ok",
       "count": 6
     },
     {
-      "source": "RSS: arXiv Fluid Dynamics",
+      "source": "RSS: AI 制药与自动化实验公司动态",
       "status": "ok",
       "count": 0
     },
     {
+      "source": "RSS: arXiv Fluid Dynamics",
+      "status": "ok",
+      "count": 6
+    },
+    {
       "source": "RSS: arXiv AI for Science",
       "status": "ok",
-      "count": 0
+      "count": 6
     },
     {
       "source": "RSS: Nature 综合科研动态",
@@ -1056,36 +1084,6 @@
       "count": 6
     },
     {
-      "source": "ClinicalTrials.gov 临床试验",
-      "status": "ok",
-      "count": 8
-    },
-    {
-      "source": "GitHub 开源: 微流控仿真与芯片开源工具",
-      "status": "ok",
-      "count": 5
-    },
-    {
-      "source": "GitHub 开源: PINN 与流体 AI 开源框架",
-      "status": "ok",
-      "count": 5
-    },
-    {
-      "source": "GitHub 开源: 自驱动实验室与自动化移液",
-      "status": "ok",
-      "count": 4
-    },
-    {
-      "source": "GitHub 开源: SEM 与显微微球自动粒径统计工具",
-      "status": "ok",
-      "count": 1
-    },
-    {
-      "source": "GitHub 开源: SEM 粒径分布与微球图像分析开源库",
-      "status": "ok",
-      "count": 5
-    },
-    {
       "source": "项目追踪 · 国能 e 招",
       "url": "https://www.chnenergybidding.com.cn/bidweb/001/001002/moreinfo.html",
       "scanned": 165,
@@ -1227,14 +1225,14 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E8%83%B6%E5%9B%8A+%E5%BA%94%E7%94%A8&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 2,
-      "scanned": 64
+      "scanned": 65
     },
     {
       "source": "项目追踪 · 产业应用 · 二氧化硅微球",
       "url": "https://news.google.com/rss/search?q=%E4%BA%8C%E6%B0%A7%E5%8C%96%E7%A1%85%E5%BE%AE%E7%90%83&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 35
+      "scanned": 36
     },
     {
       "source": "项目追踪 · 产业应用 · 导电微球",
@@ -1248,7 +1246,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E7%90%83+%E9%87%8F%E4%BA%A7&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 1,
-      "scanned": 64
+      "scanned": 69
     },
     {
       "source": "项目追踪 · 产业应用 · 各向异性导电膜 国产化",
@@ -1269,7 +1267,7 @@
       "url": "https://news.google.com/rss/search?q=%E9%87%91%E5%B1%9E%E6%9C%89%E6%9C%BA%E6%A1%86%E6%9E%B6+%E4%BA%A7%E4%B8%9A%E5%8C%96&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 1,
-      "scanned": 55
+      "scanned": 54
     },
     {
       "source": "项目追踪 · 产业应用 · 微反应器 产业化",
@@ -1290,14 +1288,14 @@
       "url": "https://news.google.com/rss/search?q=%E7%9B%B8%E5%8F%98%E5%BE%AE%E8%83%B6%E5%9B%8A+%E7%83%AD%E7%AE%A1%E7%90%86&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 16
+      "scanned": 15
     },
     {
       "source": "项目追踪 · 产业应用 · 单分散二氧化硅 电子封装",
       "url": "https://news.google.com/rss/search?q=%E5%8D%95%E5%88%86%E6%95%A3%E4%BA%8C%E6%B0%A7%E5%8C%96%E7%A1%85+%E7%94%B5%E5%AD%90%E5%B0%81%E8%A3%85&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 5
+      "scanned": 4
     },
     {
       "source": "项目追踪 · 采购招标 · 灭火微囊 储能",
@@ -1311,21 +1309,21 @@
       "url": "https://news.google.com/rss/search?q=%E5%85%A8%E6%B0%9F%E5%B7%B1%E9%85%AE+%E6%8B%9B%E6%A0%87&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 17
+      "scanned": 18
     },
     {
       "source": "项目追踪 · 采购招标 · 储能 消防 招标",
       "url": "https://news.google.com/rss/search?q=%E5%82%A8%E8%83%BD+%E6%B6%88%E9%98%B2+%E6%8B%9B%E6%A0%87&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 44
+      "scanned": 42
     },
     {
       "source": "项目追踪 · 采购招标 · 碳捕集 吸附 招标",
       "url": "https://news.google.com/rss/search?q=%E7%A2%B3%E6%8D%95%E9%9B%86+%E5%90%B8%E9%99%84+%E6%8B%9B%E6%A0%87&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 2
+      "scanned": 1
     },
     {
       "source": "项目追踪 · 采购招标 · 微流控 采购意向",
@@ -1381,21 +1379,21 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E8%83%B6%E5%9B%8A+%E8%9E%8D%E8%B5%84&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 14
+      "scanned": 13
     },
     {
       "source": "项目追踪 · 融资 · 微反应器 融资",
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E5%8F%8D%E5%BA%94%E5%99%A8+%E8%9E%8D%E8%B5%84&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 13
+      "scanned": 15
     },
     {
       "source": "项目追踪 · 专利 · 微流控芯片 专利",
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E6%B5%81%E6%8E%A7%E8%8A%AF%E7%89%87+%E4%B8%93%E5%88%A9&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 52
+      "scanned": 51
     },
     {
       "source": "项目追踪 · 专利 · 导电微球 专利",
@@ -1409,14 +1407,14 @@
       "url": "https://news.google.com/rss/search?q=%E4%BA%8C%E6%B0%A7%E5%8C%96%E7%A1%85%E5%BE%AE%E7%90%83+%E4%B8%93%E5%88%A9&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 12
+      "scanned": 13
     },
     {
       "source": "项目追踪 · 专利 · 微胶囊 专利",
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E8%83%B6%E5%9B%8A+%E4%B8%93%E5%88%A9&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 38
+      "scanned": 36
     },
     {
       "source": "会议 · ESIE 储能国际峰会暨展览会",
@@ -1459,27 +1457,14 @@
       "count": 0,
       "status": "ok",
       "scanned": 1
-    },
-    {
-      "source": "项目追踪 · 中国政府采购网定向补抓",
-      "url": "https://www.ccgp.gov.cn/",
-      "status": "warn",
-      "count": 6,
-      "scanned": 31,
-      "failed": 1,
-      "added": 0,
-      "updated": 6,
-      "retried": 1,
-      "recovered": 1,
-      "error": "部分查询或公告未通过核验，保留原有公告"
     }
   ],
   "rate_limits": {
     "news.google.com": {
-      "requests": 33,
-      "http_429": 3,
-      "retries": 3,
-      "recovered": 2,
+      "requests": 31,
+      "http_429": 1,
+      "retries": 1,
+      "recovered": 1,
       "skipped": 0,
       "stopped": ""
     }
