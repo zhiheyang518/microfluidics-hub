@@ -1,16 +1,16 @@
 {
-  "last_fetch": "2026-12-24T10:58:51",
-  "project_fetch": "2026-12-24T10:58:51+08:00",
-  "total_items": 1092,
-  "new_items": 22,
+  "last_fetch": "2026-12-24T14:44:19",
+  "project_fetch": "2026-12-24T14:44:19+08:00",
+  "total_items": 1117,
+  "new_items": 25,
   "ai_summarized": 0,
-  "zh_translated": 22,
+  "zh_translated": 25,
   "ai_errors": [],
   "llm_ready": false,
   "briefing": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "headline": "四个研发方向，哪些问题值得跟进？",
-    "lead": "资料更新至 2026-12-23。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。",
+    "lead": "资料更新至 2026-12-24。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。",
     "sections": [
       {
         "key": "cap",
@@ -119,12 +119,12 @@
     ],
     "mode": "structured_synthesis",
     "model": "本地资料整理",
-    "generated_at": "2026-12-24T10:58:50"
+    "generated_at": "2026-12-24T14:44:19"
   },
   "daily_summary": [
     {
       "title": "四个研发方向，哪些问题值得跟进？",
-      "text": "资料更新至 2026-12-23。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。"
+      "text": "资料更新至 2026-12-24。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。"
     },
     {
       "title": "受热后何时释放灭火剂？",
@@ -146,18 +146,18 @@
   "weekly_archive": [
     {
       "week": "2026-W52",
-      "span": "12-21 ~ 12-23",
+      "span": "12-21 ~ 12-24",
       "counts": {
-        "total": 101,
-        "company": 5,
+        "total": 123,
+        "company": 6,
         "funding": 0,
         "patent": 0,
         "clinical": 3,
-        "paper": 26,
+        "paper": 33,
         "tool": 0,
-        "ai": 67
+        "ai": 81
       },
-      "overview": "本周共收录 101 条资料。其中企业、融资与专利动态 5 条，临床试验 3 项，论文与专题 26 篇，开源工具 0 个，人工智能与行业资讯 67 条。",
+      "overview": "本周共收录 123 条资料。其中企业、融资与专利动态 6 条，临床试验 3 项，论文与专题 33 篇，开源工具 0 个，人工智能与行业资讯 81 条。",
       "highlights": [
         {
           "id": "item_640309992f5f",
@@ -168,12 +168,12 @@
           "summary": "采购单位：山西省疾病预防控制中心。中标 93.96 万元。供应商：北京宇昊鸿阳科技有限公司。"
         },
         {
-          "id": "item_67f2cd4c43a5",
+          "id": "item_10abf80e84cd",
           "col": "company",
-          "date": "2026-12-21",
+          "date": "2026-12-23",
           "src": "BIOENGINEER",
-          "title": "微流控和人工智能可以提高抗菌肽的筛选能力",
-          "summary": "对抗菌肽高通量筛选方法的综述认为，将实验平台（特别是微流体）与机器学习方法相结合可以改善候选分子的发现和优化。"
+          "title": "微流控疫苗模型显示出前景，但验证差距仍然存在",
+          "summary": "一项综述发现，微流体可以改善实验室规模的 mRNA-LNP 筛查，而呼吸道类器官和芯片模型仍需要针对疫苗保护结果进行验证。"
         },
         {
           "id": "item_464ba721544d",
@@ -216,12 +216,12 @@
           "summary": "12月23日消息，西湖大学刘晓东团队基于与阿里达摩院共同开发的虚拟干细胞AI模型，研制出帕金森病干细胞新药，获得美国食品药品监督管理局（FDA）的新药临床试验许可（IND）。"
         },
         {
-          "id": "item_a38e07524000",
+          "id": "item_f2b65fbecfc2",
           "col": "ai",
-          "date": "2026-12-23",
-          "src": "量子位 QbitAI",
-          "title": "物原科技发布 TensorAxiom，推动工业仿真迈入通用物理基础模型时代",
-          "summary": "从八类基本物理机制出发，TensorAxiom 探索物理 AI 全新的 Scaling 方向，在 12 个领域的 30 项仿真任务中达到工业级精度，实现约千倍仿真加速，并与 GPT Astra 协同完成工程设计闭环优化。"
+          "date": "2026-12-24",
+          "src": "arXiv AI for Science",
+          "title": "多个智能体比一个更聪明吗？理论物理和数学中多智能体系统的基准测试",
+          "summary": "多智能体系统 (MAS) 将大语言模型 (LLM) 智能体结合起来，扮演求解者和批评者等角色，是提高 LLM 科学研究能力的一种流行方法，但它们是否优于单一推理模型以及代价是什么，仍然是一个悬而未决的问题。"
         }
       ]
     },
@@ -229,8 +229,8 @@
       "week": "2026-W51",
       "span": "12-14 ~ 12-20",
       "counts": {
-        "total": 271,
-        "company": 26,
+        "total": 272,
+        "company": 27,
         "funding": 1,
         "patent": 0,
         "clinical": 8,
@@ -238,7 +238,7 @@
         "tool": 0,
         "ai": 160
       },
-      "overview": "本周共收录 271 条资料。其中企业、融资与专利动态 26 条，临床试验 8 项，论文与专题 77 篇，开源工具 0 个，人工智能与行业资讯 160 条。",
+      "overview": "本周共收录 272 条资料。其中企业、融资与专利动态 27 条，临床试验 8 项，论文与专题 77 篇，开源工具 0 个，人工智能与行业资讯 160 条。",
       "highlights": [
         {
           "id": "item_a1a39f7bccbf",
@@ -682,16 +682,16 @@
       "week": "2026-W46",
       "span": "11-09 ~ 11-15",
       "counts": {
-        "total": 11,
+        "total": 12,
         "company": 1,
         "funding": 0,
         "patent": 0,
         "clinical": 0,
-        "paper": 9,
+        "paper": 10,
         "tool": 0,
         "ai": 1
       },
-      "overview": "本周共收录 11 条资料。其中企业、融资与专利动态 1 条，临床试验 0 项，论文与专题 9 篇，开源工具 0 个，人工智能与行业资讯 1 条。",
+      "overview": "本周共收录 12 条资料。其中企业、融资与专利动态 1 条，临床试验 0 项，论文与专题 10 篇，开源工具 0 个，人工智能与行业资讯 1 条。",
       "highlights": [
         {
           "id": "item_4bbd69967959",
@@ -829,44 +829,63 @@
       "count": 8
     },
     {
-      "source": "ClinicalTrials.gov 临床试验",
-      "status": "ok",
-      "count": 8
-    },
-    {
       "source": "顶刊追踪: Lab on a Chip (RSC 顶刊)",
       "status": "ok",
       "count": 6
     },
     {
       "source": "顶刊追踪: Microsystems & Nanoengineering (Nature)",
-      "status": "ok",
-      "count": 6
+      "count": 0,
+      "status": "warn",
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
     },
     {
-      "source": "GitHub 开源: 微流控仿真与芯片开源工具",
-      "status": "ok",
-      "count": 5
+      "source": "学者追踪: 褚良银教授团队（四川大学）",
+      "count": 0,
+      "status": "warn",
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
     },
     {
-      "source": "GitHub 开源: PINN 与流体 AI 开源框架",
-      "status": "ok",
-      "count": 5
+      "source": "学者追踪: 潘大伟博士/教授（四川大学）",
+      "count": 0,
+      "status": "warn",
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
     },
     {
-      "source": "GitHub 开源: 自驱动实验室与自动化移液",
-      "status": "ok",
-      "count": 4
+      "source": "学者追踪: 谢锐教授（四川大学褚良银团队）",
+      "count": 0,
+      "status": "warn",
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
     },
     {
-      "source": "GitHub 开源: SEM 与显微微球自动粒径统计工具",
-      "status": "ok",
-      "count": 1
+      "source": "学者追踪: 骆广生教授团队（清华大学）",
+      "count": 0,
+      "status": "warn",
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
     },
     {
-      "source": "GitHub 开源: SEM 粒径分布与微球图像分析开源库",
-      "status": "ok",
-      "count": 5
+      "source": "学者追踪: 王凯教授/博士（清华大学微化工AI）",
+      "count": 0,
+      "status": "warn",
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+    },
+    {
+      "source": "学者追踪: 徐建鸿教授（清华大学液滴微流控）",
+      "count": 0,
+      "status": "warn",
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+    },
+    {
+      "source": "学者追踪: David A. Weitz 教授（哈佛液滴微流控）",
+      "count": 0,
+      "status": "warn",
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+    },
+    {
+      "source": "学者追踪: Andrew J. deMello 教授（ETH 微流控AI）",
+      "count": 0,
+      "status": "warn",
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
     },
     {
       "source": "RSS: 微流控行业与公司报道（中文）",
@@ -896,12 +915,13 @@
     {
       "source": "RSS: 器官芯片与 FDA/NMPA 监管动态",
       "status": "ok",
-      "count": 1
+      "count": 0
     },
     {
       "source": "RSS: 微流控与微球投融资动态",
-      "status": "ok",
-      "count": 0
+      "count": 0,
+      "status": "error",
+      "error": "检索响应解析失败"
     },
     {
       "source": "RSS: Fluigent 官方动态与产品",
@@ -910,18 +930,20 @@
     },
     {
       "source": "RSS: 微流控芯片与工艺专利动态",
-      "status": "ok",
-      "count": 0
-    },
-    {
-      "source": "RSS: AI 制药与自动化实验公司动态",
-      "status": "ok",
-      "count": 0
+      "count": 0,
+      "status": "error",
+      "error": "检索响应解析失败"
     },
     {
       "source": "RSS: Micromachines（开放获取微流控期刊）",
       "status": "ok",
       "count": 6
+    },
+    {
+      "source": "RSS: bioRxiv Bioengineering（免费预印本）",
+      "count": 0,
+      "status": "error",
+      "error": "HTTP 500"
     },
     {
       "source": "RSS: arXiv Fluid Dynamics",
@@ -939,17 +961,7 @@
       "count": 6
     },
     {
-      "source": "RSS: 全球微流控产业报道（国际）",
-      "status": "ok",
-      "count": 5
-    },
-    {
       "source": "RSS: 储能消防与全氟己酮招采动态（中文）",
-      "status": "ok",
-      "count": 0
-    },
-    {
-      "source": "RSS: MOF与微球设备招采动态（中文）",
       "status": "ok",
       "count": 0
     },
@@ -959,49 +971,49 @@
       "count": 8
     },
     {
-      "source": "RSS: bioRxiv Bioengineering（免费预印本）",
+      "source": "RSS: MOF与微球设备招采动态（中文）",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "source": "RSS: AI 制药与自动化实验公司动态",
       "status": "ok",
       "count": 6
     },
     {
-      "source": "学者追踪: 褚良银教授团队（四川大学）",
-      "status": "ok",
-      "count": 12
-    },
-    {
-      "source": "学者追踪: 潘大伟博士/教授（四川大学）",
-      "status": "ok",
-      "count": 10
-    },
-    {
-      "source": "学者追踪: 谢锐教授（四川大学褚良银团队）",
+      "source": "RSS: 全球微流控产业报道（国际）",
       "status": "ok",
       "count": 8
     },
     {
-      "source": "学者追踪: 骆广生教授团队（清华大学）",
+      "source": "ClinicalTrials.gov 临床试验",
       "status": "ok",
-      "count": 12
+      "count": 8
     },
     {
-      "source": "学者追踪: 王凯教授/博士（清华大学微化工AI）",
+      "source": "GitHub 开源: 微流控仿真与芯片开源工具",
+      "status": "ok",
+      "count": 5
+    },
+    {
+      "source": "GitHub 开源: PINN 与流体 AI 开源框架",
+      "status": "ok",
+      "count": 5
+    },
+    {
+      "source": "GitHub 开源: 自驱动实验室与自动化移液",
+      "status": "ok",
+      "count": 4
+    },
+    {
+      "source": "GitHub 开源: SEM 与显微微球自动粒径统计工具",
       "status": "ok",
       "count": 1
     },
     {
-      "source": "学者追踪: 徐建鸿教授（清华大学液滴微流控）",
+      "source": "GitHub 开源: SEM 粒径分布与微球图像分析开源库",
       "status": "ok",
-      "count": 6
-    },
-    {
-      "source": "学者追踪: David A. Weitz 教授（哈佛液滴微流控）",
-      "status": "ok",
-      "count": 6
-    },
-    {
-      "source": "学者追踪: Andrew J. deMello 教授（ETH 微流控AI）",
-      "status": "ok",
-      "count": 6
+      "count": 5
     },
     {
       "source": "OpenAlex: 项目追踪 · 金属有机框架连续合成",
@@ -1010,78 +1022,153 @@
     },
     {
       "source": "OpenAlex: 项目追踪 · MOF-801/UiO-66/ZIF-8 微流控合成与时空产率",
+      "status": "warn",
+      "count": 0,
+      "error": "HTTP 429，服务端要求长时间等待，本站本轮已暂停"
+    },
+    {
+      "source": "Crossref: 项目追踪 · MOF-801/UiO-66/ZIF-8 微流控合成与时空产率",
       "status": "ok",
       "count": 1
     },
     {
       "source": "OpenAlex: 项目追踪 · 导电粒子与封装",
+      "status": "warn",
+      "count": 0,
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+    },
+    {
+      "source": "Crossref: 项目追踪 · 导电粒子与封装",
       "status": "ok",
       "count": 3
     },
     {
       "source": "OpenAlex: 项目追踪 · 双乳液微胶囊",
-      "status": "ok",
-      "count": 3
+      "status": "warn",
+      "count": 0,
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
     },
     {
-      "source": "OpenAlex: 项目追踪 · 二氧化硅微球",
-      "status": "ok",
-      "count": 3
-    },
-    {
-      "source": "OpenAlex: AI + 微流控核心研究",
-      "status": "ok",
-      "count": 10
-    },
-    {
-      "source": "OpenAlex: 微粒逆向设计与智能制备",
-      "status": "ok",
-      "count": 8
-    },
-    {
-      "source": "OpenAlex: 自驱动流体实验室 / LNP",
-      "status": "ok",
-      "count": 8
-    },
-    {
-      "source": "OpenAlex: 项目追踪 · 微球材料",
+      "source": "Crossref: 项目追踪 · 双乳液微胶囊",
       "status": "ok",
       "count": 2
     },
     {
+      "source": "OpenAlex: 项目追踪 · 二氧化硅微球",
+      "status": "warn",
+      "count": 0,
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+    },
+    {
+      "source": "Crossref: 项目追踪 · 二氧化硅微球",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "source": "OpenAlex: AI + 微流控核心研究",
+      "status": "warn",
+      "count": 0,
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+    },
+    {
+      "source": "OpenAlex: 微粒逆向设计与智能制备",
+      "status": "warn",
+      "count": 0,
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+    },
+    {
+      "source": "OpenAlex: 自驱动流体实验室 / LNP",
+      "status": "warn",
+      "count": 0,
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+    },
+    {
+      "source": "OpenAlex: 项目追踪 · 微球材料",
+      "status": "warn",
+      "count": 0,
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+    },
+    {
+      "source": "Crossref: 项目追踪 · 微球材料",
+      "status": "ok",
+      "count": 0
+    },
+    {
       "source": "OpenAlex: 项目追踪 · 工艺与设备",
+      "status": "warn",
+      "count": 0,
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+    },
+    {
+      "source": "Crossref: 项目追踪 · 工艺与设备",
       "status": "ok",
       "count": 4
     },
     {
       "source": "OpenAlex: 项目追踪 · 聚苯乙烯微球",
+      "status": "warn",
+      "count": 0,
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+    },
+    {
+      "source": "Crossref: 项目追踪 · 聚苯乙烯微球",
       "status": "ok",
       "count": 1
     },
     {
       "source": "OpenAlex: 项目追踪 · 灭火与相变微胶囊",
+      "status": "warn",
+      "count": 0,
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+    },
+    {
+      "source": "Crossref: 项目追踪 · 灭火与相变微胶囊",
       "status": "ok",
       "count": 5
     },
     {
       "source": "OpenAlex: 项目追踪 · 二氧化硅微球双路线",
+      "status": "warn",
+      "count": 0,
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+    },
+    {
+      "source": "Crossref: 项目追踪 · 二氧化硅微球双路线",
+      "status": "ok",
+      "count": 4
+    },
+    {
+      "source": "OpenAlex: 项目追踪 · 种子溶胀与微球力学",
+      "status": "warn",
+      "count": 0,
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+    },
+    {
+      "source": "Crossref: 项目追踪 · 种子溶胀与微球力学",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "source": "OpenAlex: 项目追踪 · 全氟己酮与储能灭火微胶囊",
+      "status": "warn",
+      "count": 0,
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+    },
+    {
+      "source": "Crossref: 项目追踪 · 全氟己酮与储能灭火微胶囊",
       "status": "ok",
       "count": 3
     },
     {
-      "source": "OpenAlex: 项目追踪 · 种子溶胀与微球力学",
-      "status": "ok",
-      "count": 0
-    },
-    {
-      "source": "OpenAlex: 项目追踪 · 全氟己酮与储能灭火微胶囊",
-      "status": "ok",
-      "count": 5
-    },
-    {
       "source": "OpenAlex: 项目追踪 · 大尺寸微流控硅球与电子封装球硅",
+      "status": "warn",
+      "count": 0,
+      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+    },
+    {
+      "source": "Crossref: 项目追踪 · 大尺寸微流控硅球与电子封装球硅",
       "status": "ok",
-      "count": 6
+      "count": 2
     },
     {
       "source": "项目追踪 · 国能 e 招",
@@ -1195,9 +1282,9 @@
     {
       "source": "项目追踪 · 化工仪器网",
       "url": "https://www.chem17.com/offer_tender/t0/list.html",
-      "status": "error",
+      "status": "ok",
       "count": 0,
-      "error": "请求失败，稍后再试"
+      "scanned": 25
     },
     {
       "source": "项目追踪 · 深圳先进院",
@@ -1225,7 +1312,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E8%83%B6%E5%9B%8A+%E5%BA%94%E7%94%A8&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 2,
-      "scanned": 64
+      "scanned": 63
     },
     {
       "source": "项目追踪 · 产业应用 · 二氧化硅微球",
@@ -1239,14 +1326,14 @@
       "url": "https://news.google.com/rss/search?q=%E5%AF%BC%E7%94%B5%E5%BE%AE%E7%90%83&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 3
+      "scanned": 4
     },
     {
       "source": "项目追踪 · 产业应用 · 微球 量产",
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E7%90%83+%E9%87%8F%E4%BA%A7&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 1,
-      "scanned": 65
+      "scanned": 62
     },
     {
       "source": "项目追踪 · 产业应用 · 各向异性导电膜 国产化",
@@ -1266,8 +1353,8 @@
       "source": "项目追踪 · 产业应用 · 金属有机框架 产业化",
       "url": "https://news.google.com/rss/search?q=%E9%87%91%E5%B1%9E%E6%9C%89%E6%9C%BA%E6%A1%86%E6%9E%B6+%E4%BA%A7%E4%B8%9A%E5%8C%96&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
-      "count": 0,
-      "scanned": 53
+      "count": 1,
+      "scanned": 52
     },
     {
       "source": "项目追踪 · 产业应用 · 微反应器 产业化",
@@ -1281,14 +1368,14 @@
       "url": "https://news.google.com/rss/search?q=%E5%85%A8%E6%B0%9F%E5%B7%B1%E9%85%AE+%E5%BE%AE%E8%83%B6%E5%9B%8A&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 6
+      "scanned": 5
     },
     {
       "source": "项目追踪 · 产业应用 · 相变微胶囊 热管理",
       "url": "https://news.google.com/rss/search?q=%E7%9B%B8%E5%8F%98%E5%BE%AE%E8%83%B6%E5%9B%8A+%E7%83%AD%E7%AE%A1%E7%90%86&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 15
+      "scanned": 17
     },
     {
       "source": "项目追踪 · 产业应用 · 单分散二氧化硅 电子封装",
@@ -1316,7 +1403,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%82%A8%E8%83%BD+%E6%B6%88%E9%98%B2+%E6%8B%9B%E6%A0%87&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 44
+      "scanned": 42
     },
     {
       "source": "项目追踪 · 采购招标 · 碳捕集 吸附 招标",
@@ -1379,7 +1466,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E8%83%B6%E5%9B%8A+%E8%9E%8D%E8%B5%84&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 14
+      "scanned": 15
     },
     {
       "source": "项目追踪 · 融资 · 微反应器 融资",
@@ -1414,7 +1501,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E8%83%B6%E5%9B%8A+%E4%B8%93%E5%88%A9&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 39
+      "scanned": 40
     },
     {
       "source": "会议 · ESIE 储能国际峰会暨展览会",
@@ -1459,6 +1546,15 @@
       "scanned": 1
     }
   ],
-  "rate_limits": {},
+  "rate_limits": {
+    "api.openalex.org": {
+      "requests": 4,
+      "http_429": 1,
+      "retries": 0,
+      "recovered": 0,
+      "skipped": 23,
+      "stopped": "HTTP 429，服务端要求长时间等待"
+    }
+  },
   "push_results": []
 }
