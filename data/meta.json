@@ -1,6 +1,6 @@
 {
   "last_fetch": "2026-12-23T14:34:06",
-  "project_fetch": "2026-12-23T14:34:06+08:00",
+  "project_fetch": "2026-12-24T10:20:02+08:00",
   "total_items": 1070,
   "new_items": 27,
   "ai_summarized": 0,
@@ -1458,6 +1458,18 @@
       "count": 0,
       "status": "ok",
       "scanned": 1
+    },
+    {
+      "source": "项目追踪 · 中国政府采购网定向补抓",
+      "url": "https://www.ccgp.gov.cn/",
+      "status": "ok",
+      "count": 6,
+      "scanned": 23,
+      "failed": 0,
+      "added": 0,
+      "updated": 6,
+      "retried": 1,
+      "recovered": 1
     }
   ],
   "rate_limits": {
