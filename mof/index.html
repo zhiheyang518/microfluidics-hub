@@ -5,83 +5,67 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>MOF表征 · 组员客户端下载</title>
+<title>MOF表征 · Windows 桌面版下载</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#112945;--muted:#475e77;--blue:#095bcc;--line:#dbe5ef}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.75 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
-.wrap{width:min(1080px,89%);margin:auto}
-header,.brand,nav,.install,.meta{display:flex;align-items:center}
-header{justify-content:space-between;min-height:78px;gap:12px}
-.brand{font-weight:700;gap:10px;font-size:18px}
-nav{gap:30px}
-a{color:var(--blue);text-underline-offset:5px}
-nav a{text-decoration:none;color:var(--muted);font-size:14px}
-nav a:hover{text-decoration:underline}
-a:focus-visible{outline:3px solid #df7516;outline-offset:5px}
-.hero{background:linear-gradient(108deg,#f2f8ff 18%,#e7f2ff 65%,#e7f8f8);border-block:1px solid var(--line)}
-.intro{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:12px;padding-block:clamp(40px,5vw,74px)}
-.version{font-size:15px;font-weight:600;color:var(--blue)}
+:root{--ink:#142e4a;--muted:#445f79;--blue:#095bb3;--line:#dce6ef}
+body{margin:0;color:var(--ink);font:16px/1.75 "Times New Roman","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",serif;background:radial-gradient(ellipse 45% 505px at 5% 240px,#c9ecfa,transparent),radial-gradient(ellipse 34% 360px at 33% 500px,#d7dbffb0,transparent),radial-gradient(ellipse 55% 560px at 97% 40px,#ccf3f7,transparent),linear-gradient(#eff5ff,#f7faff 50%,#eef6fd)}
 h1,h2,h3,p,ol{margin:0}
-h1{font-size:clamp(44px,6vw,72px);line-height:1.18;letter-spacing:-.025em;margin:10px 0 18px}
-p{color:var(--muted)}
-.lead{font-size:18px;max-width:26em;line-height:1.8}
-.install{margin-top:28px;justify-content:center;width:fit-content;gap:12px;padding:13px 25px;color:white;background:var(--blue);font-size:17px;text-decoration:none;font-weight:600;border-radius:12px;box-shadow:0 5px 12px #0053ac23}
-.install:hover{background:#004aa7}
-.meta{gap:5px 14px;margin-top:13px;font-size:14px;flex-wrap:wrap}
-.art{width:100%;max-width:455px;justify-self:end}
-section{padding-block:42px}
-h2{font-size:25px;line-height:1.45;margin-bottom:24px}
-ol,.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;list-style:none;padding:0}
-.step{display:inline-grid;place-items:center;width:31px;height:31px;font-size:16px;background:#e7f2ff;color:var(--blue);border-radius:50%;margin-right:10px}
-h3{font-size:18px;line-height:1.55;margin-bottom:10px}
-strong{color:var(--ink);font-weight:600}
-code{color:#10539d;font:600 1em Consolas,monospace;overflow-wrap:anywhere}
-.notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
-#keep{border-top:1px solid var(--line)}
-footer{background:#f4f8fc;padding-block:18px;font-size:14px}
-@media(max-width:800px){
-.intro{grid-template-columns:1.4fr 1fr}
-.lead{font-size:16px}
-ol,.notes{grid-template-columns:1fr;gap:22px}
-section{padding-block:30px}
-}
-@media(max-width:620px){
-header{min-height:60px}.brand{font-size:16px;gap:6px}.brand svg{width:25px}
-nav{gap:12px}nav a{font-size:13px}
-.intro{display:block;padding-block:35px;position:relative}
-.art{position:absolute;right:0;top:19px;width:28%;max-width:140px}
-h1{font-size:clamp(37px,10.5vw,52px);margin:7px 0 22px}
-.version,.meta{font-size:13px}
-.install{width:100%;margin-top:22px}
-h2{font-size:22px;margin-bottom:20px}
-}
-@media(max-width:385px){nav{display:none}.art{width:27%;top:33px}.meta{gap:4px 10px}}
-.migrate-link{display:inline-block;margin-top:18px;font-size:15px;font-weight:600}
-#from338{border-top:1px solid var(--line);scroll-margin-top:12px}
-#from338 h2{margin-bottom:10px}
-#from338 ol{grid-template-columns:1fr;gap:18px;margin:24px 0 20px}
-#from338 li{padding-left:43px;position:relative}
-#from338 .step{position:absolute;top:0;left:0}
-#from338 h3{margin-bottom:4px}
-#from338 .check{background:#eef8f6;padding:14px 18px;border-radius:12px;color:#155b54}
-@media(max-width:620px){.migrate-link{font-size:14px}#from338 li{padding-left:38px}}
+.wrap{width:min(1090px,90%);margin:auto}
+header,.brand,nav,.install,.row,footer{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between;padding:22px 0}
+.brand{font-weight:bold;font-size:19px;gap:10px}
+.brand svg{width:36px;height:36px;background:linear-gradient(145deg,#52d9ea,#1679f2 56%,#324dcb);box-shadow:0 4px 12px #177dd52e;border-radius:12px;padding:6px}
+nav{gap:28px}
+a{color:var(--blue);text-underline-offset:.25em}
+nav a{color:#38546b;text-decoration:none;font-size:15px}
+nav a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid #095bb3;outline-offset:5px}
+main{display:grid;gap:22px}
+section,.hero{scroll-margin-top:15px;border:1px solid white;background:#ffffffda;box-shadow:0 5px 24px #3e6b9810,inset 0 1px 2px #fff;border-radius:26px;padding:clamp(24px,3.5vw,43px) clamp(26px,4.5vw,55px)}
+.hero{display:grid;grid-template-columns:1.22fr 1fr;gap:30px;align-items:center;background:linear-gradient(120deg,#fffffff0,#ffffff70 72%,#fff7);padding-block:clamp(32px,5vw,60px)}
+.art{width:100%;max-width:405px;justify-self:end}
+.version{font-weight:bold;color:var(--blue);font-size:16px}
+h1{font-size:clamp(45px,5.4vw,64px);line-height:1.25;margin:5px 0 12px;letter-spacing:-.035em}
+h2{font-size:25px;line-height:1.45;margin-bottom:9px}
+h3{font-size:18px;line-height:1.5;margin-bottom:6px}
+p,footer{color:var(--muted)}
+strong{color:var(--ink)}
+.lead{font-size:18px;max-width:26em}
+.row{margin:25px 0 11px;gap:20px;flex-wrap:wrap}
+.install{width:fit-content;justify-content:center;background:linear-gradient(#1478e8,#005ac5);padding:13px 23px;box-shadow:0 4px 11px #005ab823,inset 0 1px 2px #ffffff69;border-radius:32px;font-size:17px;font-weight:bold;color:#fff;text-decoration:none}
+.install:hover{background:#0055b5}
+.meta,footer{font-size:14px}
+.migrate-link{display:inline-block;margin-top:19px;font-weight:bold}
+ol{list-style:none;padding:0;display:grid;gap:22px;margin-top:22px}
+li{position:relative;padding-left:43px}
+.step{position:absolute;left:0;top:0;font-size:17px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e5f1ff;color:var(--blue)}
+code{font:inherit;font-weight:bold;color:#174778;overflow-wrap:anywhere}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;margin-top:20px}
+.check{margin-top:20px;background:#eaf7f7;color:#1b5961;border-radius:15px;padding:14px 19px}
+#start ol{grid-template-columns:repeat(3,1fr);gap:26px}
+#start li{padding-left:0}
+#start h3{padding-left:42px;min-height:32px}
+footer{flex-wrap:wrap}
+@media(max-width:850px){#start ol,.notes{grid-template-columns:1fr;gap:20px}#start li{padding-left:43px}#start h3{padding-left:0;min-height:0}.hero{grid-template-columns:1.5fr 1fr;gap:14px}.row{gap:13px}}
+@media(max-width:680px){body{font-size:15px}.wrap{width:92%}header,footer{padding:16px 3px;gap:6px}nav{gap:14px}nav a{font-size:14px}.brand{font-size:17px;gap:7px}.brand svg{width:31px;height:31px;padding:5px;border-radius:10px}section,.hero{padding:24px 20px;border-radius:20px}.hero{display:block;position:relative}.art{position:absolute;width:26%;max-width:125px;right:14px;top:14px}.version{font-size:14px}h1{font-size:clamp(32px,10.1vw,50px);margin-bottom:20px}h2{font-size:22px}h3{font-size:17px}.lead{font-size:16px}.row{margin:19px 0 10px}.install{width:100%;padding-inline:11px;font-size:16px}main{gap:15px}.migrate-link{margin-top:12px}li,#start li{padding-left:36px}.step{width:26px;height:26px}.check{padding:12px 15px}}
+@media(max-width:440px){nav a:nth-child(2){display:none}.art{top:28px;width:25%}.row{justify-content:center}}
 </style>
 </head>
 <body>
 <header class="wrap">
-<div class="brand"><svg width="32" height="34" viewBox="0 0 32 34" fill="none" aria-hidden="true"><path d="M16 2 30 10V24L16 32 2 24V10ZM2 10 16 18 30 10M16 18V32" stroke="#095bcc" stroke-width="2.5" stroke-linejoin="round"/><circle cx="16" cy="18" r="4" fill="#008e91" stroke="#fff" stroke-width="1.5"/></svg>MOF 组</div>
-<nav aria-label="使用说明"><a href="#start">安装与授权</a><a href="#keep">更新与备份</a></nav>
+<div class="brand"><svg width="32" height="34" viewBox="0 0 32 34" fill="none" aria-hidden="true"><path d="M16 2 30 10V24L16 32 2 24V10ZM2 10 16 18 30 10M16 18V32" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="16" cy="18" r="4" fill="#008e91" stroke="#fff" stroke-width="1.5"/></svg>MOF 组</div>
+<nav aria-label="使用说明"><a href="#from338">迁移档案</a><a href="#start">安装与授权</a><a href="#keep">更新与备份</a></nav>
 </header>
-<main>
-<div class="hero"><div class="wrap intro">
+<main class="wrap">
+<div class="hero">
 <div>
-<div class="version">组员桌面版　v3.5.2</div>
+<div class="version">Windows 桌面版　v3.6.0</div>
 <h1>MOF表征</h1>
-<p class="lead">在自己的电脑上分析 XRD、SEM、BET、TG、FTIR 和 XPS 数据，归档 TEM 图像。授权有效期内可离线分析。</p>
-<a class="install" href="./MOF-Setup.exe" download="MOF-Setup.exe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Windows 安装程序</a>
-<a class="migrate-link" href="#from338">还在用 3.3.8？先看数据迁移步骤 ↓</a>
-<p class="meta"><span>仅限 64 位 Windows</span><span>约 176.1 MiB<span>　·　分析内核 3.5.1</span></span></p>
+<p class="lead">在独立窗口中处理 XRD、SEM、BET、TG、FTIR 和 XPS 数据，归档 TEM 图像。Weka 在本机运行，授权有效期内可离线分析。</p>
+<div class="row"><a class="install" href="./desktop/MOF-Setup.exe" download="MOF-Setup.exe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Windows 安装程序</a><a href="./legacy.html">旧版 3.5.2</a></div>
+<p class="meta">64 位 Windows 10 / 11　·　需 WebView2 运行时<br>联网安装时将下载约 173 MiB</p>
+<a class="migrate-link" href="#from338">用过 3.3.8 或 3.5.x？先备份旧档案 ↓</a>
 </div>
 <svg class="art" viewBox="0 0 438 352" aria-hidden="true" fill="none">
 <defs>
@@ -109,36 +93,36 @@ h2{font-size:22px;margin-bottom:20px}
 <use href="#cell" y="78"/>
 </g>
 </svg>
-</div></div>
-<section id="start" class="wrap">
+</div>
+<section id="from338" aria-labelledby="migration-title">
+<h2 id="migration-title">从 3.3.8 或 3.5.x 迁移到 3.6.0</h2>
+<p><strong>桌面版与浏览器分开存储。</strong>旧记录不会自动出现在桌面版里。请在自己的电脑上完成以下操作，无需把档案上传到网站。</p>
+<ol>
+<li><h3><span class="step">1</span>在原浏览器中备份</h3><p>用原来的浏览器和用户配置打开旧版，核对材料和记录数量。点「备份与恢复」→<strong>「下载完整 JSON」</strong>。等文件保存完毕，另存仪器原件与 Weka 模型，再关闭旧版。若显示临时会话或记录意外为空，先找回原档案再继续。</p></li>
+<li><h3><span class="step">2</span>把桌面版装到新目录</h3><p>运行<a href="./desktop/MOF-Setup.exe" download="MOF-Setup.exe">新版安装程序</a>，选择 D 盘或 E 盘的<strong>新空文件夹</strong>，保留旧版目录和浏览器数据。3.3.8 用户请按下方步骤<a href="#start">申请授权</a>。</p><p>3.5.x 用户若在原电脑上使用同一 Windows 账户，可在首次启动新版前将旧目录的「本机授权」整个复制到新安装目录。仍有效的授权可继续用。</p></li>
+<li><h3><span class="step">3</span>导入完整 JSON</h3><p>双击新目录中的 <code>MOF表征.exe</code>。授权后点左下角<strong>「导入旧档案」</strong>，选择第 1 步保存的 JSON。核对数量，保持默认不勾选覆盖，点<strong>「合并档案」</strong>。如果提示同一目录对应不同批次，先取消并核对。</p></li>
+</ol>
+<p class="check">重启软件，核对材料、批次和记录数，再抽查一张谱图或电镜图。请继续保留旧版和原始备份。</p>
+</section>
+<section id="start">
 <h2>首次安装与授权</h2>
 <ol>
-<li><h3><span class="step">1</span>联网安装</h3><p>运行 <code>MOF-Setup.exe</code>，新装选非 C 盘的空目录。已有 3.5.0 或 3.5.1 请先备份，再关闭旧版并选择原组员目录。以后双击 <strong>MOF表征.exe</strong>。</p></li>
-<li><h3><span class="step">2</span>在线申请</h3><p>已有有效授权可直接使用。首次申请请填写<strong>姓名或工号</strong>，点「在线申请 / 续期」并确认，再用组内账号将 <strong>12 位线上核对码</strong>私发给管理员。</p></li>
-<li><h3><span class="step">3</span>自动领取</h3><p>待审时保持启动窗口打开，约每 30 秒查询一次。通过后自动领取授权。关窗后重新打开也能领取，或点「查询审批」。请沿用原来的 Edge 或 Chrome 浏览器。</p></li>
+<li><h3><span class="step">1</span>联网安装</h3><p>运行 <code>MOF-Setup.exe</code>，选择 D 盘或 E 盘的新空文件夹。安装后双击 <code>MOF表征.exe</code>，无需打开浏览器。</p></li>
+<li><h3><span class="step">2</span>在线申请</h3><p>填姓名或工号，点「在线申请 / 续期」并确认。把 <strong>12 位线上核对码</strong>用组内账号私发给管理员。已有有效授权可直接使用。</p></li>
+<li><h3><span class="step">3</span>自动领取</h3><p>待审时每 30 秒自动查询一次。通过后自动领取 30 天授权。也可点「查询审批」或下次启动时查询。</p></li>
 </ol>
-<p style="margin-top:24px"><strong>没有网络？</strong> 点「导出离线申请」，把 <code>.mofreq</code> 和窗口底部的离线标识私发给管理员。收到 <code>.moflic</code> 后在原电脑、原 Windows 账户下点「导入离线授权」。</p>
+<p class="check">离线申请可点「导出离线申请」，把 <code>.mofreq</code> 和离线标识私发给管理员。收到 <code>.moflic</code> 后在原电脑、原账户点「导入离线授权」。</p>
 </section>
-<section id="from338" class="wrap" aria-labelledby="migration-title">
-<h2 id="migration-title">从 3.3.8 迁移到 3.5.2</h2>
-<p><strong>先备份，再装到新目录。</strong>保留旧版文件夹和浏览器数据。实验档案只在自己的电脑上迁移，无需上传到网站。</p>
-<ol>
-<li><h3><span class="step">1</span>在 3.3.8 下载完整备份</h3><p>用平时的浏览器和用户配置打开旧版，确认能看到原记录。点「备份与恢复」，记下材料和实验记录数量，再点<strong>「下载完整 JSON」</strong>。等文件保存完毕，另存仪器原件和 Weka 模型，再关闭旧版。若显示临时会话或记录意外为空，先找回原档案再继续。</p></li>
-<li><h3><span class="step">2</span>安装新版并申请授权</h3><p><a href="./MOF-Setup.exe" download="MOF-Setup.exe">下载 Windows 安装程序</a>，联网运行，选择 D 盘或 E 盘的<strong>新空文件夹</strong>，不要选 3.3.8 旧目录。打开 <code>MOF表征.exe</code>，填姓名或工号，点「在线申请 / 续期」。把 12 位线上核对码私发给组内管理员，等审批通过。</p></li>
-<li><h3><span class="step">3</span>用原浏览器打开，先核对再导入</h3><p>沿用原 Windows 账户和浏览器配置。<strong>记录齐全就不用导入。</strong>如果缺少记录，先备份新版已有内容，再点「备份与恢复」→「导入档案文件」，选第 1 步的 JSON。在「恢复本机档案」核对数量，保持默认不勾选覆盖，点<strong>「合并档案」</strong>。如提示同一目录对应不同批次，先取消并核对。</p></li>
-</ol>
-<p class="check">最后，重开新版，核对批次、记录数量，并抽查一张谱图或电镜图。组员客户端为 3.5.2，分析界面显示 3.5.1 属正常情况。请继续保留原始备份。</p>
-</section>
-<section id="keep" class="wrap">
-<h2>授权、更新与备份</h2>
+<section id="keep">
+<h2>更新与备份</h2>
 <div class="notes">
-<div><h3>授权何时生效</h3><p>授权自签发起有效 <strong>30 天</strong>，续期沿用原姓名或工号。线上授权被停用后，下次联网查询成功时生效。断网时已有授权可用至到期。</p></div>
-<div><h3>在线申请发送什么</h3><p>确认后，组内审批服务会收到姓名或工号、设备与账户摘要、公钥和申请校验信息。此后启动时会查询审批和授权状态。实验档案留在本机。</p></div>
-<div><h3>已开启自动更新</h3><p>保持联网，客户端会在后台下载并校验新版，下次启动时安装。本次升级保留原授权和分析内核，工作台仍显示 3.5.1。关闭自动更新不影响在线审批查询。</p></div>
-<div><h3>换机前先备份</h3><p>档案保存在本机浏览器，请沿用相同的浏览器和用户配置。换机前在「备份与恢复」中下载<strong>完整 JSON</strong>，另存仪器原件和 Weka 模型。新电脑获授权后再导入备份。</p></div>
+<div><h3>在软件中更新</h3><p>保存当前工作，在软件中点「检查更新」，联网检查并按提示操作。「使用说明」里可开关自动更新。更新前建议备份完整 JSON。</p></div>
+<div><h3>保护本机档案</h3><p>保留安装目录下的「本机数据」和「本机授权」。定期将完整 JSON 存到安装目录之外，另存仪器原件和模型。换机须重新申请授权。</p></div>
+<div><h3>在线申请发送什么</h3><p>审批服务会收到姓名或工号、设备与账户摘要、公钥和申请校验信息。启动时会查询授权状态。实验档案留在本机。</p></div>
+<div><h3>授权何时到期</h3><p>每次签发后有效 30 天，续期沿用原姓名或工号。线上停用在下次联网核验成功后生效。离线时已领取的有效授权可用至到期。</p></div>
 </div>
 </section>
 </main>
-<footer><p class="wrap">仅供 MOF 组成员使用。请保留「本机授权」文件夹，勿将个人授权或实验档案转发给他人。</p></footer>
+<footer class="wrap"><span>仅供 MOF 组成员使用</span><a href="./legacy.html">使用旧版 3.5.2 →</a></footer>
 </body>
 </html>
