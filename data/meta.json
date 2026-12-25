@@ -1,10 +1,10 @@
 {
-  "last_fetch": "2026-12-25T10:48:09",
-  "project_fetch": "2026-12-25T10:48:09+08:00",
-  "total_items": 1136,
-  "new_items": 17,
+  "last_fetch": "2026-12-25T14:58:36",
+  "project_fetch": "2026-12-25T14:58:36+08:00",
+  "total_items": 1154,
+  "new_items": 18,
   "ai_summarized": 0,
-  "zh_translated": 17,
+  "zh_translated": 18,
   "ai_errors": [],
   "llm_ready": false,
   "briefing": {
@@ -119,7 +119,7 @@
     ],
     "mode": "structured_synthesis",
     "model": "本地资料整理",
-    "generated_at": "2026-12-25T10:48:09"
+    "generated_at": "2026-12-25T14:58:35"
   },
   "daily_summary": [
     {
@@ -148,16 +148,16 @@
       "week": "2026-W52",
       "span": "12-21 ~ 12-25",
       "counts": {
-        "total": 138,
+        "total": 156,
         "company": 8,
         "funding": 0,
         "patent": 0,
         "clinical": 3,
-        "paper": 34,
+        "paper": 37,
         "tool": 0,
-        "ai": 93
+        "ai": 108
       },
-      "overview": "本周共收录 138 条资料。其中企业、融资与专利动态 8 条，临床试验 3 项，论文与专题 34 篇，开源工具 0 个，人工智能与行业资讯 93 条。",
+      "overview": "本周共收录 156 条资料。其中企业、融资与专利动态 8 条，临床试验 3 项，论文与专题 37 篇，开源工具 0 个，人工智能与行业资讯 108 条。",
       "highlights": [
         {
           "id": "item_640309992f5f",
@@ -216,12 +216,12 @@
           "summary": "12月23日消息，西湖大学刘晓东团队基于与阿里达摩院共同开发的虚拟干细胞AI模型，研制出帕金森病干细胞新药，获得美国食品药品监督管理局（FDA）的新药临床试验许可（IND）。"
         },
         {
-          "id": "item_7250fe0ac9e4",
+          "id": "item_2a98e972db24",
           "col": "ai",
-          "date": "2026-12-24",
-          "src": "量子位 QbitAI",
-          "title": "全球第一！国产AI打破新药结构预测天花板，首选成功率达82%",
-          "summary": "MMDesign此前公开的技术报告显示，其围绕18个靶点开展了19项从头设计任务，覆盖纳米抗体和环肽两种分子模态。"
+          "date": "2026-12-25",
+          "src": "arXiv AI for Science",
+          "title": "人工智能在科学发现中的附加错觉",
+          "summary": "人工智能现在可以在许多领域以较高的整体准确性预测实验结果。"
         }
       ]
     },
@@ -889,36 +889,6 @@
       "count": 8
     },
     {
-      "source": "ClinicalTrials.gov 临床试验",
-      "status": "ok",
-      "count": 8
-    },
-    {
-      "source": "GitHub 开源: 微流控仿真与芯片开源工具",
-      "status": "ok",
-      "count": 5
-    },
-    {
-      "source": "GitHub 开源: PINN 与流体 AI 开源框架",
-      "status": "ok",
-      "count": 5
-    },
-    {
-      "source": "GitHub 开源: 自驱动实验室与自动化移液",
-      "status": "ok",
-      "count": 4
-    },
-    {
-      "source": "GitHub 开源: SEM 与显微微球自动粒径统计工具",
-      "status": "ok",
-      "count": 1
-    },
-    {
-      "source": "GitHub 开源: SEM 粒径分布与微球图像分析开源库",
-      "status": "ok",
-      "count": 5
-    },
-    {
       "source": "RSS: 微流控行业与公司报道（中文）",
       "status": "ok",
       "count": 0
@@ -960,9 +930,8 @@
     },
     {
       "source": "RSS: Nature 综合科研动态",
-      "count": 0,
-      "status": "error",
-      "error": "HTTP 503"
+      "status": "ok",
+      "count": 6
     },
     {
       "source": "RSS: 微流控芯片与工艺专利动态",
@@ -970,14 +939,14 @@
       "count": 0
     },
     {
-      "source": "RSS: Micromachines（开放获取微流控期刊）",
+      "source": "RSS: bioRxiv Bioengineering（免费预印本）",
       "status": "ok",
       "count": 6
     },
     {
       "source": "RSS: arXiv Fluid Dynamics",
       "status": "ok",
-      "count": 6
+      "count": 3
     },
     {
       "source": "RSS: arXiv AI for Science",
@@ -985,7 +954,7 @@
       "count": 6
     },
     {
-      "source": "RSS: bioRxiv Bioengineering（免费预印本）",
+      "source": "RSS: Micromachines（开放获取微流控期刊）",
       "status": "ok",
       "count": 6
     },
@@ -1013,6 +982,36 @@
       "source": "RSS: MOF与微球设备招采动态（中文）",
       "status": "ok",
       "count": 0
+    },
+    {
+      "source": "ClinicalTrials.gov 临床试验",
+      "status": "ok",
+      "count": 8
+    },
+    {
+      "source": "GitHub 开源: 微流控仿真与芯片开源工具",
+      "status": "ok",
+      "count": 5
+    },
+    {
+      "source": "GitHub 开源: PINN 与流体 AI 开源框架",
+      "status": "ok",
+      "count": 5
+    },
+    {
+      "source": "GitHub 开源: 自驱动实验室与自动化移液",
+      "status": "ok",
+      "count": 4
+    },
+    {
+      "source": "GitHub 开源: SEM 与显微微球自动粒径统计工具",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "source": "GitHub 开源: SEM 粒径分布与微球图像分析开源库",
+      "status": "ok",
+      "count": 5
     },
     {
       "source": "OpenAlex: 项目追踪 · 金属有机框架连续合成",
@@ -1106,8 +1105,9 @@
     },
     {
       "source": "Crossref: 项目追踪 · 工艺与设备",
-      "status": "ok",
-      "count": 4
+      "count": 0,
+      "status": "error",
+      "error": "网络请求失败"
     },
     {
       "source": "OpenAlex: 项目追踪 · 聚苯乙烯微球",
@@ -1302,7 +1302,7 @@
       "source": "项目追踪 · 产业应用 · 微流控",
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E6%B5%81%E6%8E%A7&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
-      "count": 3,
+      "count": 2,
       "scanned": 100
     },
     {
@@ -1317,28 +1317,28 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E8%83%B6%E5%9B%8A+%E5%BA%94%E7%94%A8&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 1,
-      "scanned": 62
+      "scanned": 60
     },
     {
       "source": "项目追踪 · 产业应用 · 二氧化硅微球",
       "url": "https://news.google.com/rss/search?q=%E4%BA%8C%E6%B0%A7%E5%8C%96%E7%A1%85%E5%BE%AE%E7%90%83&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 37
+      "scanned": 38
     },
     {
       "source": "项目追踪 · 产业应用 · 导电微球",
       "url": "https://news.google.com/rss/search?q=%E5%AF%BC%E7%94%B5%E5%BE%AE%E7%90%83&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 4
+      "scanned": 3
     },
     {
       "source": "项目追踪 · 产业应用 · 微球 量产",
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E7%90%83+%E9%87%8F%E4%BA%A7&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
-      "count": 1,
-      "scanned": 64
+      "count": 0,
+      "scanned": 61
     },
     {
       "source": "项目追踪 · 产业应用 · 各向异性导电膜 国产化",
@@ -1359,14 +1359,14 @@
       "url": "https://news.google.com/rss/search?q=%E9%87%91%E5%B1%9E%E6%9C%89%E6%9C%BA%E6%A1%86%E6%9E%B6+%E4%BA%A7%E4%B8%9A%E5%8C%96&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 52
+      "scanned": 51
     },
     {
       "source": "项目追踪 · 产业应用 · 微反应器 产业化",
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E5%8F%8D%E5%BA%94%E5%99%A8+%E4%BA%A7%E4%B8%9A%E5%8C%96&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 63
+      "scanned": 62
     },
     {
       "source": "项目追踪 · 产业应用 · 全氟己酮 微胶囊",
@@ -1380,7 +1380,7 @@
       "url": "https://news.google.com/rss/search?q=%E7%9B%B8%E5%8F%98%E5%BE%AE%E8%83%B6%E5%9B%8A+%E7%83%AD%E7%AE%A1%E7%90%86&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 17
+      "scanned": 16
     },
     {
       "source": "项目追踪 · 产业应用 · 单分散二氧化硅 电子封装",
@@ -1401,14 +1401,14 @@
       "url": "https://news.google.com/rss/search?q=%E5%85%A8%E6%B0%9F%E5%B7%B1%E9%85%AE+%E6%8B%9B%E6%A0%87&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 15
+      "scanned": 16
     },
     {
       "source": "项目追踪 · 采购招标 · 储能 消防 招标",
       "url": "https://news.google.com/rss/search?q=%E5%82%A8%E8%83%BD+%E6%B6%88%E9%98%B2+%E6%8B%9B%E6%A0%87&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 43
+      "scanned": 42
     },
     {
       "source": "项目追踪 · 采购招标 · 碳捕集 吸附 招标",
@@ -1464,14 +1464,14 @@
       "url": "https://news.google.com/rss/search?q=%E5%8D%95%E5%88%86%E6%95%A3%E5%BE%AE%E7%90%83+%E8%9E%8D%E8%B5%84&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 2
+      "scanned": 1
     },
     {
       "source": "项目追踪 · 融资 · 微胶囊 融资",
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E8%83%B6%E5%9B%8A+%E8%9E%8D%E8%B5%84&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 14
+      "scanned": 15
     },
     {
       "source": "项目追踪 · 融资 · 微反应器 融资",
@@ -1506,7 +1506,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E8%83%B6%E5%9B%8A+%E4%B8%93%E5%88%A9&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 40
+      "scanned": 39
     },
     {
       "source": "会议 · ESIE 储能国际峰会暨展览会",
