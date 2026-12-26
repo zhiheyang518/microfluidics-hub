@@ -105,6 +105,49 @@
     "updated": 1798252683303
   },
   {
+    "id": "item_9ded11290c77",
+    "date": "2026-12-25",
+    "fetched_date": "2026-12-26",
+    "col": "paper",
+    "title": "Advanced Nanotechnology, AI and Biosensing for Biomedical Applications",
+    "sum": "随着科学创新日益将纳米级工程与人工智能和生物医学研究相结合，为更灵敏、更高效、更易于使用的传感系统带来了新的机遇。",
+    "full_text": "Nanotechnology is revolutionising the development of advanced materials, intelligent biosensors, and next-generation diagnostic technologies. As scientific innovation increasingly integrates nanoscale engineering with artificial intelligence and biomedical research, new opportunities are emerging for more sensitive, efficient, and accessible sensing systems. This book presents a multidisciplinary collection of ten scholarly chapters exploring the fundamentals, recent advances, and practical applications of nanomaterials and intelligent biosensing technologies. The contributions examine artificial intelligence-driven materials discovery, molecularly imprinted polymers, functional nanocomposite thin films, surface plasmon resonance biosensors, and electrochemical sensing platforms for environmental and food safety monitoring. Special emphasis is placed on emerging biomedical applications, including PEGDA-based flexible glucose biosensors, nanotechnology-enabled cancer liquid biopsy, microfluidic biosensors for point-of-care diagnostics, nanomaterial-enabled disease detection, and machine learning-assisted biomedical sensing. Bringing together advances in materials science, nanotechnology, engineering, biotechnology, and computational intelligence, this volume highlights both the potential and the challenges of translating innovative sensing technologies into practical applications. Designed for researchers, academicians, postgraduate students, and professionals, the book provides valuable insights into the evolving intersection of nanomaterials, artificial intelligence, and intelligent diagnostic technologies, offering a foundation for future interdisciplinary research and technological innovation.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "Universiti Putra Malaysia Press eBooks",
+    "url": "https://doi.org/10.47836/pbs.099",
+    "pdf_url": "",
+    "code_url": "",
+    "rel": "OpenAlex · AI + 微流控核心研究",
+    "tags": [
+      "AI+微流控",
+      "液滴"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Leo Bey Fen, Iswary Letchumanan",
+      "journal": "Universiti Putra Malaysia Press eBooks",
+      "year": "2026",
+      "doi": "10.47836/pbs.099",
+      "cited_by": 0,
+      "is_oa": false
+    },
+    "ai": {
+      "title_zh": "用于生物医学应用的先进纳米技术、人工智能和生物传感",
+      "abstract_zh": "纳米技术正在彻底改变先进材料、智能生物传感器和下一代诊断技术的发展。随着科学创新日益将纳米级工程与人工智能和生物医学研究相结合，为更灵敏、更高效、更易于使用的传感系统带来了新的机遇。本书涵盖了多学科的十个学术章节，探讨了纳米材料和智能生物传感技术的基础知识、最新进展和实际应用。这些贡献研究了人工智能驱动的材料发现、分子印迹聚合物、功能纳米复合材料薄膜、表面等离子体共振生物传感器以及用于环境和食品安全监测的电化学传感平台。特别强调新兴的生物医学应用，包括基于 PEGDA 的柔性葡萄糖生物传感器、基于纳米技术的癌症液体活检、用于即时诊断的微流体生物传感器、基于纳米材料的疾病检测和机器学习辅助的生物医学传感。本书汇集了材料科学、纳米技术、工程、生物技术和计算智能方面的进步，强调了将创新传感技术转化为实际应用的潜力和挑战。\n\n该书专为研究人员、院士、研究生和专业人士而设计，提供了有关纳米材料、人工智能和智能诊断技术不断发展的交叉点的宝贵见解，为未来的跨学科研究和技术创新奠定了基础。",
+      "tldr": "随着科学创新日益将纳米级工程与人工智能和生物医学研究相结合，为更灵敏、更高效、更易于使用的传感系统带来了新的机遇。",
+      "card_summary": "随着科学创新日益将纳米级工程与人工智能和生物医学研究相结合，为更灵敏、更高效、更易于使用的传感系统带来了新的机遇。",
+      "problem": "本书汇集了材料科学、纳米技术、工程、生物技术和计算智能方面的进步，强调了将创新传感技术转化为实际应用的潜力和挑战。",
+      "model": "自动中文编译"
+    },
+    "source_type": "openalex",
+    "created": 1798267014817,
+    "updated": 1798267014817
+  },
+  {
     "id": "item_a63f6d43c1a7",
     "date": "2026-12-25",
     "fetched_date": "2026-12-26",
@@ -767,6 +810,50 @@
     "source_type": "rss",
     "created": 1798166717990,
     "updated": 1798166717990
+  },
+  {
+    "id": "item_75e9546629ef",
+    "date": "2026-12-24",
+    "fetched_date": "2026-12-26",
+    "col": "paper",
+    "title": "Innovations and Frontier Applications in Steroid Hormone Detection: From Chemical Derivatization to Multitechnology Integration",
+    "sum": "然而，类固醇在生物和食品基质中的浓度极低，结构高度相似，并且缺乏易于电离的官能团，因此它们的高灵敏度和高选择性分析长期以来一直具有挑战性。",
+    "full_text": "Steroid hormones are important signaling molecules that regulate growth and development, metabolism, reproduction, and immunity, and their accurate quantification is of critical importance in the diagnosis of endocrine diseases, food safety monitoring, doping control, and environmental monitoring. However, steroids are present at extremely low concentrations in biological and food matrices, are highly similar in structure, and lack readily ionizable functional groups, so their highly sensitive and highly selective analysis has long been challenging. Traditional immunoassays have inherent limitations such as cross-reactivity and single-analyte measurement, and liquid chromatography–tandem mass spectrometry (LC-MS/MS) has become the preferred analytical technique in many clinical steroid applications, with derivatization and efficient sample pretreatment being the key to breaking through the bottlenecks of sensitivity and matrix tolerance. This review systematically summarizes the innovative methods and frontier applications in the field of steroid detection in recent years: chemical derivatization strategies classified by functional group (oximation /hydrazonation of carbonyl groups, carbamoylation/acylation of hydroxyl groups, and copper-catalyzed azide–alkyne cycloaddition (CuAAC) click-chemistry derivatization targeting the ethynyl groups of synthetic steroids); novel sample pretreatment techniques represented by magnetic solid-phase extraction (MSPE), including functionalized magnetic materials such as polyaniline/polypyrrole/thiol self-assembled coatings, MOF-based boronate affinity sorbents, magnetic effervescent tablet-assisted ionic liquid microextraction, online two-dimensional liquid chromatography cleanup, and multiaptamer magnetic microspheres; and the multitechnology integration trends combining derivatization with pretreatment, identification strategies, and detection platforms, such as the integration of click chemistry with MSPE, the combination of cold-induced phase separation with tandem derivatization, untargeted steroidomics identification combining Girard T derivatization–hydrogen/deuterium exchange–quantitative structure–retention relationship, and emerging platforms such as microfluidic cellular steroidogenesis chips. Finally, the challenges facing this field, including matrix effects, isomer differentiation, and the lack of standards, are discussed, and future directions such as green pretreatment, automated high-throughput analysis, on-site detection, and machine-learning-assisted identification are proposed. This review aims to provide a systematic technical reference for researchers in the field of steroid detection and to promote the development of this field toward higher sensitivity, higher selectivity, and higher throughput.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "ACS Omega",
+    "url": "https://doi.org/10.1021/acsomega.6c09386",
+    "pdf_url": "https://doi.org/10.1021/acsomega.6c09386",
+    "code_url": "",
+    "rel": "OpenAlex · AI + 微流控核心研究",
+    "tags": [
+      "AI+微流控",
+      "液滴",
+      "ACS Omega"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Zhongquan Li, Tingyuan Zheng, Jiahui Cheng, Dian Yuan, Bing Liu, Haidong Jiang",
+      "journal": "ACS Omega",
+      "year": "2026",
+      "doi": "10.1021/acsomega.6c09386",
+      "cited_by": 0,
+      "is_oa": true
+    },
+    "ai": {
+      "title_zh": "类固醇激素检测的创新与前沿应用：从化学衍生化到多技术集成",
+      "abstract_zh": "类固醇激素是调节生长发育、代谢、生殖和免疫的重要信号分子，其准确定量在内分泌疾病的诊断、食品安全监测、兴奋剂控制和环境监测中至关重要。然而，类固醇在生物和食品基质中的浓度极低，结构高度相似，并且缺乏易于电离的官能团，因此它们的高灵敏度和高选择性分析长期以来一直具有挑战性。传统免疫分析存在交叉反应、单一分析物测量等固有局限性，而液相色谱-串联质谱（LC-MS/MS）已成为许多临床类固醇应用的首选分析技术，而衍生化和高效的样品前处理是突破灵敏度和基质耐受性瓶颈的关键。\n\n本文系统总结了近年来类固醇检测领域的创新方法和前沿应用：按官能团分类的化学衍生化策略（羰基的肟化/腙化、羟基的氨甲酰化/酰化、针对合成类固醇乙炔基的铜催化叠氮-炔环加成（CuAAC）点击化学衍生化）；以磁固相萃取（MSPE）为代表的新型样品前处理技术，包括聚苯胺/聚吡咯/硫醇自组装涂层等功能化磁性材料、MOF基硼酸亲和吸附剂、磁泡腾片辅助离子液体微萃取、在线二维液相色谱净化、多适配体磁性微球等；衍生化与预处理、鉴定策略和检测平台相结合的多技术集成趋势，如点击化学与MSPE的集成，冷诱导相分离与串联衍生化的结合，结合Girard T衍生化-氢/氘交换-定量结构-保留关系的非靶向类固醇组学鉴定，以及微流控细胞类固醇生成芯片等新兴平台。\n\n最后，讨论了该领域面临的基质效应、异构体分化和标准缺乏等挑战，并提出了绿色预处理、自动化高通量分析、现场检测和机器学习辅助识别等未来发展方向。本综述旨在为类固醇检测领域的研究人员提供系统的技术参考，推动该领域向更高灵敏度、更高选择性、更高通量方向发展。",
+      "tldr": "然而，类固醇在生物和食品基质中的浓度极低，结构高度相似，并且缺乏易于电离的官能团，因此它们的高灵敏度和高选择性分析长期以来一直具有挑战性。",
+      "card_summary": "然而，类固醇在生物和食品基质中的浓度极低，结构高度相似，并且缺乏易于电离的官能团，因此它们的高灵敏度和高选择性分析长期以来一直具有挑战性。",
+      "problem": "然而，类固醇在生物和食品基质中的浓度极低，结构高度相似，并且缺乏易于电离的官能团，因此它们的高灵敏度和高选择性分析长期以来一直具有挑战性。",
+      "model": "自动中文编译"
+    },
+    "source_type": "openalex",
+    "created": 1798267014817,
+    "updated": 1798267014817
   },
   {
     "id": "item_203f54f22471",
@@ -1719,6 +1806,50 @@
     "source_type": "rss",
     "created": 1798094456682,
     "updated": 1798094456682
+  },
+  {
+    "id": "item_ea40846254f8",
+    "date": "2026-12-23",
+    "fetched_date": "2026-12-26",
+    "col": "paper",
+    "title": "Metal–Organic Frameworks as Emerging Sensing Platforms for Neurochemical Detection: Progress, Strategies and Future Perspectives",
+    "sum": "准确可靠的神经化学检测对于理解和研究神经功能以及推进神经和精神疾病的研究工作至关重要。",
+    "full_text": "Accurate and reliable neurochemical detection is essential for understanding and investigating neural function and advancing research efforts into neurological and psychiatric disorders. However, it remains a major challenge in analytical chemistry and clinical diagnostics, as conventional methods are often slow, expensive, and incompatible for real-time, on-site and in vivo monitoring applications. Metal–organic frameworks (MOFs), characterized by their tunable porosity, versatile compositions, and functionalizable interfaces, offer promising interfaces for sensitive and selective sensing. This review critically examines recent advances in MOF-based electrochemical, optical, and hybrid sensors for neurochemical detection, with an emphasis on how material design and functionalization influence detection mechanisms and analytical performance. Particular attention is paid to key target analytes along with MOF composites incorporating graphene, MXenes, and nanoparticles; MOF-on-MOF hetero-structures; and aptamer-functionalized architectures. Representative sensing studies are compared in terms of detection limits, linear ranges, selectivity, and applicability to biological samples. Prominent challenges include framework stability in physiological media, interfacial conductivity, fouling, fabrication reproducibility, transport delay, and uncertain interpretation of peripheral measurements. Promising advancements in AI-assisted MOF design, multiplexed sensing and integrated microfluidics, machine learning (ML)-assisted analysis, closed-loop systems, and wearable and implantable platforms are also discussed. Moreover, key validation requirements for biological and point-of-care (POC) applications are highlighted, including matrix-matched testing, reference-method comparisons, and independent replication. By connecting materials engineering advances with real-world analytical requirements, this review identifies the potential and priorities for developing robust, reproducible, and clinically relevant MOF-based neurochemical monitoring technologies.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "Chemosensors",
+    "url": "https://doi.org/10.3390/chemosensors0004722858",
+    "pdf_url": "https://doi.org/10.3390/chemosensors0004722858",
+    "code_url": "",
+    "rel": "OpenAlex · AI + 微流控核心研究",
+    "tags": [
+      "AI+微流控",
+      "液滴",
+      "Chemosensors"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Zina Fredj, Baljit Singh",
+      "journal": "Chemosensors",
+      "year": "2026",
+      "doi": "10.3390/chemosensors0004722858",
+      "cited_by": 0,
+      "is_oa": true
+    },
+    "ai": {
+      "title_zh": "金属有机框架作为神经化学检测的新兴传感平台：进展、策略和未来展望",
+      "abstract_zh": "准确可靠的神经化学检测对于理解和研究神经功能以及推进神经和精神疾病的研究工作至关重要。然而，这仍然是分析化学和临床诊断领域的一个重大挑战，因为传统方法通常速度慢、成本高，并且不适合实时、现场和体内监测应用。金属有机框架（MOF）以其可调节的孔隙率、多功能的成分和可功能化的界面为特征，为灵敏和选择性传感提供了有前景的界面。这篇综述批判性地审视了用于神经化学检测的基于 MOF 的电化学、光学和混合传感器的最新进展，重点是材料设计和功能化如何影响检测机制和分析性能。特别关注关键目标分析物以及含有石墨烯、MXene 和纳米颗粒的 MOF 复合材料； MOF-on-MOF异质结构；和适体功能化架构。代表性的传感研究在检测限、线性范围、选择性和对生物样品的适用性方面进行了比较。突出的挑战包括生理介质中的框架稳定性、界面电导率、污垢、制造再现性、传输延迟和外围测量的不确定解释。\n\n还讨论了人工智能辅助 MOF 设计、多重传感和集成微流体、机器学习 (ML) 辅助分析、闭环系统以及可穿戴和植入平台方面的有前途的进步。此外，还强调了生物和即时护理 (POC) 应用的关键验证要求，包括基质匹配测试、参考方法比较和独立复制。通过将材料工程的进步与现实世界的分析要求联系起来，本综述确定了开发稳健、可重复且临床相关的基于 MOF 的神经化学监测技术的潜力和优先事项。",
+      "tldr": "准确可靠的神经化学检测对于理解和研究神经功能以及推进神经和精神疾病的研究工作至关重要。",
+      "card_summary": "准确可靠的神经化学检测对于理解和研究神经功能以及推进神经和精神疾病的研究工作至关重要。",
+      "problem": "然而，这仍然是分析化学和临床诊断领域的一个重大挑战，因为传统方法通常速度慢、成本高，并且不适合实时、现场和体内监测应用。",
+      "model": "自动中文编译"
+    },
+    "source_type": "openalex",
+    "created": 1798267014818,
+    "updated": 1798267014818
   },
   {
     "id": "item_f30e2af2818d",
@@ -43388,7 +43519,7 @@
       "journal": "Nature",
       "year": "2024",
       "doi": "10.1038/s41586-024-07823-0",
-      "cited_by": 37,
+      "cited_by": 38,
       "is_oa": true
     },
     "ai": {
