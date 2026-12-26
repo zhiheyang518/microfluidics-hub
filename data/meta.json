@@ -1,16 +1,16 @@
 {
-  "last_fetch": "2026-12-25T14:58:36",
-  "project_fetch": "2026-12-25T16:20:01+08:00",
-  "total_items": 1155,
-  "new_items": 18,
+  "last_fetch": "2026-12-26T10:40:34",
+  "project_fetch": "2026-12-26T10:40:34+08:00",
+  "total_items": 1169,
+  "new_items": 14,
   "ai_summarized": 0,
-  "zh_translated": 18,
+  "zh_translated": 14,
   "ai_errors": [],
   "llm_ready": false,
   "briefing": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "headline": "四个研发方向，哪些问题值得跟进？",
-    "lead": "资料更新至 2026-12-25。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。",
+    "lead": "资料更新至 2026-12-26。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。",
     "sections": [
       {
         "key": "cap",
@@ -119,12 +119,12 @@
     ],
     "mode": "structured_synthesis",
     "model": "本地资料整理",
-    "generated_at": "2026-12-25T14:58:35"
+    "generated_at": "2026-12-26T10:40:34"
   },
   "daily_summary": [
     {
       "title": "四个研发方向，哪些问题值得跟进？",
-      "text": "资料更新至 2026-12-25。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。"
+      "text": "资料更新至 2026-12-26。下方日期为论文或专利的发布日期。招标截止时间和会议日程可在「项目」中查看。"
     },
     {
       "title": "受热后何时释放灭火剂？",
@@ -146,18 +146,18 @@
   "weekly_archive": [
     {
       "week": "2026-W52",
-      "span": "12-21 ~ 12-25",
+      "span": "12-21 ~ 12-26",
       "counts": {
-        "total": 156,
-        "company": 8,
+        "total": 168,
+        "company": 9,
         "funding": 0,
         "patent": 0,
         "clinical": 3,
         "paper": 37,
         "tool": 0,
-        "ai": 108
+        "ai": 119
       },
-      "overview": "本周共收录 156 条资料。其中企业、融资与专利动态 8 条，临床试验 3 项，论文与专题 37 篇，开源工具 0 个，人工智能与行业资讯 108 条。",
+      "overview": "本周共收录 168 条资料。其中企业、融资与专利动态 9 条，临床试验 3 项，论文与专题 37 篇，开源工具 0 个，人工智能与行业资讯 119 条。",
       "highlights": [
         {
           "id": "item_640309992f5f",
@@ -168,12 +168,12 @@
           "summary": "采购单位：山西省疾病预防控制中心。中标 93.96 万元。供应商：北京宇昊鸿阳科技有限公司。"
         },
         {
-          "id": "item_68662814c1df",
+          "id": "item_80044e5d491e",
           "col": "company",
-          "date": "2026-12-24",
+          "date": "2026-12-25",
           "src": "中国政府采购网",
-          "title": "北京大学光电微流控系统采购项目废标公告",
-          "summary": "采购单位：北京大学。"
+          "title": "北京大学光电微流控系统采购项目公开招标公告",
+          "summary": "采购单位：北京大学。预算 43 万元。领标截止：2027-01-04。投标截止：2027-01-15 14:00。"
         },
         {
           "id": "item_464ba721544d",
@@ -229,16 +229,16 @@
       "week": "2026-W51",
       "span": "12-14 ~ 12-20",
       "counts": {
-        "total": 274,
+        "total": 276,
         "company": 27,
         "funding": 1,
         "patent": 0,
         "clinical": 8,
         "paper": 77,
         "tool": 0,
-        "ai": 162
+        "ai": 164
       },
-      "overview": "本周共收录 274 条资料。其中企业、融资与专利动态 27 条，临床试验 8 项，论文与专题 77 篇，开源工具 0 个，人工智能与行业资讯 162 条。",
+      "overview": "本周共收录 276 条资料。其中企业、融资与专利动态 27 条，临床试验 8 项，论文与专题 77 篇，开源工具 0 个，人工智能与行业资讯 164 条。",
       "highlights": [
         {
           "id": "item_a1a39f7bccbf",
@@ -819,10 +819,19 @@
   ],
   "sources": [
     {
+      "source": "HuggingFace Daily Papers",
+      "status": "ok",
+      "count": 6
+    },
+    {
+      "source": "PubMed",
+      "status": "ok",
+      "count": 8
+    },
+    {
       "source": "顶刊追踪: Lab on a Chip (RSC 顶刊)",
-      "count": 0,
-      "status": "warn",
-      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+      "status": "ok",
+      "count": 6
     },
     {
       "source": "顶刊追踪: Microsystems & Nanoengineering (Nature)",
@@ -879,12 +888,7 @@
       "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
     },
     {
-      "source": "HuggingFace Daily Papers",
-      "status": "ok",
-      "count": 6
-    },
-    {
-      "source": "PubMed",
+      "source": "ClinicalTrials.gov 临床试验",
       "status": "ok",
       "count": 8
     },
@@ -916,7 +920,7 @@
     {
       "source": "RSS: 器官芯片与 FDA/NMPA 监管动态",
       "status": "ok",
-      "count": 0
+      "count": 2
     },
     {
       "source": "RSS: 微流控与微球投融资动态",
@@ -930,8 +934,9 @@
     },
     {
       "source": "RSS: Nature 综合科研动态",
-      "status": "ok",
-      "count": 6
+      "count": 0,
+      "status": "error",
+      "error": "HTTP 503"
     },
     {
       "source": "RSS: 微流控芯片与工艺专利动态",
@@ -939,7 +944,7 @@
       "count": 0
     },
     {
-      "source": "RSS: bioRxiv Bioengineering（免费预印本）",
+      "source": "RSS: Micromachines（开放获取微流控期刊）",
       "status": "ok",
       "count": 6
     },
@@ -954,24 +959,9 @@
       "count": 6
     },
     {
-      "source": "RSS: Micromachines（开放获取微流控期刊）",
+      "source": "RSS: bioRxiv Bioengineering（免费预印本）",
       "status": "ok",
       "count": 6
-    },
-    {
-      "source": "RSS: AI 制药与自动化实验公司动态",
-      "status": "ok",
-      "count": 0
-    },
-    {
-      "source": "RSS: 全球微流控产业报道（国际）",
-      "status": "ok",
-      "count": 6
-    },
-    {
-      "source": "RSS: 储能消防与全氟己酮招采动态（中文）",
-      "status": "ok",
-      "count": 0
     },
     {
       "source": "RSS: 量子位 QbitAI",
@@ -979,14 +969,24 @@
       "count": 8
     },
     {
-      "source": "RSS: MOF与微球设备招采动态（中文）",
+      "source": "RSS: 全球微流控产业报道（国际）",
+      "status": "ok",
+      "count": 8
+    },
+    {
+      "source": "RSS: 储能消防与全氟己酮招采动态（中文）",
       "status": "ok",
       "count": 0
     },
     {
-      "source": "ClinicalTrials.gov 临床试验",
+      "source": "RSS: AI 制药与自动化实验公司动态",
       "status": "ok",
-      "count": 8
+      "count": 6
+    },
+    {
+      "source": "RSS: MOF与微球设备招采动态（中文）",
+      "status": "ok",
+      "count": 0
     },
     {
       "source": "GitHub 开源: 微流控仿真与芯片开源工具",
@@ -1015,20 +1015,14 @@
     },
     {
       "source": "OpenAlex: 项目追踪 · 金属有机框架连续合成",
-      "status": "warn",
-      "count": 0,
-      "error": "HTTP 429，服务端要求长时间等待，本站本轮已暂停"
-    },
-    {
-      "source": "Crossref: 项目追踪 · 金属有机框架连续合成",
       "status": "ok",
-      "count": 1
+      "count": 4
     },
     {
       "source": "OpenAlex: 项目追踪 · MOF-801/UiO-66/ZIF-8 微流控合成与时空产率",
       "status": "warn",
       "count": 0,
-      "error": "本轮跳过，本站已暂停（HTTP 429，服务端要求长时间等待）"
+      "error": "HTTP 429，服务端要求长时间等待，本站本轮已暂停"
     },
     {
       "source": "Crossref: 项目追踪 · MOF-801/UiO-66/ZIF-8 微流控合成与时空产率",
@@ -1105,9 +1099,8 @@
     },
     {
       "source": "Crossref: 项目追踪 · 工艺与设备",
-      "count": 0,
-      "status": "error",
-      "error": "网络请求失败"
+      "status": "ok",
+      "count": 4
     },
     {
       "source": "OpenAlex: 项目追踪 · 聚苯乙烯微球",
@@ -1324,7 +1317,7 @@
       "url": "https://news.google.com/rss/search?q=%E4%BA%8C%E6%B0%A7%E5%8C%96%E7%A1%85%E5%BE%AE%E7%90%83&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 38
+      "scanned": 41
     },
     {
       "source": "项目追踪 · 产业应用 · 导电微球",
@@ -1338,14 +1331,14 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E7%90%83+%E9%87%8F%E4%BA%A7&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 61
+      "scanned": 59
     },
     {
       "source": "项目追踪 · 产业应用 · 各向异性导电膜 国产化",
       "url": "https://news.google.com/rss/search?q=%E5%90%84%E5%90%91%E5%BC%82%E6%80%A7%E5%AF%BC%E7%94%B5%E8%86%9C+%E5%9B%BD%E4%BA%A7%E5%8C%96&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 3
+      "scanned": 2
     },
     {
       "source": "项目追踪 · 产业应用 · 间隔物微球",
@@ -1359,14 +1352,14 @@
       "url": "https://news.google.com/rss/search?q=%E9%87%91%E5%B1%9E%E6%9C%89%E6%9C%BA%E6%A1%86%E6%9E%B6+%E4%BA%A7%E4%B8%9A%E5%8C%96&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 51
+      "scanned": 50
     },
     {
       "source": "项目追踪 · 产业应用 · 微反应器 产业化",
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E5%8F%8D%E5%BA%94%E5%99%A8+%E4%BA%A7%E4%B8%9A%E5%8C%96&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 62
+      "scanned": 63
     },
     {
       "source": "项目追踪 · 产业应用 · 全氟己酮 微胶囊",
@@ -1401,7 +1394,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%85%A8%E6%B0%9F%E5%B7%B1%E9%85%AE+%E6%8B%9B%E6%A0%87&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 16
+      "scanned": 15
     },
     {
       "source": "项目追踪 · 采购招标 · 储能 消防 招标",
@@ -1457,7 +1450,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E6%B5%81%E6%8E%A7+%E8%9E%8D%E8%B5%84&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 2,
-      "scanned": 67
+      "scanned": 69
     },
     {
       "source": "项目追踪 · 融资 · 单分散微球 融资",
@@ -1485,7 +1478,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E6%B5%81%E6%8E%A7%E8%8A%AF%E7%89%87+%E4%B8%93%E5%88%A9&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 53
+      "scanned": 52
     },
     {
       "source": "项目追踪 · 专利 · 导电微球 专利",
@@ -1549,27 +1542,15 @@
       "count": 0,
       "status": "ok",
       "scanned": 1
-    },
-    {
-      "source": "项目追踪 · 中国政府采购网定向补抓",
-      "url": "https://www.ccgp.gov.cn/",
-      "status": "ok",
-      "count": 7,
-      "scanned": 27,
-      "failed": 0,
-      "added": 1,
-      "updated": 0,
-      "retried": 2,
-      "recovered": 2
     }
   ],
   "rate_limits": {
     "api.openalex.org": {
-      "requests": 1,
+      "requests": 4,
       "http_429": 1,
       "retries": 0,
       "recovered": 0,
-      "skipped": 25,
+      "skipped": 23,
       "stopped": "HTTP 429，服务端要求长时间等待"
     }
   },
