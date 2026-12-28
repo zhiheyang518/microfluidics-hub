@@ -1,5 +1,53 @@
 [
   {
+    "id": "item_5eeac3f922ac",
+    "date": "2026-12-28",
+    "fetched_date": "2026-12-28",
+    "col": "company",
+    "title": "宁夏煤业MTP改造项目分子筛、瓷球采购公开招标项目招标公告",
+    "sum": "按公告标题收录。预算、投标截止时间和后续变更请核对原发布页。",
+    "full_text": "招标人：国家能源集团宁夏煤业有限责任公司 地址：宁夏回族自治区银川市北京中路168号 邮 编：750011 联系人：李志钢 电话：0951-6971016 电子邮箱：15012292@ceic.com 招标代理机构：国家能源集团国际工程咨询有限公司 地址：宁夏回族自治区银川市北京中路168号 邮 编：750011 联系人：胡博文 电话：0951-6970892 电子邮箱：15102390@chnenergy.com.cn 国能e招客服电话：010-58131370",
+    "nature": "线索",
+    "verify": "warn",
+    "src": "国能 e 招",
+    "url": "https://www.chnenergybidding.com.cn/bidweb/001/001002/001002001/20261228/081e5a3a-a728-446e-82df-a20d250d0047.html",
+    "pdf_url": "",
+    "code_url": "",
+    "rel": "央企公开招标",
+    "tags": [
+      "项目追踪",
+      "采购招标"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {},
+    "source_type": "project",
+    "ai": {
+      "title_zh": "宁夏煤业MTP改造项目分子筛、瓷球采购公开招标项目招标公告",
+      "card_summary": "领标截止：2027-01-03 16:00。投标截止：2027-01-18 09:00。",
+      "abstract_zh": "招标人：国家能源集团宁夏煤业有限责任公司 地址：宁夏回族自治区银川市北京中路168号 邮 编：750011 联系人：李志钢 电话：0951-6971016 电子邮箱：15012292@ceic.com 招标代理机构：国家能源集团国际工程咨询有限公司 地址：宁夏回族自治区银川市北京中路168号 邮 编：750011 联系人：胡博文 电话：0951-6970892 电子邮箱：15102390@chnenergy.com.cn 国能e招客服电话：010-58131370",
+      "model": "公开来源摘要",
+      "tldr": "领标截止：2027-01-03 16:00。投标截止：2027-01-18 09:00。"
+    },
+    "project": {
+      "kind": "bid",
+      "origin": "央企公开招标",
+      "deadline": "2027-01-18 09:00",
+      "fileEnd": "2027-01-03 16:00",
+      "fileStart": "2026-12-29 09:00",
+      "number": "CEZB260410455",
+      "topics": [
+        "mof"
+      ],
+      "primary": "https://www.chnenergybidding.com.cn/bidweb/001/001002/001002001/20261228/081e5a3a-a728-446e-82df-a20d250d0047.html",
+      "checked": "2026-12-28"
+    },
+    "created": 1798442444935,
+    "updated": 1798442444935
+  },
+  {
     "id": "item_026135c38645",
     "date": "2026-12-27",
     "fetched_date": "2026-12-28",
@@ -2446,6 +2494,132 @@
     "updated": 1798094456682
   },
   {
+    "id": "item_36f56c7bf14d",
+    "date": "2026-12-23",
+    "fetched_date": "2026-12-28",
+    "col": "ai",
+    "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+    "sum": "NPU 经验有限的用户可能不确定当结果与 GPU 基准不同时应更改什么。",
+    "full_text": "Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates. For AI infrastructure engineers, reproducing, diagnosing, and fixing these discrepancies across software versions can be time-consuming. Users with limited NPU experience may be unsure what to change when their results differ from a GPU baseline. We introduce NumericBridge, an open-source framework for diagnosing and mitigating numerical discrepancies across inference, supervised fine-tuning, and reinforcement learning. Given a single natural-language request, an agent can autonomously adapt both environments, run experiments, identify the cause, implement and verify a fix, and draft an upstream pull request. We also establish an open community where developers extend shared cases with new measurements, tests, and fixes that agents can reuse in later investigations. By December 2026, the NumericBridge community had documented 1,109 cases, 677 issues, and 279 validated repairs. Contributors had also submitted 45 pull and merge requests to 21 upstream projects, with three already merged.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers（▲11）",
+    "url": "https://huggingface.co/papers/2612.41334",
+    "pdf_url": "https://arxiv.org/pdf/2612.41334.pdf",
+    "code_url": "https://github.com/FreedomIntelligence/NumericBridge",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Xinyuan Xie, Zheng Yu, Ruijie Zhang, Yibo Feng, Peizheng Yuan, Yexing Zhang, Xinfei Deng, Shuncai Wang",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.41334",
+      "upvotes": 11
+    },
+    "ai": {
+      "title_zh": "NumericBridge：大规模减少现有 GPU 和 NPU 堆栈中的数值差异",
+      "abstract_zh": "在现有 GPU 和 NPU 堆栈之间移动大语言模型可以改变它们的预测和参数更新。对于人工智能基础设施工程师来说，重现、诊断和修复这些软件版本之间的差异可能非常耗时。 NPU 经验有限的用户可能不确定当结果与 GPU 基准不同时应更改什么。我们引入 NumericBridge，这是一个开源框架，用于诊断和减轻推理、监督微调和强化学习之间的数值差异。给定一个自然语言请求，代理可以自主适应两种环境，运行实验，识别原因，实施和验证修复，并起草上游拉取请求。我们还建立了一个开放社区，开发人员可以通过新的测量、测试和修复来扩展共享案例，代理可以在以后的调查中重复使用这些案例。截至 2026 年 12 月，NumericBridge 社区已记录了 1,109 个案例、677 个问题和 279 个经过验证的修复。贡献者还向 21 个上游项目提交了 45 个拉取和合并请求，其中 3 个已经合并。",
+      "tldr": "NPU 经验有限的用户可能不确定当结果与 GPU 基准不同时应更改什么。",
+      "card_summary": "NPU 经验有限的用户可能不确定当结果与 GPU 基准不同时应更改什么。",
+      "model": "自动中文编译"
+    },
+    "source_type": "huggingface",
+    "created": 1798442439688,
+    "updated": 1798442439688
+  },
+  {
+    "id": "item_21c65bf5f591",
+    "date": "2026-12-23",
+    "fetched_date": "2026-12-28",
+    "col": "ai",
+    "title": "Where Ribs Meet Walls: Junction Evidence for CAD Agents on Partially Scanned Thin-Walled Parts",
+    "sum": "JunctionAgent 让智能体逐个检查其模型路口，并为其提供检查所需的路口证据：一种无需训练的工具，可以将候选对象的每个路口切开，与扫描进行比较，并为每个路口返回一个结论，说明扫描无法决定的地方。",
+    "full_text": "Coding agents can now write editable CAD programs for 3D scans, yet on thin-walled parts they get the overall shape right and the junctions wrong: where walls, ribs and bosses meet, fillets are left sharp, ribs stop short of their wall, and gussets go missing. Such errors barely change IoU or Chamfer distance, so neither the agent nor standard benchmarks see them. JunctionAgent makes the agent review its model junction by junction and gives it junction evidence for the review: a training-free tool that cuts every junction of the candidate across its seam, compares it with the scan, and returns one verdict per junction, stating where the scan cannot decide. To measure the effect we build TWJ: thin-walled parts with ground-truth junctions, a virtual scanner, and validated junction metrics. In paired tests fixed in advance, JunctionAgent makes 65% fewer junction errors than a frontier coding agent on 112 test parts (615 to 217) and raises the share of models with no junction error from 75% to 86%, at similar run time; existing reconstruction methods reach about 1%. The gain replicates on new parts and on nine part families written after the method was frozen. Controls separate the ingredients: generic measurement tools bring no detectable gain, the review removes the errors, and the evidence saves a quarter of the run time of an agent that reviews on its own. What such an agent lacks at junctions is neither skill nor tools, but a pointer to where its feedback is blind.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers",
+    "url": "https://huggingface.co/papers/2612.40423",
+    "pdf_url": "https://arxiv.org/pdf/2612.40423.pdf",
+    "code_url": "",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Shaocong Dong, Xiangjun Gao, Lihe Ding, Ping Yin, Dan Xu",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.40423",
+      "upvotes": 0
+    },
+    "ai": {
+      "title_zh": "肋骨与墙壁的交接处：CAD 智能体在部分扫描的薄壁零件上的连接证据",
+      "abstract_zh": "编程智能体现在可以为 3D 扫描编写可编辑的 CAD 程序，但在薄壁零件上，他们得到的整体形状是正确的，但连接处是错误的：在壁、肋骨和凸台相交的地方，圆角保持锋利，肋骨在壁附近停止，角撑板缺失。此类错误几乎不会改变 IoU 或 Chamfer 距离，因此智能体和标准基准都看不到它们。 JunctionAgent 让智能体逐个检查其模型路口，并为其提供检查所需的路口证据：一种无需训练的工具，可以将候选对象的每个路口切开，与扫描进行比较，并为每个路口返回一个结论，说明扫描无法决定的地方。为了测量效果，我们构建了 TWJ：具有真实连接的薄壁零件、虚拟扫描仪和经过验证的连接指标。在预先固定的配对测试中，JunctionAgent 在 112 个测试部分（615 到 217）上的连接错误比前沿编程智能体少 65%，并且在相似的运行时间下将没有连接错误的模型比例从 75% 提高到 86%；现有的重建方法达到1%左右。该增益会在新部件和方法冻结后编写的九个部件族上复制。控件将成分分开：通用测量工具不会带来可检测到的增益，审查消除了错误，并且证据节省了自行审查的智能体运行时间的四分之一。\n\n这样的智能体在路口缺乏的既不是技能，也不是工具，而是指向其反馈盲目的地方的指针。",
+      "tldr": "JunctionAgent 让智能体逐个检查其模型路口，并为其提供检查所需的路口证据：一种无需训练的工具，可以将候选对象的每个路口切开，与扫描进行比较，并为每个路口返回一个结论，说明扫描无法决定的地方。",
+      "card_summary": "JunctionAgent 让智能体逐个检查其模型路口，并为其提供检查所需的路口证据：一种无需训练的工具，可以将候选对象的每个路口切开，与扫描进行比较，并为每个路口返回一个结论，说明扫描无法决定的地方。",
+      "model": "自动中文编译"
+    },
+    "source_type": "huggingface",
+    "created": 1798442439688,
+    "updated": 1798442439688
+  },
+  {
+    "id": "item_03bd5922efb1",
+    "date": "2026-12-23",
+    "fetched_date": "2026-12-28",
+    "col": "ai",
+    "title": "HOI-World: Joint Video and 4D Geometry Generation for Hand-Object Interaction",
+    "sum": "我们提出了 HOI-World，它通过使用点云潜在分支扩展预训练的潜在视频扩散模型，并将视频和几何去噪在统一的潜在空间中，从而弥补了这一差距。",
+    "full_text": "Forecasting hand-object interaction (HOI) in 4D is challenging because severe occlusion and limited HOI annotations make it difficult to learn broad interaction priors from task-specific datasets alone. Meanwhile, large-scale video generation models encode rich semantic and motion regularities, but these priors are not directly accessible for geometry-aware HOI reasoning due to a representation gap between 2D video latents and explicit 3D interaction states. We present HOI-World, which bridges this gap by extending a pretrained latent video diffusion model with a point-cloud latent branch and denoising video and geometry together in a unified latent space. We represent geometry as canonicalized 4D point clouds in which every point carries its current position, its position in the first frame, and a hand/object identity marker, enabling joint prediction of future RGB videos and aligned geometric states with built-in temporal correspondence. A lightweight post-processing stage further recovers structured interaction parameters, including rigid object motion and MANO hand parameters. Extensive experiments show that HOI-World improves contact consistency and reduces interpenetration over prior HOI motion generators. Starting from the same first frame, different prompts lead to different futures in both video and 3D.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers",
+    "url": "https://huggingface.co/papers/2612.40471",
+    "pdf_url": "https://arxiv.org/pdf/2612.40471.pdf",
+    "code_url": "",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Shaocong Dong, Lihe Ding, Feiyu Yao, Chenxiao Yang, Li Yi, Dan Xu",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.40471",
+      "upvotes": 0
+    },
+    "ai": {
+      "title_zh": "HOI-World：用于手-物体交互的联合视频和 4D 几何生成",
+      "abstract_zh": "预测 4D 中的手部物体交互 (HOI) 具有挑战性，因为严重的遮挡和有限的 HOI 注释使得仅从特定于任务的数据集学习广泛的交互先验变得困难。同时，大规模视频生成模型编码丰富的语义和运动规律，但由于 2D 视频潜在和显式 3D 交互状态之间的表示差距，这些先验无法直接用于几何感知 HOI 推理。我们提出了 HOI-World，它通过使用点云潜在分支扩展预训练的潜在视频扩散模型，并将视频和几何去噪在统一的潜在空间中，从而弥补了这一差距。我们将几何体表示为规范化的 4D 点云，其中每个点都带有其当前位置、第一帧中的位置以及手/物体身份标记，从而能够联合预测未来的 RGB 视频并通过内置时间对应关系对齐几何状态。轻量级后处理阶段进一步恢复结构化交互参数，包括刚性物体运动和 MANO 手部参数。大量实验表明，与之前的 HOI 运动发生器相比，HOI-World 提高了接触一致性并减少了相互渗透。从相同的第一帧开始，不同的提示会导致视频和 3D 的不同未来。",
+      "tldr": "我们提出了 HOI-World，它通过使用点云潜在分支扩展预训练的潜在视频扩散模型，并将视频和几何去噪在统一的潜在空间中，从而弥补了这一差距。",
+      "card_summary": "我们提出了 HOI-World，它通过使用点云潜在分支扩展预训练的潜在视频扩散模型，并将视频和几何去噪在统一的潜在空间中，从而弥补了这一差距。",
+      "model": "自动中文编译"
+    },
+    "source_type": "huggingface",
+    "created": 1798442439688,
+    "updated": 1798442439688
+  },
+  {
     "id": "item_418c7b352bc9",
     "date": "2026-12-23",
     "fetched_date": "2026-12-27",
@@ -4023,6 +4197,51 @@
     "source_type": "rss",
     "created": 1797994407314,
     "updated": 1797994407314
+  },
+  {
+    "id": "item_6aed5ef3d8e7",
+    "date": "2026-12-22",
+    "fetched_date": "2026-12-28",
+    "col": "ai",
+    "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+    "sum": "我们定义指令成功率 (Instr. SR)，衡量是否实现修订的目标以及满足所有指定的执行约束；以及交互成功率 (Inter. SR)，衡量正确的任务管理操作或对口头请求的回答。",
+    "full_text": "When users speak to revise ongoing tasks, robots must plan from the state left by prior actions and switch tasks without resetting the environment. Existing vision-language-action (VLA) task-switching methods typically lack spoken interaction, while audio-conditioned robotic systems remain limited in accounting for interaction history and physical constraints. We introduce Talk2Switch, a benchmark comprising LIBERO-Goal-Switch for non-reset task switching and Audio-Switch for spoken interaction. We define Instruction Success Rate (Instr. SR), measuring whether the revised goal is achieved and all specified execution constraints are satisfied, and Interaction Success Rate (Inter. SR), measuring correct task-management actions or answers to spoken requests. We propose SHINE (Scene-memory Harness for Interaction and Non-reset Execution), an interactive agent harness whose wording, planning, verification, and recovery agents use role-specific prompts and shared time-indexed scene memory to guide a VLA executor. We further develop a recursive self-improvement (RSI) pipeline that refines demonstration collection through failure feedback, providing data to adapt the VLA executor to non-reset task switching. With a fine-tuned π_{0.5} executor, SHINE improves Instr. SR on LIBERO-Goal-Switch by 63.83% (absolute) over the original π_{0.5}. On Audio-Switch, SHINE improves Inter. SR by 41.19% (absolute) over the ASR+Agent baseline for spoken interaction.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers（▲17）",
+    "url": "https://huggingface.co/papers/2612.37610",
+    "pdf_url": "https://arxiv.org/pdf/2612.37610.pdf",
+    "code_url": "",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿",
+      "vision-language-action (VLA)",
+      "task-switching",
+      "audio-conditioned robotic systems"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Geyi Fan, Yuji Wang, Yi Su, Tong Zhang, Shilin Ma, Mu Lin, Peilang Zou, Yansong Tang",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.37610",
+      "upvotes": 17
+    },
+    "ai": {
+      "model": "HuggingFace Daily",
+      "title_zh": "说话、计划、切换：针对不断变化的用户意图采取行动的基准和交互式智能体工具",
+      "abstract_zh": "当用户要求修改正在进行的任务时，机器人必须根据先前操作留下的状态进行计划，并在不重置环境的情况下切换任务。现有的视觉-语言-动作（VLA）任务切换方法通常缺乏语音交互，而音频调节机器人系统在解释交互历史和物理约束方面仍然受到限制。我们介绍 Talk2Switch，这是一个基准测试，包括用于非重置任务切换的 LIBERO-Goal-Switch 和用于语音交互的 Audio-Switch。我们定义指令成功率 (Instr. SR)，衡量是否实现修订的目标以及满足所有指定的执行约束；以及交互成功率 (Inter. SR)，衡量正确的任务管理操作或对口头请求的回答。我们提出了 SHINE（用于交互和非重置执行的场景记忆线束），这是一种交互式智能体运行框架，其措辞、规划、验证和恢复智能体使用特定于角色的提示和共享时间索引场景内存来指导 VLA 执行器。我们进一步开发了递归自我改进（RSI）管道，通过故障反馈完善演示收集，提供数据以使VLA执行器适应非重置任务切换。通过微调 π_{0.5} 执行器，SHINE 改进了 Instr。 LIBERO-Goal-Switch 上的 SR 比原始 π_{0.5} 提高了 63.83%（绝对值）。在音频切换方面，SHINE 改进了 Inter。\n\n与语音交互的 ASR+Agent 基线相比，SR 提高了 41.19%（绝对值）。",
+      "tldr": "我们定义指令成功率 (Instr. SR)，衡量是否实现修订的目标以及满足所有指定的执行约束；以及交互成功率 (Inter. SR)，衡量正确的任务管理操作或对口头请求的回答。",
+      "card_summary": "我们定义指令成功率 (Instr. SR)，衡量是否实现修订的目标以及满足所有指定的执行约束；以及交互成功率 (Inter. SR)，衡量正确的任务管理操作或对口头请求的回答。"
+    },
+    "source_type": "huggingface",
+    "created": 1798442439688,
+    "updated": 1798442439688
   },
   {
     "id": "item_761020580ada",
@@ -5873,6 +6092,48 @@
     "updated": 1797910200093
   },
   {
+    "id": "item_bf97d6b1405e",
+    "date": "2026-12-21",
+    "fetched_date": "2026-12-28",
+    "col": "ai",
+    "title": "UniVA-Skill: A Full-Stack Agent Harness for Video Production Automation",
+    "sum": "视频模型现在可以渲染广告或短片中的镜头。",
+    "full_text": "Video models can now render shots that hold up in an advertisement or a short film. A single prompt still rarely yields a film that a client would accept. Commercial work must follow the brief, keep production craft consistent across shots, and remain accountable and editable after delivery. We present UniVA-Skill, an open-source full-stack harness that equips the UniVA Plan-Act agent for this kind of production. The harness packages production knowledge as 99 Skills and seven Pipelines over 33 media tools. One protocol serves coding agents, a resumable service, and a Web timeline editor. Two mechanisms carry a creator's decisions from brief to film. Skill-to-Workflow Planning turns the brief into a storyboard for review, an execution contract with frozen prompts, and checks for the output. Approval-Bound Execution lets a media call run only if it matches the plan version that a person approved. In two paired Seedance 2.5 examples, the planned films meet 16 of 16 brief criteria and direct generations meet 11 of 16. Only the planned films show the pursuit across cuts and the camera entering a noodle bar. The same records also locate a failure. At 12.75 s, the chase film cuts within a camera move that the plan and the request both specify as continuous.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers（▲3）",
+    "url": "https://huggingface.co/papers/2612.37753",
+    "pdf_url": "https://arxiv.org/pdf/2612.37753.pdf",
+    "code_url": "https://github.com/UniVA-Verse/Univa-Skill",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Minghui Guo, Linghao Liu, Meng Luo, Bobo Li, Hao Fei",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.37753",
+      "upvotes": 3
+    },
+    "ai": {
+      "title_zh": "UniVA-Skill：用于视频制作自动化的全栈智能体工具",
+      "abstract_zh": "视频模型现在可以渲染广告或短片中的镜头。单一的提示仍然很少产生客户会接受的电影。商业作品必须遵循概要，保持各个镜头的制作工艺一致，并在交付后保持负责和可编辑。我们推出了 UniVA-Skill，这是一种开源全栈工具，为 UniVA Plan-Act 智能体配备了此类生产。该工具将制作知识打包为 99 项技能和 7 个管道，超过 33 种媒体工具。一种协议提供编程智能体、可恢复服务和 Web 时间轴编辑器。创作者的决定从短片到电影有两种机制。技能到工作流程规划将简报变成供审查的故事板、带有冻结提示的执行合同，并检查输出。仅当媒体通话与某人批准的计划版本匹配时，批准限制执行才允许其运行。在两个配对的 Seedance 2.5 示例中，计划的影片满足 16 个简短标准中的 16 个，直接生成满足 16 个标准中的 11 个。只有计划的影片显示了跨越剪辑的追逐以及摄像机进入面条店的情况。同样的记录也能定位故障。在 12.75 秒处，追逐影片在计划和请求均指定为连续的摄像机移动内进行剪辑。",
+      "tldr": "视频模型现在可以渲染广告或短片中的镜头。",
+      "card_summary": "视频模型现在可以渲染广告或短片中的镜头。",
+      "model": "自动中文编译"
+    },
+    "source_type": "huggingface",
+    "created": 1798442439688,
+    "updated": 1798442439688
+  },
+  {
     "id": "item_b3573204f7a3",
     "date": "2026-12-21",
     "fetched_date": "2026-12-25",
@@ -7221,6 +7482,48 @@
     "source_type": "rss",
     "created": 1797832571209,
     "updated": 1797832571209
+  },
+  {
+    "id": "item_192d1b8f77b2",
+    "date": "2026-12-20",
+    "fetched_date": "2026-12-28",
+    "col": "ai",
+    "title": "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech",
+    "sum": "在冻结的 27B 和 313B 专家混合 (MoE) 主干中，它更新了不到 1% 的参数，文本路径漂移为零，实现 4.30 倍实时统一语音理解和合成，而全双工权重对称性将可训练参数减少了 44.7%，并提供 160 毫秒的第一声响应。",
+    "full_text": "Bridging modalities matters. It determines how a large language model (LLM) perceives, reasons over, and acts upon continuous sensory streams without sacrificing post-trained intelligence. Yet prevailing designs either force the LLM to swallow raw tokens via brute-force alignment that degrades reasoning, or chain frozen models through discrete text harnesses that strip paralinguistic cues, sever gradients, and enforce turn-by-turn waiting. Observing that frozen linear layers backpropagate exact input-activation gradients while concurrent listening and speaking share one linguistic-acoustic prior across separate causal histories, we introduce Skydive Duo, a differentiable latent bridging framework. Skydive Duo couples a frozen LLM with a lightweight speech tower via layer-wise low-rank additive projections, and reuses that single frozen LLM and shared speech tower across four state-isolated lockstep streams trained on natural two-track dialogues with non-destructive silence gating. Across frozen 27B and 313B Mixture-of-Experts (MoE) backbones, it updates under 1% of parameters with zero text-path drift for 4.30x real-time unified speech understanding and synthesis, while full-duplex weight symmetry cuts trainable parameters by 44.7% and delivers 160 ms first-audible responses. Even with listening-stream text emission shut off, where text relays fail, latent bridging answers unseen spoken queries, composes frozen speech experts to surpass the 130B monolith Chimera-130B, and couples frozen Wan2.1 video diffusion with a 100% frozen pi0.5 policy (15.0% lower LIBERO error), showing that foundation models need not swallow every modality when differentiable latent bridging can grow specialist organs around drift-free anchors.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers（▲4）",
+    "url": "https://huggingface.co/papers/2612.27098",
+    "pdf_url": "https://arxiv.org/pdf/2612.27098.pdf",
+    "code_url": "https://github.com/Skywalker-yqz/SkydiveDuo",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Qize Yu, Ziteng Cui, Yue Chen, Hongming Chen, Haojun Zhang, Duyu Chen, Jiarui Lu, Wenxuan Song",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.27098",
+      "upvotes": 4
+    },
+    "ai": {
+      "title_zh": "Skydive Duo：桥接，不要吞咽——用于无漂移多模态和全双工语音的可微潜在桥接",
+      "abstract_zh": "桥接方式很重要。它决定了大语言模型 (LLM) 如何感知、推理和作用于连续的感官流，而不牺牲训练后的智力。然而，流行的设计要么迫使大语言模型通过强力对齐吞下原始令牌，这会降低推理能力，要么通过离散文本控制来链接冻结模型，这些文本控制会剥离副语言线索，切断梯度，并强制逐轮等待。观察到冻结的线性层反向传播精确的输入激活梯度，同时并发听和说在不同的因果历史中共享一个语言声学先验，我们引入了 Skydive Duo，一种可微的潜在桥接框架。 Skydive Duo 通过逐层低秩加性投影将冻结的 LLM 与轻量级语音塔结合起来，并在四个状态隔离的锁步流上重复使用单个冻结的 LLM 和共享语音塔，这些流经过非破坏性静默门控的自然双轨对话训练。在冻结的 27B 和 313B 专家混合 (MoE) 主干中，它更新了不到 1% 的参数，文本路径漂移为零，实现 4.30 倍实时统一语音理解和合成，而全双工权重对称性将可训练参数减少了 44.7%，并提供 160 毫秒的第一声响应。\n\n即使在文本中继失败的聆听流文本发射关闭的情况下，潜在桥接也会回答看不见的口头查询，组成冻结语音专家以超越 130B 整体 Chimera-130B，并将冻结的 Wan2.1 视频扩散与 100% 冻结 pi0.5 策略结合起来（LIBERO 误差降低 15.0%），这表明当可微的潜在桥接可以在周围生长专业器官时，基础模型不需要吞并所有模态无漂移锚。",
+      "tldr": "在冻结的 27B 和 313B 专家混合 (MoE) 主干中，它更新了不到 1% 的参数，文本路径漂移为零，实现 4.30 倍实时统一语音理解和合成，而全双工权重对称性将可训练参数减少了 44.7%，并提供 160 毫秒的第一声响应。",
+      "card_summary": "在冻结的 27B 和 313B 专家混合 (MoE) 主干中，它更新了不到 1% 的参数，文本路径漂移为零，实现 4.30 倍实时统一语音理解和合成，而全双工权重对称性将可训练参数减少了 44.7%，并提供 160 毫秒的第一声响应。",
+      "model": "自动中文编译"
+    },
+    "source_type": "huggingface",
+    "created": 1798442439688,
+    "updated": 1798442439688
   },
   {
     "id": "item_5bbec6090719",
