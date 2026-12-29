@@ -1,6 +1,6 @@
 {
   "last_fetch": "2026-12-28T15:23:59",
-  "project_fetch": "2026-12-28T16:20:02+08:00",
+  "project_fetch": "2026-12-29T10:20:01+08:00",
   "total_items": 1197,
   "new_items": 7,
   "ai_summarized": 0,
@@ -1416,10 +1416,10 @@
       "url": "https://www.ccgp.gov.cn/",
       "status": "ok",
       "count": 6,
-      "scanned": 24,
+      "scanned": 12,
       "failed": 0,
       "added": 0,
-      "updated": 1
+      "updated": 6
     }
   ],
   "rate_limits": {},
