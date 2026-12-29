@@ -671,10 +671,100 @@
         "mof"
       ],
       "primary": "https://www.chnenergybidding.com.cn/bidweb/001/001002/001002001/20261228/081e5a3a-a728-446e-82df-a20d250d0047.html",
-      "checked": "2026-12-28"
+      "checked": "2026-12-29"
     },
     "created": 1798442444935,
     "updated": 1798442444935
+  },
+  {
+    "id": "item_0db63748c542",
+    "date": "2026-12-27",
+    "fetched_date": "2026-12-29",
+    "col": "ai",
+    "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
+    "sum": "我们发现 (1) SFT 教会模型使用循环深度，(2) 循环将 OPD 增益转向更难的数学问题，(3) 相同的 OPD 更新在后面的传递中比在第一个传递中更能提高准确性。",
+    "full_text": "Looped Transformers give each token more computation by applying the same layers repeatedly. Existing approaches typically train looped models from scratch or adapt pretrained base models to use loops. We introduce ReDAPT, a two-stage pipeline that converts fully post-trained non-recurrent Transformers into looped models with three passes through their middle layers. Supervised fine-tuning (SFT) first adapts the model to recurrence. On-policy distillation (OPD) then uses feedback on the model's own responses to help it reason more effectively with the added depth. We apply ReDAPT to six models across the Qwen3, OLMo 3, and Ministral 3 families, ranging from a 1.7B dense model to a 30B mixture-of-experts model. The average gains over the starting models are 13.4 percentage points on competition math and 19.3 points on code generation for all six models, and 17.1 points on multi-turn tool use for the four Qwen3 models. With the same training recipe, the looped models also outperform their non-recurrent counterparts in all three domains. We find that (1) SFT teaches the model to use recurrent depth, (2) recurrence shifts OPD gains toward harder math problems, and (3) the same OPD update improves accuracy more in the later passes than in the first. Together, our experiments establish ReDAPT as an effective route for converting existing reasoning models into stronger looped models.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers",
+    "url": "https://huggingface.co/papers/2612.44397",
+    "pdf_url": "https://arxiv.org/pdf/2612.44397.pdf",
+    "code_url": "",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿",
+      "Looped Transformers",
+      "recurrent depth",
+      "non-recurrent Transformers"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Yecheng Wu, Song Han, Han Cai",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.44397",
+      "upvotes": 0
+    },
+    "ai": {
+      "model": "HuggingFace Daily",
+      "title_zh": "ReDAPT：大型推理模型的循环深度适应",
+      "abstract_zh": "循环变压器通过重复应用相同的层来为每个标记提供更多的计算。现有方法通常从头开始训练循环模型或调整预训练的基础模型以使用循环。我们引入了 ReDAPT，这是一个两阶段管道，可将完全经过后训练的非循环 Transformer 转换为循环模型，并通过中间层进行三次传递。监督微调（SFT）首先使模型适应递归。然后，策略蒸馏 (OPD) 使用模型自身响应的反馈来帮助其通过增加的深度更有效地进行推理。我们将 ReDAPT 应用于 Qwen3、OLMo 3 和 Ministral 3 系列的六个模型，范围从 1.7B 密集模型到 30B 专家混合模型。与起始模型相比，所有 6 个模型在竞赛数学方面平均提高了 13.4 个百分点，在代码生成方面平均提高了 19.3 个百分点，而 4 个 Qwen3 模型在多轮工具使用方面平均提高了 17.1 个百分点。使用相同的训练方法，循环模型在所有三个领域也优于非循环模型。我们发现 (1) SFT 教会模型使用循环深度，(2) 循环将 OPD 增益转向更难的数学问题，(3) 相同的 OPD 更新在后面的传递中比在第一个传递中更能提高准确性。总之，我们的实验将 ReDAPT 确立为将现有推理模型转换为更强的循环模型的有效途径。",
+      "tldr": "我们发现 (1) SFT 教会模型使用循环深度，(2) 循环将 OPD 增益转向更难的数学问题，(3) 相同的 OPD 更新在后面的传递中比在第一个传递中更能提高准确性。",
+      "card_summary": "我们发现 (1) SFT 教会模型使用循环深度，(2) 循环将 OPD 增益转向更难的数学问题，(3) 相同的 OPD 更新在后面的传递中比在第一个传递中更能提高准确性。"
+    },
+    "source_type": "huggingface",
+    "created": 1798529918621,
+    "updated": 1798529918621
+  },
+  {
+    "id": "item_eadd31e74247",
+    "date": "2026-12-27",
+    "fetched_date": "2026-12-29",
+    "col": "ai",
+    "title": "TouchOrPose: Auditing Whether Vision-to-Touch Models See Force or Only Hand Pose",
+    "sum": "我们认为，视觉-触摸模型应该仅仅因为它比单独的手部姿势预测得更好而受到认可。",
+    "full_text": "Robots increasingly learn from human video, which shows how hands move but not how hard they press. Vision-to-touch models promise to supply this missing signal by predicting pressure from egocentric video. Yet it is unclear whether what they predict is touch at all. Pressure is correlated with hand pose, since a closed hand usually presses, so a model can score well by reading pose alone. Current metrics cannot tell the difference: on EgoTouch, one constant map per hand earns 66% of the best model's overlap score. We present TouchOrPose, a diagnostic benchmark that tests whether predicted touch goes beyond hand pose. It consists of (1) 99,374 pairs of moments in which a hand has nearly the same estimated pose but presses differently, and asks which one presses harder; (2) two references, a pose-only model and each model retrained without images, to measure what the images add; and (3) a motion-capture check that exposes gains that are only pose missed by the video-based estimator. The benchmark revises what two recent models appear to do. HOPE and TouchAnything rank 70% and 75% of pairs correctly, against 55% for pose alone, and both lose accuracy without images. But where motion capture exists, averaging the pressure of the most similar recorded poses, without images, beats HOPE and is on par with TouchAnything. When captured poses match, images still help both models, but only TouchAnything clearly beats this search. We argue that a vision-to-touch model should be credited only for what it predicts better than hand pose alone. We release our toolkit so that this can be checked before predicted touch is used to train robots. Page: https://reaganwu.github.io/TouchOrPose Code: https://github.com/ReaganWu/TouchOrPose Demo: https://huggingface.co/spaces/ReaganWZY/TouchOrPose-demo",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers",
+    "url": "https://huggingface.co/papers/2612.44071",
+    "pdf_url": "https://arxiv.org/pdf/2612.44071.pdf",
+    "code_url": "https://github.com/ReaganWu/TouchOrPose",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿",
+      "vision-to-touch models",
+      "egocentric video",
+      "pressure prediction"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Zhuoyu Wu, Wenhui Ou, Yixing Zhang, Dongjun Wu, Xuhong Qiu, Jiachi Zhang, Pei-Sze Tan, Mingze Sun",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.44071",
+      "upvotes": 0
+    },
+    "ai": {
+      "model": "HuggingFace Daily",
+      "title_zh": "TouchOrPose：审核视觉到触摸模型是否看到力或仅看到手部姿势",
+      "abstract_zh": "机器人越来越多地从人类视频中学习，视频显示手如何移动，但不显示按压力度。视觉到触摸模型有望通过预测以自我为中心的视频带来的压力来提供这种缺失的信号。但尚不清楚他们预测的是否是触摸。压力与手部姿势相关，因为闭合的手通常会按压，因此模型可以通过单独读取姿势来获得良好的分数。当前的指标无法区分差异：在 EgoTouch 上，每只手一张恒定地图可获得最佳模型重叠分数的 66%。我们推出了 TouchOrPose，这是一个诊断基准，用于测试预测的触摸是否超出了手部姿势。它由 (1) 99,374 对时刻组成，其中一只手的估计姿势几乎相同，但按压方式不同，并询问哪只手按压得更用力； (2) 两个参考，一个仅姿势模型，每个模型都在没有图像的情况下重新训练，以测量图像添加的内容； (3) 运动捕捉检查，暴露基于视频的估计器仅错过的姿势增益。该基准修改了最近两个模型的功能。 HOPE 和 TouchAnything 对配对的排名分别为 70% 和 75%，而单独姿势的排名为 55%，并且在没有图像的情况下两者都会失去准确性。但在存在动作捕捉的情况下，在没有图像的情况下对最相似的记录姿势进行平均压力，击败了 HOPE，并且与 TouchAnything 相当。当捕获的姿势匹配时，图像仍然对两个模型都有帮助，但只有 TouchAnything 明显击败了这个搜索。\n\n我们认为，视觉-触摸模型应该仅仅因为它比单独的手部姿势预测得更好而受到认可。我们发布了我们的工具包，以便可以在使用预测触摸来训练机器人之前检查这一点。页面：https://reaganwu.github.io/TouchOrPose 代码：https://github.com/ReaganWu/TouchOrPose 演示：https://huggingface.co/spaces/ReaganWZY/TouchOrPose-demo",
+      "tldr": "我们认为，视觉-触摸模型应该仅仅因为它比单独的手部姿势预测得更好而受到认可。",
+      "card_summary": "我们认为，视觉-触摸模型应该仅仅因为它比单独的手部姿势预测得更好而受到认可。"
+    },
+    "source_type": "huggingface",
+    "created": 1798529918621,
+    "updated": 1798529918621
   },
   {
     "id": "item_788dda9655bb",
@@ -1401,6 +1491,48 @@
     "source_type": "rss",
     "created": 1798252683303,
     "updated": 1798252683303
+  },
+  {
+    "id": "item_b1ed6bc1d933",
+    "date": "2026-12-25",
+    "fetched_date": "2026-12-29",
+    "col": "ai",
+    "title": "Team Agents for Multi-User Collaboration: Coordination Mechanisms and Governance",
+    "sum": "先前的调查分别检查群体互动、智能体沟通、多主体权威和隐私，很少追踪跨阶段过渡或评估边界。",
+    "full_text": "Large language model (LLM) agents fall short in group workflows because single-user designs overlook distributed knowledge, diverging goals, and asymmetric decision authority. Team agents use one or more software agents to help interdependent human members coordinate information, shared state, and joint action. Yet adding agents does not guarantee better teamwork: without cross-stage governance, they can lose attribution and approval status, leak private context across channels, and shift checking and repair onto humans. Prior surveys examine group interaction, agent communication, multi-principal authority, and privacy separately, rarely tracing cross-stage transitions or evaluation boundaries. This survey makes three contributions. First, we formalize the multi-user setting, team agent, and team-agent task. We distinguish the number of human users from the number of software agents and organize the literature around six themes. Second, we compare mechanisms for information sharing, team memory, requirement processing and task planning, collaborative execution, privacy and permission governance, and result verification and feedback reuse. We distinguish evidence from real teams, single-human studies, simulated multi-user settings, and pure-agent benchmarks, and catalog selected code and data resources. Third, we examine how locally successful mechanisms can fail across stages and outline open problems in decision-state tracking, permission continuity, commitment stability under replanning, and joint human--machine cost evaluation. This synthesis provides a basis for designing, governing, and evaluating team agents. All the related resources, including research papers, open-source data, and projects, are collected for the community in https://github.com/hw082/awesome-team-agents.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers（▲4）",
+    "url": "https://huggingface.co/papers/2612.42483",
+    "pdf_url": "https://arxiv.org/pdf/2612.42483.pdf",
+    "code_url": "https://github.com/hw082/awesome-team-agents",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Jianxing Liu, Wan Huang, Siqi Meng, Yilin Xiao, Yu Liu, Lihong Wang, Xixi Rao, Xiangkun Wang",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.42483",
+      "upvotes": 4
+    },
+    "ai": {
+      "title_zh": "多用户协作的团队智能体：协调机制和治理",
+      "abstract_zh": "大语言模型 (LLM) 智能体在小组工作流程中存在不足，因为单用户设计忽视了分布式知识、不同的目标和不对称的决策权限。团队智能体使用一个或多个软件智能体来帮助相互依赖的人类成员协调信息、共享状态和联合行动。然而，添加智能体并不能保证更好的团队合作：如果没有跨阶段治理，他们可能会失去归属和批准状态，跨渠道泄漏私人上下文，并将检查和修复转移给人类。先前的调查分别检查群体互动、智能体沟通、多主体权威和隐私，很少追踪跨阶段过渡或评估边界。这项调查做出了三项贡献。首先，我们将多用户设置、团队智能体和团队代理任务形式化。我们区分人类用户的数量和软件智能体的数量，并围绕六个主题组织文献。其次，我们比较了信息共享、团队记忆、需求处理和任务规划、协作执行、隐私和权限治理以及结果验证和反馈重用的机制。我们将证据与真实团队、单人研究、模拟多用户设置和纯智能体基准进行区分，并对选定的代码和数据资源进行分类。\n\n第三，我们研究了局部成功的机制如何跨阶段失败，并概述了决策状态跟踪、许可连续性、重新规划下的承诺稳定性以及人机联合成本评估等方面的开放问题。这种综合为设计、管理和评估团队智能体提供了基础。所有相关资源，包括研究论文、开源数据和项目，均在 https://github.com/hw082/awesome-team-agents 中为社区收集。",
+      "tldr": "先前的调查分别检查群体互动、智能体沟通、多主体权威和隐私，很少追踪跨阶段过渡或评估边界。",
+      "card_summary": "先前的调查分别检查群体互动、智能体沟通、多主体权威和隐私，很少追踪跨阶段过渡或评估边界。",
+      "model": "自动中文编译"
+    },
+    "source_type": "huggingface",
+    "created": 1798529918621,
+    "updated": 1798529918621
   },
   {
     "id": "item_868897985e13",
@@ -2152,6 +2284,51 @@
     "source_type": "rss",
     "created": 1798166717990,
     "updated": 1798166717990
+  },
+  {
+    "id": "item_15be8654d2ad",
+    "date": "2026-12-24",
+    "fetched_date": "2026-12-29",
+    "col": "ai",
+    "title": "Real-Time Computer Use Agents with Asymmetric Self-Play",
+    "sum": "4B 执行者执行 GUI 和编码操作，而 27B 主管提供计划和纠正指导、审查任务完成情况并接管困难任务。",
+    "full_text": "Computer-use agents (CUAs) increasingly solve complex tasks, but inference latency limits their use in interactive and real-time environments, which keeps changing while the agent reasons. Smaller models act faster but struggle with planning and error recovery, and pairing them with stronger models usually relies on slow, blocking orchestration. We introduce SpeedCUA, an asymmetric executor-supervisor agent designed for real-time computer use. A 4B executor performs GUI and coding actions, while a 27B supervisor provides plans and corrective guidance, reviews task completion, and takes over difficult tasks. To enhance model collaboration, we propose Collaborative Self-Play reinforcement learning (RL): each RL round collects collaborative rollouts, updates the supervisor with the executor frozen, and then updates the executor with the new supervisor frozen. To optimize completion speed alongside task success, both models share a reward that combines task success with a bonus for completing the task in fewer steps. Under the cua-speedrun protocol, SpeedCUA achieves state-of-the-art task scores among specialized CUA models with comparable size on OSWorld-Verified and OSWorld 2.0, while completing tasks substantially faster than baselines. On Realtime-Bench, it presents outperformed capabilities in interactive and real-time web and game tasks, compared to both general and specialized CUA models.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers（▲1）",
+    "url": "https://huggingface.co/papers/2612.41976",
+    "pdf_url": "https://arxiv.org/pdf/2612.41976.pdf",
+    "code_url": "",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿",
+      "computer-use agents (CUAs)",
+      "inference latency",
+      "asymmetric executor-supervisor agent"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Rongjie Huang, Ao Qu, Kaichen Zhou, Paul Pu Liang",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.41976",
+      "upvotes": 1
+    },
+    "ai": {
+      "model": "HuggingFace Daily",
+      "title_zh": "具有非对称自我对弈的实时计算机使用智能体",
+      "abstract_zh": "计算机使用智能体 (CUA) 越来越多地解决复杂的任务，但推理延迟限制了它们在交互式和实时环境中的使用，而智能体推理时环境不断变化。较小的模型行动速度更快，但在规划和错误恢复方面遇到困难，而将它们与更强大的模型配对通常依赖于缓慢、阻塞的编排。我们介绍 SpeedCUA，这是一种专为实时计算机使用而设计的非对称执行者-监督者智能体。 4B 执行者执行 GUI 和编码操作，而 27B 主管提供计划和纠正指导、审查任务完成情况并接管困难任务。为了增强模型协作，我们提出协作自博强化学习（RL）：每个 RL 轮都会收集协作部署，用冻结的执行器更新主管，然后用冻结的新主管更新执行器。为了在任务成功的同时优化完成速度，两种模型共享一个奖励，将任务成功与以更少的步骤完成任务的奖金结合起来。根据 cua-speedrun 协议，SpeedCUA 在 OSWorld-Verified 和 OSWorld 2.0 上具有相当大小的专门 CUA 模型中实现了最先进的任务分数，同时比基线更快地完成任务。在 Realtime-Bench 上，与通用和专用 CUA 模型相比，它在交互式和实时 Web 和游戏任务方面表现出优异的功能。",
+      "tldr": "4B 执行者执行 GUI 和编码操作，而 27B 主管提供计划和纠正指导、审查任务完成情况并接管困难任务。",
+      "card_summary": "4B 执行者执行 GUI 和编码操作，而 27B 主管提供计划和纠正指导、审查任务完成情况并接管困难任务。"
+    },
+    "source_type": "huggingface",
+    "created": 1798529918621,
+    "updated": 1798529918621
   },
   {
     "id": "item_bb4c5109b011",
@@ -44771,133 +44948,6 @@
     "updated": 1796712705757
   },
   {
-    "id": "item_ce8f9f8aa379",
-    "date": "2025-01-01",
-    "fetched_date": "2026-12-08",
-    "col": "topic",
-    "title": "Potassium ion-responsive photonic crystal microgels with vertical self-orientation capability",
-    "sum": "研究团队制成具有偏心空腔的微凝胶，在无外加磁场时也能保持竖直取向。受测溶液中，颜色变化可用于半定量判断钾离子浓度。",
-    "full_text": "Objective Nowadays, the conventional methods for K+ detection exhibit high accuracy, while their limitations such as dependence on precision equipment, professional operators and complex procedures hinder daily monitoring demands. Photonic crystal hydrogels have gained widespread attention in analytical detection due to their naked-eye readable structural colors. Compared with those embedded with three-dimensional photonic crystal structures, the hydrogels with one-dimensional photonic crystal chains self-assembly formed by magnetic nanoparticles exhibit more uniform structural colors; wherein, the thermo-responsive and uric acid-responsive microgels have featured with the faster response rate toward the stimuli under the help of the vertical magnetic field. However, constructing K+ responsive photonic crystal microgels with integrated features of high sensitivity and rapid response rate without the assistance of magnetic field still remains a challenge. Methods Here, K+-responsive photonic crystal microgels with hollow eccentric structures were successfully fabricated by using a microfluidic emulsion template method combined with magnetic-induced assembly technology. The typical recipe of internal phase (or precursor) solution was 300 μL dimethyl sulfoxide (DMSO) containing monomers benzo-15-crown-5-acrylamide (B15C5Am; 0.12 mmol), acrylamide (Am; 0.6 mmol), crosslinker N,N'-methylenebisacrylamide (0.002 mmol), poly(vinylpyrrolidone)-coated Fe3O4 (Fe3O4@PVP; 1.2 mg) magnetic nanoparticles, surfactant octaphenyl polyoxyethyiene (Triton-X-100; 11.2 μL), and photoinitiator 2-hydroxy-2-methyl-1-phenyl-1-propanone (2 μL). The external phase solution was 5 mL soybean oil containing 0.45 g polyisobutylene succinimide (T-154). Monodisperse droplets were generated at the capillary orifice (200 μm inner diameter) under the flowrates of internal phase and external phase of 200 and 1 000 μL h-1, and collected in a soybean oil. Such droplets were polymerized into microgels under both vertical magnetic field of 14 mT and the vertical ultraviolet (UV, 365 nm) light for 120 s with a high-reflective mirror at the bottom. The mirror helped the formation of asymmetrical intensity gradient of UV light in the droplets. The as-prepared microgels were sequentially immersed in a 7 wt% OP-10 aqueous solution (4~5 times) and purified water (3~4 times) to remove residual oil and unreacted substances. The B15C5Am, Am and Fe3O4@PVP served as the K+-specific recognition monomer, gel matrix and elements of internally aligned one-dimensional photonic crystal chains to generate structural color, respectively. When placed in water, the vertically self-oriented capability of microgels was observed due to their lower center of centroid compared to the spherical center. By virtue of 2:1 sandwich-type host-guest complexation between 15-crown-5 and K+, the volume of microgels shrunk, which resulted in the reduced lattice spacing of photonic crystal and thus blue-shift in Bragg diffraction wavelength. The effects of polymerization ways, polymerization time and B15C5Am/Am molar ratios on the morphology, microstructures, structural colors and vertical self-orientation capability of microgels were systematically investigated. Results and discussionOptimization of polymerization duration and B15C5Am content enabled the acquisition of vertically self-oriented K+-responsive microgels. The microgels prepared at the optimized recipe (polymerization time of 120 s and B15C5Am/Am ratio of 20%; coded as PCH-F-2) demonstrated vertical self-orientation without magnetic fields and displayed consistent structural colors. Notably, after 10 cycles of mechanical agitation, the PCH-F-2 microgels were observed to display uniform and consistent structural color without magnetic field, indicating stable vertical orientation of the microgels. A linear positive correlation was observed between diffraction wavelength shift (Δλ) and K+ concentration (0~8.5 mmol L-1). Semi-quantitative K+ detection was achieved by naked-eye colorimetric analysis using only 10 μL of K+ solution, A blue shift in structural color from yellow-orange to blue was observed, with the corresponding diffraction wavelength shifting from 663 nm to 482 nm. The sensitivity of wavelength shift per unit concentration (Δλ/[K+]) was calculated as Δλ/[K+] = 21.8 nm/(mmol L-1). The equilibration time of PCH-F-2 in response to 5 mmol L-1 K+ is 13 min, which is approximately 6.9 times faster than the 1.5 h equilibration time reported in the literature for K+-responsive one-dimensional photonic crystal hydrogel membranes. Interference tests confirmed exceptional anti-interference capability, showing a maximum wavelength deviation of merely 8 nm against common serum ions (Na+, Ca2+, Mg2+). The PCH-F-2 microgels exhibited distinct color shifts in K+ solutions. displaying green-to-cyan in normal physiological range (3.5~5.5 mmol L-1), yellow-green (moderate hypokalemia: 2.5~3.0 mmol L-1), yellow/orange (severe hypokalemia: <2.5 mmol L-1), and blue (hyperkalemia: >5.5 mmol L-1). Ultimately, the K+ concentration was semi quantitatively determined through naked-eye observation of structural color variations in the microgels. Conclusion The K+-responsive detecting photonic crystal microgels with high sensitivity, rapid response, and vertically self-oriented properties were successfully prepared. The potassium ion concentration could be semi-quantitatively determined through naked eye observation of gel color variation, demonstrating potential applicability for convenient clinical K+ concentration detection. These results demonstrated sensitive K+-responsive coloration capability, offering a novel strategy for clinical visual detection of K+. Theoretical guidance and experimental basis were established for the design and preparation of potassium ion-responsive photonic crystal microgels.",
-    "nature": "事实",
-    "verify": "warn",
-    "src": "工程科学与技术",
-    "url": "https://doaj.org/article/14b9b39617ab434b93079d89ea43f836",
-    "pdf_url": "https://doaj.org/article/14b9b39617ab434b93079d89ea43f836",
-    "code_url": "",
-    "rel": "学者追踪 · 褚良银教授团队（四川大学）",
-    "tags": [
-      "褚良银",
-      "川大团队",
-      "学者追踪",
-      "工程科学与技术"
-    ],
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "paper": {
-      "authors": "OU Xiaorong, YANG Li, ZOU Xinyu, Xiao‐Jie Ju, Wang Wei, LIU Zhuang, Dawei Pan, Rui Xie, Liang‐Yin Chu",
-      "journal": "工程科学与技术",
-      "year": "2025",
-      "doi": "",
-      "cited_by": 0,
-      "is_oa": true
-    },
-    "ai": {
-      "title_zh": "可自主竖直取向的钾离子响应光子晶体微凝胶",
-      "abstract_zh": "一维光子晶体凝胶的颜色读数容易受取向影响。研究人员希望在读数时免去外加磁场，同时保持稳定的颜色响应。\n\n作者将微流控乳液模板与磁场诱导组装结合，构建偏心中空微凝胶，并比较不同条件下的形貌、取向稳定性和钾离子响应。\n\n优化后的微凝胶经 10 次机械扰动仍能保持均匀的结构色。在 0 至 8.5 毫摩尔每升的钾离子溶液中，衍射波长由 663 纳米降至 482 纳米。浓度为 5 毫摩尔每升时，约 13 分钟达到平衡。",
-      "tldr": "研究团队制成具有偏心空腔的微凝胶，在无外加磁场时也能保持竖直取向。受测溶液中，颜色变化可用于半定量判断钾离子浓度。",
-      "card_summary": "研究团队制成具有偏心空腔的微凝胶，在无外加磁场时也能保持竖直取向。受测溶液中，颜色变化可用于半定量判断钾离子浓度。",
-      "problem": "一维光子晶体凝胶的颜色读数容易受取向影响。研究人员希望在读数时免去外加磁场，同时保持稳定的颜色响应。",
-      "method": "作者将微流控乳液模板与磁场诱导组装结合，构建偏心中空微凝胶，并比较不同条件下的形貌、取向稳定性和钾离子响应。",
-      "result": "优化后的微凝胶经 10 次机械扰动仍能保持均匀的结构色。在 0 至 8.5 毫摩尔每升的钾离子溶液中，衍射波长由 663 纳米降至 482 纳米。浓度为 5 毫摩尔每升时，约 13 分钟达到平衡。",
-      "insight": "制备时使用磁场与读数时无需磁场并不矛盾，两者发生在不同阶段。",
-      "model": "原文要点编译",
-      "generated_at": "2026-12-08T14:52:24"
-    },
-    "source_type": "openalex",
-    "created": 1796712651168,
-    "updated": 1796712651168
-  },
-  {
-    "id": "item_692557782b30",
-    "date": "2025-01-01",
-    "fetched_date": "2026-12-08",
-    "col": "topic",
-    "title": "Microfluidic preparation and antibacterial properties of polyvinyl alcohol hydrogel microfibers loaded with MOF microparticles",
-    "sum": "采用微流控纺丝技术制备尺寸可控的复合聚乙烯醇微纤维。 受益于Ag + 和Zn 2+ 的持久离子释放行为，这些微纤维表现出良好的抗菌和抗氧化性能。",
-    "full_text": "Composite polyvinyl alcohol microfibers with controllable size are prepared by microfluidic spinning. Benefiting from the long-lasting ion release behaviors of Ag + and Zn 2+, these microfibers exhibit good antimicrobial and antioxidant properties.",
-    "nature": "事实",
-    "verify": "ok",
-    "src": "Reaction Chemistry & Engineering",
-    "url": "https://doi.org/10.1039/d4re00472h",
-    "pdf_url": "",
-    "code_url": "",
-    "rel": "学者追踪 · 褚良银教授团队（四川大学）",
-    "tags": [
-      "褚良银",
-      "川大团队",
-      "学者追踪"
-    ],
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "paper": {
-      "authors": "Ning Zhao, Shiyu Liu, Zhuang Liu, Xiao‐Jie Ju, Rui Xie, Wei Wang, Dawei Pan, Liang‐Yin Chu",
-      "journal": "Reaction Chemistry & Engineering",
-      "year": "2025",
-      "doi": "10.1039/d4re00472h",
-      "cited_by": 2,
-      "is_oa": false
-    },
-    "ai": {
-      "title_zh": "MOF微粒负载聚乙烯醇水凝胶微纤维的微流控制备及其抗菌性能",
-      "abstract_zh": "采用微流控纺丝技术制备尺寸可控的复合聚乙烯醇微纤维。受益于Ag + 和Zn 2+ 的持久离子释放行为，这些微纤维表现出良好的抗菌和抗氧化性能。",
-      "tldr": "采用微流控纺丝技术制备尺寸可控的复合聚乙烯醇微纤维。 受益于Ag + 和Zn 2+ 的持久离子释放行为，这些微纤维表现出良好的抗菌和抗氧化性能。",
-      "card_summary": "采用微流控纺丝技术制备尺寸可控的复合聚乙烯醇微纤维。 受益于Ag + 和Zn 2+ 的持久离子释放行为，这些微纤维表现出良好的抗菌和抗氧化性能。",
-      "model": "自动中文编译"
-    },
-    "source_type": "openalex",
-    "created": 1796712651167,
-    "updated": 1796712651167
-  },
-  {
-    "id": "item_f9a6e52673c7",
-    "date": "2024-12-26",
-    "fetched_date": "2026-12-07",
-    "col": "company",
-    "title": "单个芯片总通量提升至百万微球级别，毫厘科技实现高通量微球连续生产",
-    "sum": "产能瓶颈，是横亘在微流控技术微球制备产业化的障碍。 ”作为微流控生产型芯片领域的创新企业，2022年成立的毫厘科技致力于解决产能问题，将微流控技术打造成为微球材料的通用型生产平台，为微球产品的性能提升和功能创新提供解决方案。",
-    "full_text": "产能瓶颈，是横亘在微流控技术微球制备产业化的障碍。\n\n具体而言，传统微流控芯片通常采用单个通道设计，其微球生成能力极为有限，每小时产量上限仅为0.5毫升。这一产出水平与工业化生产动辄需求数千乃至上万升的规模相比，显然相去甚远，无法满足大规模生产的实际需求。\n\n毫厘科技创始人韩林辰博士在接受动脉网采访时表示：“从长远来看，微流控技术有望成为微球生产领域的主流技术。”作为微流控生产型芯片领域的创新企业，2022年成立的毫厘科技致力于解决产能问题，将微流控技术打造成为微球材料的通用型生产平台，为微球产品的性能提升和功能创新提供解决方案。\n\n独创Twister高速成球技术，单个芯片总通量提升至百万微球级别\n\n在不考虑质量和成本的前提下，韩林辰表示，提升微流控产能主要有两个逻辑：一是提高每个通道的成球速度，二是增加通道的数量。他强调，增加通道数量并非无限可行的方案，因为到一定程度后就会面临成本控制和设备控制的瓶颈。\n\n因此，毫厘科技团队决定从提高单通道的成球速度入手。在2022年3月，毫厘科技就开始打造一个数字化、规模化生产微球的微流控芯片平台。\n\n最初，团队虽然可以依托成熟的MEMS工艺，但生产级芯片的设计标准却无从参考，需流体力学专家在软件中精细设计流道，模拟多种流体性质。琼脂糖成为首个攻关材质，其复杂流体特性也给设计带来巨大挑战化。\n\n据悉，团队最初设计的流道图案灵感来源于Athlon处理器，拥有近1000组独立的流体出入口，能够实现高生产通量。但液路对准的问题始终无法解决，迫使团队放弃了这一方案。而在生产过程中，团队还需精确控制分散相流体与流道、原料之间的阻力，并准确计算聚合物性质的变化及其对后续交联反应的影响，以确保微球的粒径、孔径和机械强度符合标准。\n\n这也意味着整个平台体系除芯片、化学体系及泵阀系统外，还需温度控制、原料预处理、对准和传感器等系统支持，量产机型更需自动化控制软件及操作文档，来确保生产稳定进行。\n\n经过多次迭代与优化，毫厘科技团队最终成功开发了Twister技术——一种采用3D结构微流控芯片的新型微液滴成球技术。该技术不仅将成球频率提升了2-3个数量级（相较于传统的十字交叉芯片），其独特的流体力学设计还确保了系统运行的稳定性，使得微球的粒径具有高度的一致性和稳定性。\n\n目前，团队采用单通道芯片生产琼脂糖微球。值得一提的是，该芯片在琼脂糖微球生产开发时，工作温度最高可以达到250℃并实现最高达到3.0MPa的工作压力，完全满足高粘度高温琼脂糖框架微球规模化稳定生产。\n\n不仅如此，该芯片还能够控制微球极窄的粒径范围，以及做到在粒径范围内，微球粒径分布围绕在D50±10%。目前基于微流控芯片生产出的琼脂糖微球粒径方差也稳定控制在5%左右，以及接近100%的收率。\n\n“这一突破使得微流控技术在生产上豁然开朗，整个商业化进程也具备了可行性。”韩林辰表示。\n\n布局规模级生产基地，已推出多款微球产品\n\n微流控技术进行微球制备，除了需要具有制造粒径均一、粒径分布集中的直接产球能力外，还具有快速开发不同粒径、不同材质、不同结构微球的定制化能力，以及制造出双层或多层材质包裹的复杂微球。\n\n目前，毫厘科技已经完成多种类型高通量微流控生产原型机开发，实现了高度数字化的生产模式，可兼容琼脂糖、无机材料和塑料聚合物在内的多种原料，快速实现不同粒径和不同功能微球的规模化生产。\n\n具体来说，毫厘科技的层析微球产品矩阵涵盖了Proten A和Ni-NTA亲和层析填料、4/6FF层析填料以及Epoxy层析填料等。其中，ProteinA层析作为最重要的层析填料，性能已经达到国内领先水平，Ni-NTA以高动态结合载量和低Ni2+脱落特性，成为His-tag重组蛋白纯化的优选；4/6FF则广泛应用于病毒、病毒样颗粒、质粒等生物大分子的纯化，且耐受0.5-2M NaOH消毒；而Epoxy层析填料则通过其独特的间隔臂设计和宽泛的偶联要求，适用于小分子及多肽配体的捕获。\n\n为了进一步提升产能，毫厘科技在生产基地建设上同样不遗余力。团队在杭州滨江区和萧山区分别建立了2000升层析微球生产基地和10000升级别的基球生产基地，并配备了GMP级别的生产环境，直接为制药客户提供从研发到生产的全方位服务。\n\n然而，毫厘科技的追求远不止于此。团队正持续进行技术迭代，实现产能增长和成本降低。据悉，毫厘科技已将微球新产品的研发周期从传统的6-12个月大幅缩短至30天，这一突破性进展无疑将为团队赢得更多的市场先机。\n\n“微流控技术必将引领未来生产方式的变革，取代传统生产方式只是时间问题。”韩林辰坚定地说道。这一判断基于多个原因，其中最重要的是微流控技术能够实现全流程的数字化生产，这是传统反应方式所无法比拟的。传统反应方式高度依赖于人工和经验，且生产的可重复性较差，而微流控技术则能够确保生产参数在不同设备间的一致性，从而大大提高产品的质量和稳定性。\n\n然而，要让微流控技术完美融入现有产业生产链条并非易事。\n\n韩林辰强调，新技术所产出的微球必须完全满足最终产品的需求，这意味着新技术不仅要稳定可靠，还必须与现有产品形成完美的替代关系。这一过程远比单纯研发稳定的设备或微球更为复杂，因为它要求新技术能够全面融入现有的生产环境，与各个环节无缝对接。\n\n而要实现这一目标，市场教育和客户认可尤为重要。“客户需要深入了解微流控技术的替代逻辑，以及微球所带来的优势，并认识到这些优势如何影响终端产品。”韩林辰说道。为此，毫厘科技力求在技术上取得突破的同时，积极寻求与龙头企业合作，树立行业标杆，进一步推动微流控技术在微球制备领域的发展。",
-    "nature": "事实",
-    "verify": "ok",
-    "src": "腾讯网",
-    "url": "https://news.qq.com/rain/a/20241226A01IQJ00",
-    "pdf_url": "",
-    "code_url": "",
-    "rel": "微流控企业与产品动态",
-    "tags": [
-      "功能微球",
-      "高通量微流控"
-    ],
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "paper": {},
-    "ai": {
-      "title_zh": "单个芯片总通量提升至百万微球级别，毫厘科技实现高通量微球连续生产",
-      "abstract_zh": "产能瓶颈，是横亘在微流控技术微球制备产业化的障碍。\n\n具体而言，传统微流控芯片通常采用单个通道设计，其微球生成能力极为有限，每小时产量上限仅为0.5毫升。这一产出水平与工业化生产动辄需求数千乃至上万升的规模相比，显然相去甚远，无法满足大规模生产的实际需求。\n\n毫厘科技创始人韩林辰博士在接受动脉网采访时表示：“从长远来看，微流控技术有望成为微球生产领域的主流技术。”作为微流控生产型芯片领域的创新企业，2022年成立的毫厘科技致力于解决产能问题，将微流控技术打造成为微球材料的通用型生产平台，为微球产品的性能提升和功能创新提供解决方案。\n\n独创Twister高速成球技术，单个芯片总通量提升至百万微球级别\n\n在不考虑质量和成本的前提下，韩林辰表示，提升微流控产能主要有两个逻辑：一是提高每个通道的成球速度，二是增加通道的数量。他强调，增加通道数量并非无限可行的方案，因为到一定程度后就会面临成本控制和设备控制的瓶颈。\n\n因此，毫厘科技团队决定从提高单通道的成球速度入手。在2022年3月，毫厘科技就开始打造一个数字化、规模化生产微球的微流控芯片平台。\n\n最初，团队虽然可以依托成熟的MEMS工艺，但生产级芯片的设计标准却无从参考，需流体力学专家在软件中精细设计流道，模拟多种流体性质。琼脂糖成为首个攻关材质，其复杂流体特性也给设计带来巨大挑战化。\n\n据悉，团队最初设计的流道图案灵感来源于Athlon处理器，拥有近1000组独立的流体出入口，能够实现高生产通量。但液路对准的问题始终无法解决，迫使团队放弃了这一方案。而在生产过程中，团队还需精确控制分散相流体与流道、原料之间的阻力，并准确计算聚合物性质的变化及其对后续交联反应的影响，以确保微球的粒径、孔径和机械强度符合标准。\n\n这也意味着整个平台体系除芯片、化学体系及泵阀系统外，还需温度控制、原料预处理、对准和传感器等系统支持，量产机型更需自动化控制软件及操作文档，来确保生产稳定进行。\n\n经过多次迭代与优化，毫厘科技团队最终成功开发了Twister技术——一种采用3D结构微流控芯片的新型微液滴成球技术。该技术不仅将成球频率提升了2-3个数量级（相较于传统的十字交叉芯片），其独特的流体力学设计还确保了系统运行的稳定性，使得微球的粒径具有高度的一致性和稳定性。\n\n目前，团队采用单通道芯片生产琼脂糖微球。值得一提的是，该芯片在琼脂糖微球生产开发时，工作温度最高可以达到250℃并实现最高达到3.0MPa的工作压力，完全满足高粘度高温琼脂糖框架微球规模化稳定生产。\n\n不仅如此，该芯片还能够控制微球极窄的粒径范围，以及做到在粒径范围内，微球粒径分布围绕在D50±10%。目前基于微流控芯片生产出的琼脂糖微球粒径方差也稳定控制在5%左右，以及接近100%的收率。\n\n“这一突破使得微流控技术在生产上豁然开朗，整个商业化进程也具备了可行性。”韩林辰表示。\n\n布局规模级生产基地，已推出多款微球产品\n\n微流控技术进行微球制备，除了需要具有制造粒径均一、粒径分布集中的直接产球能力外，还具有快速开发不同粒径、不同材质、不同结构微球的定制化能力，以及制造出双层或多层材质包裹的复杂微球。\n\n目前，毫厘科技已经完成多种类型高通量微流控生产原型机开发，实现了高度数字化的生产模式，可兼容琼脂糖、无机材料和塑料聚合物在内的多种原料，快速实现不同粒径和不同功能微球的规模化生产。\n\n具体来说，毫厘科技的层析微球产品矩阵涵盖了Proten A和Ni-NTA亲和层析填料、4/6FF层析填料以及Epoxy层析填料等。其中，ProteinA层析作为最重要的层析填料，性能已经达到国内领先水平，Ni-NTA以高动态结合载量和低Ni2+脱落特性，成为His-tag重组蛋白纯化的优选；4/6FF则广泛应用于病毒、病毒样颗粒、质粒等生物大分子的纯化，且耐受0.5-2M NaOH消毒；而Epoxy层析填料则通过其独特的间隔臂设计和宽泛的偶联要求，适用于小分子及多肽配体的捕获。\n\n为了进一步提升产能，毫厘科技在生产基地建设上同样不遗余力。团队在杭州滨江区和萧山区分别建立了2000升层析微球生产基地和10000升级别的基球生产基地，并配备了GMP级别的生产环境，直接为制药客户提供从研发到生产的全方位服务。\n\n然而，毫厘科技的追求远不止于此。团队正持续进行技术迭代，实现产能增长和成本降低。据悉，毫厘科技已将微球新产品的研发周期从传统的6-12个月大幅缩短至30天，这一突破性进展无疑将为团队赢得更多的市场先机。\n\n“微流控技术必将引领未来生产方式的变革，取代传统生产方式只是时间问题。”韩林辰坚定地说道。这一判断基于多个原因，其中最重要的是微流控技术能够实现全流程的数字化生产，这是传统反应方式所无法比拟的。传统反应方式高度依赖于人工和经验，且生产的可重复性较差，而微流控技术则能够确保生产参数在不同设备间的一致性，从而大大提高产品的质量和稳定性。\n\n然而，要让微流控技术完美融入现有产业生产链条并非易事。\n\n韩林辰强调，新技术所产出的微球必须完全满足最终产品的需求，这意味着新技术不仅要稳定可靠，还必须与现有产品形成完美的替代关系。这一过程远比单纯研发稳定的设备或微球更为复杂，因为它要求新技术能够全面融入现有的生产环境，与各个环节无缝对接。\n\n而要实现这一目标，市场教育和客户认可尤为重要。“客户需要深入了解微流控技术的替代逻辑，以及微球所带来的优势，并认识到这些优势如何影响终端产品。”韩林辰说道。为此，毫厘科技力求在技术上取得突破的同时，积极寻求与龙头企业合作，树立行业标杆，进一步推动微流控技术在微球制备领域的发展。",
-      "tldr": "产能瓶颈，是横亘在微流控技术微球制备产业化的障碍。 ”作为微流控生产型芯片领域的创新企业，2022年成立的毫厘科技致力于解决产能问题，将微流控技术打造成为微球材料的通用型生产平台，为微球产品的性能提升和功能创新提供解决方案。",
-      "card_summary": "产能瓶颈，是横亘在微流控技术微球制备产业化的障碍。 ”作为微流控生产型芯片领域的创新企业，2022年成立的毫厘科技致力于解决产能问题，将微流控技术打造成为微球材料的通用型生产平台，为微球产品的性能提升和功能创新提供解决方案。",
-      "model": "自动中文编译"
-    },
-    "source_type": "rss",
-    "created": 1796635479382,
-    "updated": 1796635479382
-  },
-  {
     "id": "item_6d4e8e6295c0",
     "date": "2024-12-18",
     "fetched_date": "2026-12-14",
@@ -44939,41 +44989,6 @@
     },
     "created": 1797215370133,
     "updated": 1797215370133
-  },
-  {
-    "id": "item_d638cd3d6f23",
-    "date": "2024-12-13",
-    "fetched_date": "2026-12-07",
-    "col": "funding",
-    "title": "北京理工大学研究团队：基于液滴微流控技术结合质谱的单细胞微量蛋白质组学研究新进展 Engineering",
-    "sum": "单细胞样本中的蛋白质量极少，处理过程中的损失会影响检测。综述介绍了将样本置于微小液滴中处理、再用质谱分析的研究进展。",
-    "full_text": "| 期刊：Engineering 作者：Hang Li,Yudan Ma,Rongxin Fu,Jiaxi Peng,Yanbing Zhai,Jinhua Li,Wei Xu,Siyi Hu,Hanbin Ma,Aaron R. Wheeler,Shuailong Zhang 发表时间： September 2024 微信链接：点击此处阅读微信文章 探究细胞异质性对于解析细胞亚群、分化过程及微环境影响的复杂性至关重要，而单细胞蛋白质组学研究在解释这一异质性方面起着关键作用。尽管单细胞蛋白质组学技术已成为研究热点，但传统方法在处理微量样本时，仍面临样本损失和灵敏度不足等挑战。基于液滴的微流控技术结合质谱分析则有望弥补这一不足。近期，北京理工大学集成电路与电子学院的张帅龙教授和医学技术学院的李航教授在《Engineering》期刊上发表了题为“Droplet-Based Microfluidics with Mass Spectrometry for Microproteomics”的综述文章，详细介绍了基于液滴微流控技术结合质谱在微量蛋白质组及单细胞组学研究中的最新进展，强调了该技术在降低样本损失和提升灵敏度方面的优势，以及其在单细胞组学研究中的应用潜力。 图1. 液滴微流控结合质谱的概述示意图，涵盖功能、系统、应用三大研究方向。 该文章从功能、系统、应用三方面详细阐述了液滴微流控结合质谱的最新研究。首先，文章介绍了液滴微流控技术的概念，并强调其在单细胞分析中的关键功能。液滴微流控技术，如SODA、nanoPOTS和数字微流控，通过被动控制流体动力或主动控制外部电极，实现对芯片上液滴的精确操控，从而灵活操作微升级甚至纳升级液滴。这一技术使得细胞培养、单细胞分离、细胞操作、样本处理和富集等复杂任务成为可能。 图2. nanoPOTS技术及其在单细胞组学与成像中的应用。 作者深入探讨了液滴微流控技术与质谱技术结合在单细胞蛋白质组学分析中的最新进展。特别是，nanoPOTS、SODA和OAD等典型的液滴微流控技术与质谱的结合，实现了在芯片上高通量、多步骤的样本制备，显著提升了单细胞蛋白质组学的分析效率。此外，数字微流控技术如DMF-SP3和DISCO能够对小细胞群体进行高灵敏度的蛋白质组学分析。文章重点介绍了与质谱系统直接集成的新型数字微流控技术，如all-in-one DMF和DMF-µSH-MS，这种集成化设计进一步减少样本损失，提高检测灵敏度，为研究人员提供了快速、灵敏的深入蛋白质组学分析工具，拓宽了细胞生物学研究的可能性。 图3. 集成数字微流控-质谱系统。 文章指出微蛋白质组学在生物研究中的多种应用场景，包括细胞异质性、空间蛋白质组学和生物标志物发现等。这些研究成果不仅拓展了我们对细胞异质性的分子理解，也为精准医疗提供了更精确、实用的方法。 液滴微流控技术在微量蛋白质组学及单细胞组学领域展现出巨大潜力，使微型化和集成化的流程成为可能。近年来，随着液滴微流控器件和高分辨质谱技术的不断进步，基于微流控结合质谱的单细胞自动化并行处理和深度定量分析已成为现实。这为表征细胞异质性和发现新生物标志物提供了重要工具，极大地推动了细胞生物学的发展及其在临床中的应用。 微流控和质谱技术的进一步发展将引领单细胞蛋白质组学迈向新的前沿。通过优化工作流程和仪器设备，分析灵敏度将得到提升，低丰度蛋白质及其翻译后修饰也将被揭示。先进的质谱技术结合机器学习工具，将增强数据分析能力，简化复杂蛋白质组数据的解读。尽管在样本高效传输和离子化接口设计方面仍面临挑战，研究人员正积极探索创新分离技术，以提高通量能力。液滴微流控和质谱技术的持续演进，必将彻底改变我们对细胞系统的理解，带来基础研究和临床应用领域的重大突破。 作者介绍 李航，北京理工大学副研究员、助理教授、硕士生导师，博士毕业于美国乔治华盛顿大学，主要研究领域包括基于微流控技术的质谱超灵敏检测方法，单细胞蛋白质组学与代谢组学，以及质谱分析的临床应用等。 张帅龙，北京理工大学教授、博士生导师，国家海外高层次青年人才，重庆市杰青，集成声光电微纳系统教育部工程研究中心副主任，科技部重点研发重点专项项目负责人。主要从事生物微纳操作、光电镊技术、数字微流控技术、BioMEMS、微全分析系统等研究。 文章信息： Droplet-Based Microfluidics with Mass Spectrometry for Microproteomics 作者： Hang Li,Yudan Ma,Rongxin Fu,Jiaxi Peng,Yanbing Zhai,Jinhua Li,Wei Xu,Siyi Hu,Hanbin Ma,Aaron R. Wheeler,Shuailong Zhang 引用： Hang Li,Yudan Ma,Rongxin Fu,Jiaxi Peng,Yanbing Zhai,Jinhua Li,Wei Xu,Siyi Hu,Hanbin Ma,Aaron R. Wheeler,Shuailong Zhang, Droplet-Based Microfluidics with Mass Spectrometry for Microproteomics, Engineering Open access 开放获取全文 推荐阅读",
-    "nature": "事实",
-    "verify": "ok",
-    "src": "news.sciencenet",
-    "url": "https://news.sciencenet.cn/htmlpaper/2024/12/20241213163112676125443.shtm",
-    "pdf_url": "",
-    "code_url": "",
-    "rel": "投融资与并购",
-    "tags": [
-      "投融资",
-      "微流控产业"
-    ],
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "paper": {},
-    "ai": {
-      "title_zh": "液滴微流控与质谱联用，减少单细胞蛋白质分析中的样本损失",
-      "card_summary": "单细胞样本中的蛋白质量极少，处理过程中的损失会影响检测。综述介绍了将样本置于微小液滴中处理、再用质谱分析的研究进展。",
-      "tldr": "单细胞样本中的蛋白质量极少，处理过程中的损失会影响检测。综述介绍了将样本置于微小液滴中处理、再用质谱分析的研究进展。",
-      "abstract_zh": "单细胞样本中的蛋白质量极少，处理过程中的损失会影响检测。综述介绍了将样本置于微小液滴中处理、再用质谱分析的研究进展。",
-      "model": "中文资料整理"
-    },
-    "source_type": "rss",
-    "created": 1796636137501,
-    "updated": 1796636137501
   },
   {
     "id": "item_5a78eab2f3ae",
