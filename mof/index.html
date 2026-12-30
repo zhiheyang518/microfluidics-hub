@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>MOF表征 · Windows 桌面版下载</title>
+<title>MOF表征 4.2.0 · Windows 桌面版下载</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#142e4a;--muted:#445f79;--blue:#095bb3;--line:#dce6ef}
@@ -49,23 +49,25 @@ code{font:inherit;font-weight:bold;color:#174778;overflow-wrap:anywhere}
 footer{flex-wrap:wrap}
 @media(max-width:850px){#start ol,.notes{grid-template-columns:1fr;gap:20px}#start li{padding-left:43px}#start h3{padding-left:0;min-height:0}.hero{grid-template-columns:1.5fr 1fr;gap:14px}.row{gap:13px}}
 @media(max-width:680px){body{font-size:15px}.wrap{width:92%}header,footer{padding:16px 3px;gap:6px}nav{gap:14px}nav a{font-size:14px}.brand{font-size:17px;gap:7px}.brand svg{width:31px;height:31px;padding:5px;border-radius:10px}section,.hero{padding:24px 20px;border-radius:20px}.hero{display:block;position:relative}.art{position:absolute;width:26%;max-width:125px;right:14px;top:14px}.version{font-size:14px}h1{font-size:clamp(32px,10.1vw,50px);margin-bottom:20px}h2{font-size:22px}h3{font-size:17px}.lead{font-size:16px}.row{margin:19px 0 10px}.install{width:100%;padding-inline:11px;font-size:16px}main{gap:15px}.migrate-link{margin-top:12px}li,#start li{padding-left:36px}.step{width:26px;height:26px}.check{padding:12px 15px}}
-@media(max-width:440px){nav a:nth-child(2){display:none}.art{top:28px;width:25%}.row{justify-content:center}}
+@media(max-width:440px){nav a:nth-child(2){display:inline}.art{top:28px;width:25%}.row{justify-content:center}}
+.jump{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px}.jump a{font-weight:600}.eyebrow{color:#006b6d;font-weight:700;font-size:14px;margin-bottom:7px}#update420{border-color:#d7e9f6}nav{flex-wrap:wrap;gap:9px 20px}header{flex-wrap:wrap}a.install{background:linear-gradient(155deg,#187ef4,#005bc4)}.art{filter:drop-shadow(0 15px 24px #187ef414)}@media(max-width:640px){nav{gap:9px 14px}nav a{font-size:13px}.jump{gap:6px 12px}header{justify-content:flex-start}}@media(max-width:360px){nav{display:grid;grid-template-columns:repeat(2,auto)}}
+@media(max-width:580px){header.wrap{display:grid;gap:10px;justify-content:stretch}nav{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:5px}nav a{white-space:nowrap}}.lead{text-wrap:pretty}
 </style>
 </head>
 <body>
 <header class="wrap">
 <div class="brand"><svg width="32" height="34" viewBox="0 0 32 34" fill="none" aria-hidden="true"><path d="M16 2 30 10V24L16 32 2 24V10ZM2 10 16 18 30 10M16 18V32" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="16" cy="18" r="4" fill="#008e91" stroke="#fff" stroke-width="1.5"/></svg>MOF 组</div>
-<nav aria-label="使用说明"><a href="#from338">迁移档案</a><a href="#start">安装与授权</a><a href="#keep">更新与备份</a></nav>
+<nav aria-label="使用说明"><a href="#update420">软件更新</a><a href="#from338">迁移档案</a><a href="#start">安装与授权</a><a href="#keep">更新与备份</a></nav>
 </header>
 <main class="wrap">
 <div class="hero">
 <div>
-<div class="version">Windows 桌面版　v3.6.0</div>
+<div class="version">Windows 桌面版　v4.2.0</div>
 <h1>MOF表征</h1>
-<p class="lead">在独立窗口中处理 XRD、SEM、BET、TG、FTIR 和 XPS 数据，归档 TEM 图像。Weka 在本机运行，授权有效期内可离线分析。</p>
+<p class="lead">在本机分析 XRD、SEM、BET、TG、FTIR 和 XPS，归档 TEM 图像。全屏自动放大，可接着上次进度复核 SEM。</p>
 <div class="row"><a class="install" href="./desktop/MOF-Setup.exe" download="MOF-Setup.exe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Windows 安装程序</a><a href="./legacy.html">旧版 3.5.2</a></div>
-<p class="meta">64 位 Windows 10 / 11　·　需 WebView2 运行时<br>联网安装时将下载约 173 MiB</p>
-<a class="migrate-link" href="#from338">用过 3.3.8 或 3.5.x？先备份旧档案 ↓</a>
+<p class="meta">64 位 Windows 10 / 11　·　需 WebView2 运行时<br>需联网下载安装文件，授权有效期内可离线分析</p>
+<div class="jump"><a href="#update420">已装桌面版？直接更新 ↓</a><a href="#from338">从网页版迁移 ↓</a></div>
 </div>
 <svg class="art" viewBox="0 0 438 352" aria-hidden="true" fill="none">
 <defs>
@@ -94,8 +96,14 @@ footer{flex-wrap:wrap}
 </g>
 </svg>
 </div>
+<section id="update420" aria-labelledby="existing"><div class="eyebrow">已有 Windows 桌面版</div><h2 id="existing">从 3.6.0 更新，保留原有档案</h2>
+<ol><li><h3><span class="step">1</span>先备份</h3><p>在原电脑打开原安装目录中的 <code>MOF表征.exe</code>。点「备份与恢复 → 下载完整 JSON」，存到安装目录以外。旧版即使提示已取消，也请核对选定目录是否已有文件。保留仪器原件和 Weka 模型。</p></li>
+<li><h3><span class="step">2</span>在软件里更新</h3><p>点左下角「检查更新」，按提示下载。看到「重启并更新」时，先保存工作再确认。已开启自动更新时，软件可能在下次启动时自动安装。</p></li>
+<li><h3><span class="step">3</span>确认版本与样品</h3><p>左上角显示 <b>4.2.0</b> 后，核对原批次、文件数和一张电镜图。继续用原安装目录与原 Windows 账户，记录齐全时无需重复导入。若更新失败，请关闭软件，用新版安装程序选择原来的 3.6.0 组员桌面版目录。</p></li></ol>
+<p class="check"><strong>先试试全屏</strong>　按 F11 或点右上角全屏按钮，文字、控件和图表会随窗口放大。按 Ctrl ＋ / − 微调，用 Ctrl 0 恢复自动大小。遇到异常，可点「问题反馈」导出报错报告交给维护人，请勿转发实验档案。</p>
+</section>
 <section id="from338" aria-labelledby="migration-title">
-<h2 id="migration-title">从 3.3.8 或 3.5.x 迁移到 3.6.0</h2>
+<h2 id="migration-title">从 3.3.8 或 3.5.x 迁移到 4.2.0</h2>
 <p><strong>桌面版与浏览器分开存储。</strong>旧记录不会自动出现在桌面版里。请在自己的电脑上完成以下操作，无需把档案上传到网站。</p>
 <ol>
 <li><h3><span class="step">1</span>在原浏览器中备份</h3><p>用原来的浏览器和用户配置打开旧版，核对材料和记录数量。点「备份与恢复」→<strong>「下载完整 JSON」</strong>。等文件保存完毕，另存仪器原件与 Weka 模型，再关闭旧版。若显示临时会话或记录意外为空，先找回原档案再继续。</p></li>
