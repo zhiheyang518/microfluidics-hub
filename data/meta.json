@@ -1,10 +1,10 @@
 {
-  "last_fetch": "2026-12-31T11:05:19",
-  "project_fetch": "2026-12-31T11:05:19+08:00",
+  "last_fetch": "2026-12-31T15:20:08",
+  "project_fetch": "2026-12-31T15:20:08+08:00",
   "total_items": 1200,
-  "new_items": 54,
+  "new_items": 63,
   "ai_summarized": 0,
-  "zh_translated": 23,
+  "zh_translated": 21,
   "ai_errors": [],
   "llm_ready": false,
   "briefing": {
@@ -119,7 +119,7 @@
     ],
     "mode": "structured_synthesis",
     "model": "本地资料整理",
-    "generated_at": "2026-12-31T11:05:18"
+    "generated_at": "2026-12-31T15:20:07"
   },
   "daily_summary": [
     {
@@ -148,16 +148,16 @@
       "week": "2026-W53",
       "span": "12-28 ~ 12-31",
       "counts": {
-        "total": 78,
+        "total": 98,
         "company": 2,
         "funding": 0,
         "patent": 0,
         "clinical": 2,
-        "paper": 31,
+        "paper": 37,
         "tool": 1,
-        "ai": 42
+        "ai": 56
       },
-      "overview": "本周共收录 78 条资料。其中企业、融资与专利动态 2 条，临床试验 2 项，论文与专题 31 篇，开源工具 1 个，人工智能与行业资讯 42 条。",
+      "overview": "本周共收录 98 条资料。其中企业、融资与专利动态 2 条，临床试验 2 项，论文与专题 37 篇，开源工具 1 个，人工智能与行业资讯 56 条。",
       "highlights": [
         {
           "id": "item_1eb9b650ff46",
@@ -192,20 +192,20 @@
           "summary": "这是一项首次人体临床研究，旨在评估在患有辐射引起的口干症（口干）和唾液分泌不足（唾液分泌减少）的成年患者腮腺导管中施用 RXRG001 的安全性、耐受性和有效性。"
         },
         {
-          "id": "item_0e60595521cf",
+          "id": "item_b6290fa36b16",
           "col": "paper",
-          "date": "2026-12-29",
-          "src": "Micromachines",
-          "title": "柔性空心聚酰亚胺微流控 AFM 悬臂梁",
-          "summary": "在这项工作中，我们使用 PI-2611 聚酰亚胺开发了一种柔性空心 AFM 悬臂梁。"
+          "date": "2026-12-31",
+          "src": "arXiv Fluid Dynamics",
+          "title": "具有粘性界面的液滴的有限电流体动力学变形",
+          "summary": "目前的工作代表了系统数值研究表面剪切和膨胀粘度对经历有限变形的液滴电流体动力学影响的第一步。"
         },
         {
-          "id": "item_1a077783cba9",
+          "id": "item_8a9249c3ecb4",
           "col": "paper",
-          "date": "2026-12-28",
-          "src": "Micromachines",
-          "title": "迈向智能微流控系统的数字孪生：集成机器学习进行质量控制",
-          "summary": "微流控平台现在的应用范围从单细胞分析和芯片器官模型到护理点诊断和环境研究。"
+          "date": "2026-12-31",
+          "src": "arXiv Fluid Dynamics",
+          "title": "BLEND-PINN：双曲守恒定律和平衡律的方程残差权重的双网络学习",
+          "summary": "我们提出了 BLEND-PINN（Bi-network、Learned、Equation-wise、Normalized、Detached），这是一种物理信息神经网络，其中解网络近似物理状态，而辅助网络则学习控制残差的有界、方程权重。"
         },
         {
           "id": "item_594653e657ef",
@@ -224,12 +224,12 @@
           "summary": "AI可以同时提出成百上千种设计方案，但我们总不能把每一种都制造出来，再逐一验证。"
         },
         {
-          "id": "item_976fc64d2cce",
+          "id": "item_28085e3ad685",
           "col": "ai",
-          "date": "2026-12-30",
-          "src": "量子位 QbitAI",
-          "title": "这款空间相机抢先打入硅谷供应链，数据荒有解了！",
-          "summary": "二维视频缺少直接测得的深度信息，开发者往往只能借助多视角重建或深度估计算法补全。"
+          "date": "2026-12-31",
+          "src": "arXiv AI for Science",
+          "title": "CausalMix：使用语言模型对混合因果发现进行基准测试",
+          "summary": "经典的因果发现方法从数值数据推断结构。"
         }
       ]
     },
@@ -855,11 +855,6 @@
       "count": 6
     },
     {
-      "source": "ClinicalTrials.gov 临床试验",
-      "status": "ok",
-      "count": 8
-    },
-    {
       "source": "RSS: 微流控行业与公司报道（中文）",
       "status": "ok",
       "count": 0
@@ -890,14 +885,14 @@
       "count": 0
     },
     {
-      "source": "RSS: Fluigent 官方动态与产品",
-      "status": "ok",
-      "count": 6
-    },
-    {
       "source": "RSS: 微流控与微球投融资动态",
       "status": "ok",
       "count": 0
+    },
+    {
+      "source": "RSS: Fluigent 官方动态与产品",
+      "status": "ok",
+      "count": 6
     },
     {
       "source": "RSS: 微流控芯片与工艺专利动态",
@@ -915,14 +910,19 @@
       "count": 0
     },
     {
-      "source": "RSS: bioRxiv Bioengineering（免费预印本）",
+      "source": "RSS: Nature 综合科研动态",
       "status": "ok",
       "count": 6
     },
     {
       "source": "RSS: arXiv Fluid Dynamics",
       "status": "ok",
-      "count": 5
+      "count": 6
+    },
+    {
+      "source": "RSS: bioRxiv Bioengineering（免费预印本）",
+      "status": "ok",
+      "count": 6
     },
     {
       "source": "RSS: arXiv AI for Science",
@@ -930,19 +930,14 @@
       "count": 6
     },
     {
-      "source": "RSS: Nature 综合科研动态",
+      "source": "RSS: 量子位 QbitAI",
       "status": "ok",
-      "count": 6
+      "count": 8
     },
     {
       "source": "RSS: 全球微流控产业报道（国际）",
       "status": "ok",
       "count": 6
-    },
-    {
-      "source": "RSS: 量子位 QbitAI",
-      "status": "ok",
-      "count": 8
     },
     {
       "source": "RSS: 储能消防与全氟己酮招采动态（中文）",
@@ -953,6 +948,11 @@
       "source": "RSS: MOF与微球设备招采动态（中文）",
       "status": "ok",
       "count": 0
+    },
+    {
+      "source": "ClinicalTrials.gov 临床试验",
+      "status": "ok",
+      "count": 8
     },
     {
       "source": "GitHub 开源: 微流控仿真与芯片开源工具",
@@ -1241,14 +1241,14 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E8%83%B6%E5%9B%8A+%E5%BA%94%E7%94%A8&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 2,
-      "scanned": 65
+      "scanned": 70
     },
     {
       "source": "项目追踪 · 产业应用 · 二氧化硅微球",
       "url": "https://news.google.com/rss/search?q=%E4%BA%8C%E6%B0%A7%E5%8C%96%E7%A1%85%E5%BE%AE%E7%90%83&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 43
+      "scanned": 44
     },
     {
       "source": "项目追踪 · 产业应用 · 导电微球",
@@ -1262,7 +1262,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E7%90%83+%E9%87%8F%E4%BA%A7&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 57
+      "scanned": 58
     },
     {
       "source": "项目追踪 · 产业应用 · 各向异性导电膜 国产化",
@@ -1290,7 +1290,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E5%8F%8D%E5%BA%94%E5%99%A8+%E4%BA%A7%E4%B8%9A%E5%8C%96&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 65
+      "scanned": 66
     },
     {
       "source": "项目追踪 · 产业应用 · 全氟己酮 微胶囊",
@@ -1304,7 +1304,7 @@
       "url": "https://news.google.com/rss/search?q=%E7%9B%B8%E5%8F%98%E5%BE%AE%E8%83%B6%E5%9B%8A+%E7%83%AD%E7%AE%A1%E7%90%86&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 14
+      "scanned": 16
     },
     {
       "source": "项目追踪 · 产业应用 · 单分散二氧化硅 电子封装",
@@ -1332,7 +1332,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%82%A8%E8%83%BD+%E6%B6%88%E9%98%B2+%E6%8B%9B%E6%A0%87&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 51
+      "scanned": 50
     },
     {
       "source": "项目追踪 · 采购招标 · 碳捕集 吸附 招标",
@@ -1360,7 +1360,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%82%A8%E8%83%BD+%E7%81%AD%E7%81%AB%E5%BE%AE%E8%83%B6%E5%9B%8A&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 5
+      "scanned": 6
     },
     {
       "source": "项目追踪 · 产业应用 · 球形硅微粉 低阿尔法",
@@ -1381,7 +1381,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E6%B5%81%E6%8E%A7+%E8%9E%8D%E8%B5%84&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 1,
-      "scanned": 67
+      "scanned": 66
     },
     {
       "source": "项目追踪 · 融资 · 单分散微球 融资",
@@ -1395,7 +1395,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E8%83%B6%E5%9B%8A+%E8%9E%8D%E8%B5%84&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 19
+      "scanned": 20
     },
     {
       "source": "项目追踪 · 融资 · 微反应器 融资",
@@ -1409,7 +1409,7 @@
       "url": "https://news.google.com/rss/search?q=%E5%BE%AE%E6%B5%81%E6%8E%A7%E8%8A%AF%E7%89%87+%E4%B8%93%E5%88%A9&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
       "status": "ok",
       "count": 0,
-      "scanned": 57
+      "scanned": 56
     },
     {
       "source": "项目追踪 · 专利 · 导电微球 专利",
@@ -1475,15 +1475,6 @@
       "scanned": 1
     }
   ],
-  "rate_limits": {
-    "news.google.com": {
-      "requests": 31,
-      "http_429": 1,
-      "retries": 1,
-      "recovered": 1,
-      "skipped": 0,
-      "stopped": ""
-    }
-  },
+  "rate_limits": {},
   "push_results": []
 }
