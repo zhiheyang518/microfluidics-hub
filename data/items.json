@@ -1,5 +1,214 @@
 [
   {
+    "id": "item_b8cb616254da",
+    "date": "2027-01-02",
+    "fetched_date": "2027-01-02",
+    "col": "paper",
+    "title": "Photonic crystal biosensors for molecular detection: a critical review.",
+    "sum": "这篇综述系统地研究了基于 PC 的生物传感器的基本机制、传感策略和最新进展。",
+    "full_text": "Photonic crystals (PCs), with their periodic dielectric structures and photonic bandgaps, offer a label-free, visual, and real-time platform for biomolecular detection. This review systematically examines the fundamental mechanisms, sensing strategies, and recent advances in the development of PC-based biosensors. We categorize three primary transduction mechanisms-volume expansion/shrinkage, refractive index modulation, and defect-state tuning-and highlight emerging multimodal synergistic approaches that integrate electrical, fluorescent, and photothermal responses. Typical applications in antigen-antibody assays, endotoxin sensing, glucose monitoring, and chronic wound management are discussed, with emphasis on wearable, implantable, and theranostic devices. Despite challenges in sensitivity, specificity, and long-term stability, integration with microfluidics, flexible biomaterials, and artificial intelligence is driving PC sensors toward point-of-care and personalized medicine. This review provides a critical perspective on design strategies and future directions for next-generation photonic crystal biosensors.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "iScience",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43264675/",
+    "pdf_url": "https://doi.org/10.1016/j.isci.2026.118578",
+    "code_url": "",
+    "rel": "PubMed 生医微流控检索",
+    "tags": [
+      "PubMed",
+      "生医微流控"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Lishi Zhang, Kan Shao, Shan Huang, Cheng Chen",
+      "journal": "iScience",
+      "year": "2027",
+      "doi": "10.1016/j.isci.2026.118578",
+      "pmid": "43264675"
+    },
+    "ai": {
+      "title_zh": "用于分子检测的光子晶体生物传感器：批判性评论。",
+      "abstract_zh": "光子晶体 (PC) 具有周期性介电结构和光子带隙，为生物分子检测提供无标记、可视化和实时平台。这篇综述系统地研究了基于 PC 的生物传感器的基本机制、传感策略和最新进展。我们对三种主要的转导机制进行了分类——体积膨胀/收缩、折射率调制和缺陷态调谐——并重点介绍了集成电、荧光和光热响应的新兴多模态协同方法。讨论了抗原抗体测定、内毒素传感、血糖监测和慢性伤口管理中的典型应用，重点是可穿戴、可植入和治疗诊断设备。尽管在灵敏度、特异性和长期稳定性方面存在挑战，但与微流体、柔性生物材料和人工智能的集成正在推动 PC 传感器走向护理点和个性化医疗。这篇综述为下一代光子晶体生物传感器的设计策略和未来方向提供了批判性的视角。",
+      "tldr": "这篇综述系统地研究了基于 PC 的生物传感器的基本机制、传感策略和最新进展。",
+      "card_summary": "这篇综述系统地研究了基于 PC 的生物传感器的基本机制、传感策略和最新进展。",
+      "problem": "尽管在灵敏度、特异性和长期稳定性方面存在挑战，但与微流体、柔性生物材料和人工智能的集成正在推动 PC 传感器走向护理点和个性化医疗。",
+      "model": "自动中文编译"
+    },
+    "source_type": "pubmed",
+    "created": 1798858462017,
+    "updated": 1798858462017
+  },
+  {
+    "id": "item_44ec2aa1b219",
+    "date": "2027-01-01",
+    "fetched_date": "2027-01-02",
+    "col": "paper",
+    "title": "Micromachines, Vol. 18, Pages 54: A Robust Control Method for Piezoelectric Actuators Combining Physics-Informed Neural Networks and Fractional-Order Sliding-Mode Control",
+    "sum": "为了解决这些问题，本文提出了一种将基于物理信息的神经网络（PINN）的 Bouc-Wen 前馈模型与分数阶滑模控制器（FOSMC）相结合的复合控制策略。",
+    "full_text": "Micromachines, Vol. 18, Pages 54: A Robust Control Method for Piezoelectric Actuators Combining Physics-Informed Neural Networks and Fractional-Order Sliding-Mode Control\n\nMicromachines doi: 10.3390/mi0004797456\n\nAuthors: Chuanqian Lv Yaohong Zhao Haibo Luo\n\nPiezoelectric actuators (PEAs) exhibit pronounced nonlinear hysteresis that degrades positioning accuracy in precision applications, while conventional controllers struggle to simultaneously compensate for hysteresis and reject external disturbances. To address these issues, this paper proposes a composite control strategy integrating a physics-informed neural network (PINN)-based Bouc–Wen feedforward model with a fractional-order sliding-mode controller (FOSMC). Specifically, the rate-independent Bouc–Wen differential equation is embedded into the PINN loss function and trained using open-loop experimental voltage–displacement data from a physical piezoelectric stage, enabling accurate hysteresis identification and inverse feedforward compensation. In the feedback loop, a Riemann–Liouville fractional-order sliding surface with boundary-layer smoothing and constrained particle swarm optimization (PSO) tuning is designed to attenuate modeling residuals and disturbances while suppressing chattering, with closed-loop error boundedness proven via Lyapunov and fractional-order stability analyses. Closed-loop MATLAB/Simulink evaluations—covering multi-frequency tracking, composite disturbances, unified-PSO fairness verification, and plant-model-mismatch stress tests with hardware imperfections—demonstrate that PINN-FOSMC consistently outperforms PID, PINN-SMC, and PINN-PID benchmarks across all error metrics, achieving 18.5% and 53.5% lower root mean square error than PSO-optimized PINN-PID under composite disturbances and severe parameter mismatch, respectively. Overall, the proposed framework provides high-precision tracking and robust disturbance rejection for low-frequency PEA positioning.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "Micromachines",
+    "url": "https://www.mdpi.com/2072-666X/18/1/54",
+    "pdf_url": "",
+    "code_url": "",
+    "rel": "开放获取微流控期刊",
+    "tags": [
+      "OA全文",
+      "Micromachines"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Chuanqian Lv",
+      "journal": "Micromachines",
+      "year": "2027",
+      "doi": "10.3390/mi0004797456"
+    },
+    "ai": {
+      "title_zh": "结合物理信息神经网络和分数阶滑模控制的压电执行器鲁棒控制方法",
+      "abstract_zh": "微型机械，卷。 18，第 54 页：结合物理信息神经网络和分数阶滑模控制的压电执行器的鲁棒控制方法\n\n微型机器 doi: 10.3390/mi0004797456\n\n作者：吕传谦 赵海波 罗耀红\n\n压电执行器 (PEA) 表现出明显的非线性迟滞，会降低精密应用中的定位精度，而传统控制器很难同时补偿迟滞并抑制外部干扰。为了解决这些问题，本文提出了一种将基于物理信息的神经网络（PINN）的 Bouc-Wen 前馈模型与分数阶滑模控制器（FOSMC）相结合的复合控制策略。具体来说，将与速率无关的 Bouc-Wen 微分方程嵌入到 PINN 损失函数中，并使用来自物理压电级的开环实验电压位移数据进行训练，从而实现精确的磁滞识别和逆前馈补偿。在反馈环路中，采用边界层平滑和约束粒子群优化 (PSO) 调整的黎曼-刘维尔分数阶滑动面旨在衰减建模残差和扰动，同时抑制颤振，并通过 Lyapunov 和分数阶稳定性分析证明了闭环误差有界性。\n\n闭环 MATLAB/Simulink 评估（涵盖多频跟踪、复合扰动、统一 PSO 公平性验证以及具有硬件缺陷的对象模型失配压力测试）表明，PINN-FOSMC 在所有误差指标上始终优于 PID、PINN-SMC 和 PINN-PID 基准，在复合条件下均方根误差比 PSO 优化的 PINN-PID 分别降低了 18.5% 和 53.5%分别是干扰和严重的参数失配。总体而言，所提出的框架为低频 PEA 定位提供了高精度跟踪和鲁棒干扰抑制。",
+      "tldr": "为了解决这些问题，本文提出了一种将基于物理信息的神经网络（PINN）的 Bouc-Wen 前馈模型与分数阶滑模控制器（FOSMC）相结合的复合控制策略。",
+      "card_summary": "为了解决这些问题，本文提出了一种将基于物理信息的神经网络（PINN）的 Bouc-Wen 前馈模型与分数阶滑模控制器（FOSMC）相结合的复合控制策略。",
+      "problem": "为了解决这些问题，本文提出了一种将基于物理信息的神经网络（PINN）的 Bouc-Wen 前馈模型与分数阶滑模控制器（FOSMC）相结合的复合控制策略。",
+      "method": "在反馈环路中，采用边界层平滑和约束粒子群优化 (PSO) 调整的黎曼-刘维尔分数阶滑动面旨在衰减建模残差和扰动，同时抑制颤振，并通过 Lyapunov 和分数阶稳定性分析证明了闭环误差有界性。",
+      "result": "闭环 MATLAB/Simulink 评估（涵盖多频跟踪、复合扰动、统一 PSO 公平性验证以及具有硬件缺陷的对象模型失配压力测试）表明，PINN-FOSMC 在所有误差指标上始终优于 PID、PINN-SMC 和 PINN-PID 基准，在复合条件下均方根误差比 PSO 优化的 PINN-PID 分别降低了 18.5% 和 53.5%分别是干扰和严重的参数失配。",
+      "model": "自动中文编译"
+    },
+    "source_type": "rss",
+    "created": 1798858470334,
+    "updated": 1798858470334
+  },
+  {
+    "id": "item_5ff0cfb5b8df",
+    "date": "2027-01-01",
+    "fetched_date": "2027-01-02",
+    "col": "paper",
+    "title": "Micromachines, Vol. 18, Pages 53: Compact Neural Slope Reconstruction for Single-Image Depth Inspection of Transparent Microchannels",
+    "sum": "我们评估了一种用于检查透明微通道的单图像方法，其中检查站无法使用激光轮廓仪。",
+    "full_text": "Micromachines, Vol. 18, Pages 53: Compact Neural Slope Reconstruction for Single-Image Depth Inspection of Transparent Microchannels\n\nMicromachines doi: 10.3390/mi0004802946\n\nAuthors: Jonghong Kim Won-Hyun Kwon Bongkeun Kang\n\nWe evaluated a single-image method for inspecting transparent microchannels where a laser profiler is unavailable at the inspection station. After laboratory calibration, five regional neural networks predict local slopes for integration into a cross-section. Only one network operates at each lateral position. We compared this design with a single network having the same 1685 trainable parameters. Across three initializations at 40 epochs, regional prediction reduced median full-profile mean absolute error from 23.50 to 7.48 μm with a common calibration trace and from 19.60 to 7.92 μm with position-specific training profiles. Dense-layer multiply–accumulates fell from 1609 to 312 per position. Median desktop processing time fell from 0.833 to 0.555 s per image. The largest gains occurred on the upper surfaces. Floor-depth error increased in both comparisons. Separately, the archived model gave a depth error of 5.72 μm against 792 matched height-map positions, compared with 2.00 μm for a fixed depth. A narrower groove required repartitioning and retraining. The results support efficient profile reconstruction under controlled conditions. Accurate tracking of local depth changes and transfer to a lower-cost camera require further validation.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "Micromachines",
+    "url": "https://www.mdpi.com/2072-666X/18/1/53",
+    "pdf_url": "",
+    "code_url": "",
+    "rel": "开放获取微流控期刊",
+    "tags": [
+      "OA全文",
+      "Micromachines"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Jonghong Kim",
+      "journal": "Micromachines",
+      "year": "2027",
+      "doi": "10.3390/mi0004802946"
+    },
+    "ai": {
+      "title_zh": "用于透明微通道单图像深度检测的紧凑神经斜率重建",
+      "abstract_zh": "微型机械，卷。 18，第 53 页：用于透明微通道单图像深度检测的紧凑神经斜率重建\n\n微型机器 doi: 10.3390/mi0004802946\n\n作者：Jonghong Kim Won-Hyun Kwon Bongkeun Kang\n\n我们评估了一种用于检查透明微通道的单图像方法，其中检查站无法使用激光轮廓仪。经过实验室校准后，五个区域神经网络预测局部斜率以整合到横截面中。每个横向位置只有一个网络运行。我们将此设计与具有相同 1685 个可训练参数的单个网络进行了比较。在 40 个时期的 3 次初始化中，区域预测将通用校准轨迹的中值全轮廓平均绝对误差从 23.50 μm 降低到 7.48 μm，使用特定位置训练轮廓将中值全轮廓平均绝对误差从 19.60 μm 降低到 7.92 μm。密集层乘法累加每个位置从 1609 下降到 312。每个图像的中位桌面处理时间从 0.833 秒下降到 0.555 秒。最大的收益发生在上表面。两次比较中地板深度误差均有所增加。另外，存档模型针对 792 个匹配的高度图位置给出了 5.72 μm 的深度误差，而固定深度的深度误差为 2.00 μm。较窄的凹槽需要重新分区和重新训练。结果支持在受控条件下进行有效的轮廓重建。\n\n准确跟踪局部深度变化并传输到成本较低的相机需要进一步验证。",
+      "tldr": "我们评估了一种用于检查透明微通道的单图像方法，其中检查站无法使用激光轮廓仪。",
+      "card_summary": "我们评估了一种用于检查透明微通道的单图像方法，其中检查站无法使用激光轮廓仪。",
+      "model": "自动中文编译"
+    },
+    "source_type": "rss",
+    "created": 1798858470334,
+    "updated": 1798858470334
+  },
+  {
+    "id": "item_418314ffdd4c",
+    "date": "2027-01-01",
+    "fetched_date": "2027-01-02",
+    "col": "paper",
+    "title": "CLEM-GECI: a genetically encoded calcium indicator for correlative light and electron microscopy",
+    "sum": "电子显微照片中粒子间距的自动分析区分了谷氨酸刺激的神经元和未刺激的神经元。",
+    "full_text": "Bridging the gap between cellular signaling and ultrastructure could add a functional dimension to nanoscale maps of cells and tissues. Here we present CLEM-GECI, a genetically encoded calcium indicator for correlative light and electron microscopy. We engineered fluorescent, electron-dense EMcapsulins to assemble reversibly through multivalent, calcium-dependent interactions with calmodulin-bearing ferritin nanoparticles. Live fluorescence imaging in a human cell line and primary mouse neurons revealed agglomerate formation and dispersal following pharmacological and optogenetic stimulation. In neurons, CLEM-GECI also tracked spontaneous calcium transients on a timescale of seconds. The assemblies persist long enough for chemical fixation yet disperse between activity episodes, resetting the sensor. Volume electron microscopy resolved individual particles within densely packed agglomerates, and expansion microscopy revealed immunolabeled clusters. Automated analysis of particle spacing in electron micrographs distinguished glutamate-stimulated from unstimulated neurons. CLEM-GECI thus places a molecular record of recent calcium activity within the ultrastructure of individual cells.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "bioRxiv Bioengineering（免费预印本）",
+    "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775399v1?rss=1",
+    "pdf_url": "",
+    "code_url": "",
+    "rel": "免费预印本",
+    "tags": [
+      "bioRxiv",
+      "OA全文"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Roque Goncalves, F., Pfluger, B., Berezin, O., Panzl, L., de Almeida, B., Stannowski, M., Wohlschläger, C., Sigmund, F., Karpa, J., Bodea, S., Elgass, K., Feederle, R., Winkler, S., Mohammadi, Z., Westmeyer, G. G.",
+      "journal": "bioRxiv Bioengineering（免费预印本）",
+      "year": "2027",
+      "doi": "10.64898/2026.12.21.775399v1?rss=1"
+    },
+    "ai": {
+      "title_zh": "CLEM-GECI：用于相关光学和电子显微镜的基因编码钙指示剂",
+      "abstract_zh": "弥合细胞信号传导和超微结构之间的差距可以为细胞和组织的纳米级图谱添加功能维度。在这里，我们介绍 CLEM-GECI，一种用于相关光学和电子显微镜的基因编码钙指示剂。我们设计了荧光、电子密集的 EMcapsulins，通过与带有钙调蛋白的铁蛋白纳米粒子的多价、钙依赖性相互作用进行可逆组装。人类细胞系和原代小鼠神经元的实时荧光成像揭示了药理学和光遗传学刺激后团聚体的形成和分散。在神经元中，CLEM-GECI 还以秒为单位追踪自发钙瞬变。这些组件持续足够长的时间以进行化学固定，但在活动期间会分散，从而重置传感器。体积电子显微镜分辨出密集团聚体中的单个颗粒，而扩展显微镜则显示出免疫标记的簇。电子显微照片中粒子间距的自动分析区分了谷氨酸刺激的神经元和未刺激的神经元。因此，CLEM-GECI 在单个细胞的超微结构中放置了近期钙活性的分子记录。",
+      "tldr": "电子显微照片中粒子间距的自动分析区分了谷氨酸刺激的神经元和未刺激的神经元。",
+      "card_summary": "电子显微照片中粒子间距的自动分析区分了谷氨酸刺激的神经元和未刺激的神经元。",
+      "method": "我们设计了荧光、电子密集的 EMcapsulins，通过与带有钙调蛋白的铁蛋白纳米粒子的多价、钙依赖性相互作用进行可逆组装。",
+      "model": "自动中文编译"
+    },
+    "source_type": "rss",
+    "created": 1798858470215,
+    "updated": 1798858470215
+  },
+  {
+    "id": "item_610e11e708ec",
+    "date": "2027-01-01",
+    "fetched_date": "2027-01-02",
+    "col": "paper",
+    "title": "From Constitutive Somatic Markers to Embodied Parametric Modules: Biophysical Modeling, Information-Theoretic Auditing, and Conservative Distillation of Self-Referential Brain Organoid Evaluators",
+    "sum": "具身人工智能可扩展感觉运动控制，但仍保留外部制定的评估标准。",
+    "full_text": "Embodied artificial intelligence scales sensorimotor control, yet leaves evaluative criteria authored externally. Guided by Damasio's somatic-marker hypothesis, we formalize computationally how homeostatic valuation in confined multi-region neural sheets distills into zero-wetware robotic critics. Streaming \"virtual health\" pulses into incubator-decoupled dishes cannot instantiate constitutive somatic markers because survival remains activity-independent. We present a deterministic in silico biophysical, control, information-theoretic, and offline-distillation framework (no wet-lab or physical robot experiments were performed). First, we separate cybernetic feedback from anabolic compute-survival entanglement across four axes and verify two-dimensional oxygen/glucose transport and glial-biofilm limits in 85 m four-region sheets. Extended Kalman filter control barrier function (CBF) protection holds excursions to 0.0% at 2.5 s lag and 0.91% at 12 s lag (versus 2.65% proportional; 0.0% injury). We verify randomized four-axis credit assignment (94.8% at 65 s intervals), four-sign Gaussian-copula synergy (1.10 versus 0.0008-bit null), and 80-day zero-sum decoding (2,487x rejection). On balanced four-module excitatory/inhibitory networks, depolarizing-GABA runaway firing breaks exponential multistep regression (r1 < 0). Second, six-link offline distillation integrates active querying, an unparameterized 11-dimensional actuation-sign homomorphism, expectile-Conservative Q-Learning-barrier loss, and cohort-scaled donor differential privacy. Across three tiers (30-936 parameters, < 0.2 ms CPU), zero-shot transfer onto a simulated two-degree-of-freedom robot reaches 98.2% of oracle CBF-model predictive control return (0.0% crash). Appending a +12-parameter group-invariant state-space head to the frozen multilayer perceptron cuts post-reset aftershock crashes 3.3x (27.5% versus 91.0%, p = 2.8 x 10^-41).",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "bioRxiv Bioengineering（免费预印本）",
+    "url": "https://www.biorxiv.org/content/10.64898/2026.12.20.775561v1?rss=1",
+    "pdf_url": "",
+    "code_url": "",
+    "rel": "免费预印本",
+    "tags": [
+      "bioRxiv",
+      "OA全文"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Chen, H., Shuai, J.",
+      "journal": "bioRxiv Bioengineering（免费预印本）",
+      "year": "2027",
+      "doi": "10.64898/2026.12.20.775561v1?rss=1"
+    },
+    "ai": {
+      "title_zh": "从本构体细胞标记到具体参数模块：生物物理建模、信息理论审计和自我参照脑类器官评估器的保守蒸馏",
+      "abstract_zh": "具身人工智能可扩展感觉运动控制，但仍保留外部制定的评估标准。在达马西奥的体细胞标记假说的指导下，我们通过计算形式化了受限多区域神经片中的稳态评估如何提炼成零湿件机器人批评家。将“虚拟健康”脉冲传输到孵化器解耦培养皿中无法实例化组成性体细胞标记，因为生存仍然与活动无关。我们提出了一个确定性的计算机生物物理、控制、信息理论和离线蒸馏框架（没有进行湿实验室或物理机器人实验）。首先，我们将控制论反馈与四个轴上的合成代谢计算生存纠缠分开，并验证 85 m 四区域片中的二维氧/葡萄糖运输和神经胶质生物膜限制。扩展卡尔曼滤波器控制屏障功能 (CBF) 保护可在 2.5 秒滞后时将偏移控制在 0.0%，在 12 秒延迟时将偏移控制在 0.91%（相对于 2.65% 比例；0.0% 损伤）。我们验证了随机四轴信用分配（65 秒间隔为 94.8%）、四符号高斯关联协同作用（1.10 与 0.0008 位空值）以及 80 天零和解码（2,487 倍拒绝）。在平衡的四模块兴奋/抑制网络上，去极化 GABA 失控放电破坏了指数多步回归 (r1 < 0)。\n\n其次，六链接离线蒸馏集成了主动查询、非参数化的 11 维驱动符号同态、预期保守 Q 学习障碍损失和队列规模的捐赠者差分隐私。在三个层（30-936 个参数，< 0.2 ms CPU）中，到模拟二自由度机器人的零样本传输达到了 Oracle CBF 模型预测控制回报的 98.2%（0.0% 崩溃）。将 +12 参数组不变状态空间头附加到冻结的多层感知器可将重置后余震崩溃减少 3.3 倍（27.5% 与 91.0%，p = 2.8 x 10^-41）。",
+      "tldr": "具身人工智能可扩展感觉运动控制，但仍保留外部制定的评估标准。",
+      "card_summary": "具身人工智能可扩展感觉运动控制，但仍保留外部制定的评估标准。",
+      "problem": "将“虚拟健康”脉冲传输到孵化器解耦培养皿中无法实例化组成性体细胞标记，因为生存仍然与活动无关。",
+      "method": "我们提出了一个确定性的计算机生物物理、控制、信息理论和离线蒸馏框架（没有进行湿实验室或物理机器人实验）。",
+      "result": "我们验证了随机四轴信用分配（65 秒间隔为 94.8%）、四符号高斯关联协同作用（1.10 与 0.0008 位空值）以及 80 天零和解码（2,487 倍拒绝）。",
+      "model": "自动中文编译"
+    },
+    "source_type": "rss",
+    "created": 1798858470215,
+    "updated": 1798858470215
+  },
+  {
     "id": "item_fd1ba3256c7e",
     "date": "2027-01-01",
     "fetched_date": "2027-01-01",
@@ -936,6 +1145,93 @@
     "source_type": "openalex",
     "created": 1798773096512,
     "updated": 1798773096512
+  },
+  {
+    "id": "item_52e6bcc8bcc1",
+    "date": "2026-12-31",
+    "fetched_date": "2027-01-02",
+    "col": "paper",
+    "title": "Vaccine Production in the Modern Era: Emerging Technologies, Innovations and Future Perspectives",
+    "sum": "此类疫苗在开发速度快、免疫原性、安全性以及对新病原体的适应性等方面均优于传统疫苗。",
+    "full_text": "Vaccines are one of the most critical components of human medicine that has been revolutionized in recent times with the help of biotechnology, genetic engineering, immunology, and pharmaceutical manufacturing technology. The purpose of vaccines is the prevention of infectious diseases and reducing disease load. Conventional techniques of vaccine production including live attenuated, inactivated and subunit vaccines have been increasingly replaced by more innovative techniques such as mRNA, DNA vaccines, viral vector vaccines, recombinant protein vaccines, and nanoparticle vaccines. Such vaccines are superior compared to traditional vaccines in terms of rapid development, immunogenicity, safety and adaptability for new pathogens. Artificial intelligence, machine learning, bioinformatics and computational modeling have enabled the identification, design and quality assessment of vaccines. Manufacturing technologies, which include continuous production, single-use bioreactor system, automation, and process analytical technology (PAT), have enhanced the efficacy, scalability, and quality of production. In addition, nanotechnology, especially lipid nanoparticles has led to an advancement in the development and delivery of nucleic acid vaccines. However, there are still many difficulties associated with production cost, cold chain requirement, regulatory compliance, vaccine stability, quality, and global distribution. Future advancements will be oriented towards thermostable vaccines, individualized vaccines, universal vaccines, needle-less vaccination technology, and sustainable vaccine manufacturing processes. Hence, the combination of novel technologies with advanced pharmaceutical manufacturing practices is revolutionizing vaccine production and laying the foundation for the development of better and safer vaccines.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "Zenodo (CERN European Organization for Nuclear Research)",
+    "url": "https://doi.org/10.5281/zenodo.25831330",
+    "pdf_url": "https://doi.org/10.5281/zenodo.25831330",
+    "code_url": "",
+    "rel": "OpenAlex · 自驱动流体实验室 / LNP",
+    "tags": [
+      "SDL",
+      "LNP"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Satyajit Sahoo, Sapna Desai, Tejas Patel, Yagnesh Modi4, Khushboo Katharotiya, Anjali Patadiya",
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "year": "2026",
+      "doi": "10.5281/zenodo.25831330",
+      "cited_by": 0,
+      "is_oa": true
+    },
+    "ai": {
+      "title_zh": "现代疫苗生产：新兴技术、创新和未来展望",
+      "abstract_zh": "疫苗是人类医学最重要的组成部分之一，近年来在生物技术、基因工程、免疫学和药品制造技术的帮助下发生了革命性的变化。疫苗的目的是预防传染病和减少疾病负荷。传统的疫苗生产技术，包括减毒活疫苗、灭活疫苗和亚单位疫苗，已越来越多地被mRNA、DNA疫苗、病毒载体疫苗、重组蛋白疫苗和纳米颗粒疫苗等更具创新性的技术所取代。此类疫苗在开发速度快、免疫原性、安全性以及对新病原体的适应性等方面均优于传统疫苗。人工智能、机器学习、生物信息学和计算模型使得疫苗的识别、设计和质量评估成为可能。制造技术，包括连续生产、一次性生物反应器系统、自动化和过程分析技术 (PAT)，提高了生产的效率、可扩展性和质量。此外，纳米技术，特别是脂质纳米粒子，导致了核酸疫苗的开发和递送方面的进步。然而，在生产成本、冷链要求、监管合规性、疫苗稳定性、质量和全球分销等方面仍然存在许多困难。\n\n未来的进步将面向耐热疫苗、个体化疫苗、通用疫苗、无针疫苗接种技术和可持续疫苗制造工艺。因此，新技术与先进制药实践的结合正在彻底改变疫苗生产，并为开发更好、更安全的疫苗奠定基础。",
+      "tldr": "此类疫苗在开发速度快、免疫原性、安全性以及对新病原体的适应性等方面均优于传统疫苗。",
+      "card_summary": "此类疫苗在开发速度快、免疫原性、安全性以及对新病原体的适应性等方面均优于传统疫苗。",
+      "problem": "然而，在生产成本、冷链要求、监管合规性、疫苗稳定性、质量和全球分销等方面仍然存在许多困难。",
+      "result": "制造技术，包括连续生产、一次性生物反应器系统、自动化和过程分析技术 (PAT)，提高了生产的效率、可扩展性和质量。",
+      "model": "自动中文编译"
+    },
+    "source_type": "openalex",
+    "created": 1798858484907,
+    "updated": 1798858484907
+  },
+  {
+    "id": "item_88a1cb93da98",
+    "date": "2026-12-31",
+    "fetched_date": "2027-01-02",
+    "col": "paper",
+    "title": "PCR-based methods for ctDNA detection and quantification",
+    "sum": "液体活检将在微创范围内提供肿瘤遗传学的实时评估，作为基于组织的诊断的补充。",
+    "full_text": "Circulating tumor DNA (ctDNA) offers a promising tumor biomarker to detect and monitor cancer at its early stages. Liquid biopsy will provide real-time assessment of tumor genetics on a minimally invasive scale as a supplement to tissue-based diagnostics. PCR-based techniques such as qPCR, digital PCR, BEAMing and HRM are capable of sensitive and specific ctDNA detection enabling detection of rare mutations, treatment response testing, minimal residual disease detection and drug resistance testing. Regardless of the challenges of low ctDNA levels, false-positive results, and lack of standardization, advances in PCR technology, machine learning integration, microfluidics, hybrid PCR-NGS applications, and point-of-care technologies are enhancing clinical applications. PCR continues to be an important method of ctDNA analysis, supporting accurate cancer monitoring and personalized treatment.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "NUST Journal of Natural Sciences",
+    "url": "https://doi.org/10.53992/njns.v11i4.361",
+    "pdf_url": "https://njns.nust.edu.pk/index.php/njns/article/download/361/237",
+    "code_url": "",
+    "rel": "OpenAlex · AI + 微流控核心研究",
+    "tags": [
+      "AI+微流控",
+      "液滴"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Muhammad Hammad, Tahreem Zaheen, Aleeza Ashfaq, Gul Naz, Shaiza Qaiser",
+      "journal": "NUST Journal of Natural Sciences",
+      "year": "2026",
+      "doi": "10.53992/njns.v11i4.361",
+      "cited_by": 0,
+      "is_oa": true
+    },
+    "ai": {
+      "title_zh": "基于 PCR 的 ctDNA 检测和定量方法",
+      "abstract_zh": "循环肿瘤 DNA (ctDNA) 提供了一种有前景的肿瘤生物标志物，可用于检测和监测早期癌症。液体活检将在微创范围内提供肿瘤遗传学的实时评估，作为基于组织的诊断的补充。 qPCR、数字 PCR、BEAMing 和 HRM 等基于 PCR 的技术能够进行灵敏且特异的 ctDNA 检测，从而能够检测罕见突变、治疗反应测试、微小残留病检测和耐药性测试。尽管存在 ctDNA 水平低、假阳性结果和缺乏标准化等挑战，PCR 技术、机器学习集成、微流体、混合 PCR-NGS 应用和护理点技术的进步正在增强临床应用。 PCR 仍然是 ctDNA 分析的重要方法，支持准确的癌症监测和个性化治疗。",
+      "tldr": "液体活检将在微创范围内提供肿瘤遗传学的实时评估，作为基于组织的诊断的补充。",
+      "card_summary": "液体活检将在微创范围内提供肿瘤遗传学的实时评估，作为基于组织的诊断的补充。",
+      "problem": "尽管存在 ctDNA 水平低、假阳性结果和缺乏标准化等挑战，PCR 技术、机器学习集成、微流体、混合 PCR-NGS 应用和护理点技术的进步正在增强临床应用。",
+      "model": "自动中文编译"
+    },
+    "source_type": "openalex",
+    "created": 1798858478606,
+    "updated": 1798858478606
   },
   {
     "id": "item_11d6f47d7014",
@@ -1924,6 +2220,91 @@
     },
     "created": 1798686127422,
     "updated": 1798686127422
+  },
+  {
+    "id": "item_1fc9a4c816e4",
+    "date": "2026-12-30",
+    "fetched_date": "2027-01-02",
+    "col": "paper",
+    "title": "Advancements in Nanomaterials for Nanosensors: Challenges and Future Prospects",
+    "sum": "它们的使用拓宽了检测疾病相关生物标志物、监测血糖和其他健康指标、识别环境污染物、评估食品质量和跟踪工业流程的可能性。",
+    "full_text": "Nanotechnology is reshaping sensor development by enabling devices that detect chemical, biological and physical targets with high sensitivity and increasingly rapid response. This progress is closely linked to the distinctive characteristics of nanomaterials, including their large surface area to volume ratios, adjustable surface chemistry, and size dependent optical, electrical, catalytic and magnetic behaviour. Materials such as graphene, carbon nanotubes, metal and metal-oxide nanoparticles, quantum dots, nanowires, polymers and two dimensional compounds are therefore being explored as active components in nanosensors. Their use has broadened the possibilities for detecting disease associated biomarkers, monitoring glucose and other health indicators, identifying environmental contaminants, assessing food quality and tracking industrial processes. In parallel, the combination of nanosensors with wearable electronics, microfluidic systems, the Internet of Things (IoT) and machine learning methods is supporting portable platforms capable of continuous measurement and data-assisted interpretation. Nevertheless, important barriers remain, including sensor to sensor variability, long term stability, material toxicity, manufacturing reproducibility, cost and the need for standardized performance evaluation. Progress will depend on the design of safer and more sustainable nanomaterials, improved selectivity, robust calibration and scalable production. This review outlines major classes of nanomaterials used in nanosensors, explains their principal sensing mechanisms, examines emerging applications and considers the technical and practical issues that must be addressed for wider deployment.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "International Journal of Advanced Research in Science, Communication and Technology",
+    "url": "https://doi.org/10.48175/ijarsct-42223",
+    "pdf_url": "https://doi.org/10.48175/ijarsct-42223",
+    "code_url": "",
+    "rel": "OpenAlex · AI + 微流控核心研究",
+    "tags": [
+      "AI+微流控",
+      "液滴"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Vara Lakshmi P, Suresh P",
+      "journal": "International Journal of Advanced Research in Science, Communication and Technology",
+      "year": "2026",
+      "doi": "10.48175/ijarsct-42223",
+      "cited_by": 0,
+      "is_oa": true
+    },
+    "ai": {
+      "title_zh": "纳米传感器纳米材料的进展：挑战和未来前景",
+      "abstract_zh": "纳米技术正在重塑传感器的发展，使设备能够以高灵敏度和日益快速的响应来检测化学、生物和物理目标。这一进展与纳米材料的独特特征密切相关，包括其大表面积与体积比、可调节的表面化学以及尺寸依赖性的光学、电学、催化和磁性行为。因此，人们正在探索石墨烯、碳纳米管、金属和金属氧化物纳米颗粒、量子点、纳米线、聚合物和二维化合物等材料作为纳米传感器的活性成分。它们的使用拓宽了检测疾病相关生物标志物、监测血糖和其他健康指标、识别环境污染物、评估食品质量和跟踪工业流程的可能性。与此同时，纳米传感器与可穿戴电子设备、微流控系统、物联网（IoT）和机器学习方法的结合正在支持能够连续测量和数据辅助解释的便携式平台。然而，重要的障碍仍然存在，包括传感器之间的可变性、长期稳定性、材料毒性、制造可重复性、成本和标准化性能评估的需要。\n\n进展将取决于更安全、更可持续的纳米材料的设计、改进的选择性、稳健的校准和可扩展的生产。本综述概述了纳米传感器中使用的主要纳米材料类别，解释了它们的主要传感机制，研究了新兴应用，并考虑了更广泛部署必须解决的技术和实际问题。",
+      "tldr": "它们的使用拓宽了检测疾病相关生物标志物、监测血糖和其他健康指标、识别环境污染物、评估食品质量和跟踪工业流程的可能性。",
+      "card_summary": "它们的使用拓宽了检测疾病相关生物标志物、监测血糖和其他健康指标、识别环境污染物、评估食品质量和跟踪工业流程的可能性。",
+      "problem": "然而，重要的障碍仍然存在，包括传感器之间的可变性、长期稳定性、材料毒性、制造可重复性、成本和标准化性能评估的需要。",
+      "model": "自动中文编译"
+    },
+    "source_type": "openalex",
+    "created": 1798858478606,
+    "updated": 1798858478606
+  },
+  {
+    "id": "item_87d801b5355d",
+    "date": "2026-12-30",
+    "fetched_date": "2027-01-02",
+    "col": "ai",
+    "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+    "sum": "消融研究测试方法的哪些组成部分对其结果负责。",
+    "full_text": "Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with a controlled comparison that changes only the target factor. We formulate these decisions as two tasks, Ablation Objective Identification and Ablation Experiment Synthesis, and present ABForge, a post-training framework for both. ABForge reconstructs complete ablation specifications from papers, recovering the baselines and protocols that ablation sections leave out, and synthesizes reasoning traces with an audit loop: a generator that sees only the task input drafts an answer, and an auditor that sees the full paper critiques it. We train Qwen-3-8B on these traces with SFT and then GRPO with task-specific rewards, yielding ABForge-8B. To evaluate both tasks, we introduce Ablation-Eval, a benchmark of 1,000 expert-annotated instances with target-specific rubrics. On a 200-instance evaluation subset, ABForge-8B improves objective identification from 45.8 to 59.2 and experiment synthesis from 51.8 to 67.8, outperforming all evaluated open-source models released before it, including much larger ones. It also improves over the base model on the external AbGen and AblationBench benchmarks. Removing the audit loop lowers experiment synthesis by 10.3 points. These results point to paper-grounded post-training as a path toward LLMs that design reliable experiments.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers（▲27）",
+    "url": "https://huggingface.co/papers/2612.49973",
+    "pdf_url": "https://arxiv.org/pdf/2612.49973.pdf",
+    "code_url": "https://github.com/SlowGuess/Abforge",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Cai Xu, Zheyuan Yang, Yilun Zhao",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.49973",
+      "upvotes": 27
+    },
+    "ai": {
+      "title_zh": "ABForge：推进大语言模型实验推理从验证目标到受控消融设计",
+      "abstract_zh": "消融研究测试方法的哪些组成部分对其结果负责。设计一个需要两个决定：测试什么，以及如何通过仅改变目标因素的受控比较来测试它。我们将这些决策制定为两项任务：消融目标识别和消融实验综合，并提出 ABForge，这是这两项任务的后培训框架。 ABForge 从论文中重建完整的消融规范，恢复消融部分遗漏的基线和协议，并通过审核循环综合推理痕迹：仅看到任务输入的生成器起草答案，看到完整论文的审核员对其进行批评。我们使用 SFT 在这些轨迹上训练 Qwen-3-8B，然后使用特定任务奖励的 GRPO 训练，产生 ABForge-8B。为了评估这两项任务，我们引入了 Ablation-Eval，这是一个由 1000 个专家注释的实例组成的基准，具有特定目标的评价标准。在 200 个实例的评估子集中，ABForge-8B 将客观识别从 45.8 提高到 59.2，实验综合从 51.8 提高到 67.8，优于之前发布的所有评估的开源模型，包括更大的模型。它还改进了外部 AbGen 和 AblationBench 基准的基本模型。删除审核循环会使实验综合降低 10.3 个点。这些结果表明，以论文为基础的后期培训是通往设计可靠实验的大语言模型的一条途径。",
+      "tldr": "消融研究测试方法的哪些组成部分对其结果负责。",
+      "card_summary": "消融研究测试方法的哪些组成部分对其结果负责。",
+      "model": "自动中文编译"
+    },
+    "source_type": "huggingface",
+    "created": 1798858461692,
+    "updated": 1798858461692
   },
   {
     "id": "item_b0c793e9faef",
@@ -2966,6 +3347,90 @@
     "source_type": "rss",
     "created": 1798614757021,
     "updated": 1798614757021
+  },
+  {
+    "id": "item_2641b18fa354",
+    "date": "2026-12-29",
+    "fetched_date": "2027-01-02",
+    "col": "ai",
+    "title": "MatDuet: Agentic Procedural Material Extraction from Generative Video Models",
+    "sum": "消融分析输入增强、智能体搜索、可微细化和测试时间缩放。",
+    "full_text": "Procedural materials are editable programs that generate surface appearance at arbitrary resolution, but authoring them requires substantial expertise. Generating them automatically is a challenging problem that involves both discrete program design and continuous parameter fitting. We introduce MatDuet, which generates executable procedural shader programs from an image of a material and/or a text prompt. In our full pipeline, a finetuned video generator acts as a \"virtual gonioreflectometer\", converting the image or text prompt into an 81-frame sequence under prescribed illuminations and viewpoints. From this sequence, we select six frontal relightings and six oblique views that instantiate a plausible target material. MatDuet then alternates discrete and continuous optimization. A coding agent writes an executable Blender program and declares its continuous parameters, which a differentiable renderer fits to the virtual gonioreflectometer relightings while holding the program fixed. The resulting program, its rendered images, matching scores, and visual critique are fed back to the coding agent, allowing fitting residuals to guide subsequent program revisions. The output is resolution-independent Blender source code whose structure and parameters remain available for rendering and editing. Across synthetic materials, authored Blender and Substance materials, and real photographs, MatDuet reduces LPIPS by 9.3-26.1% relative to the strongest baseline on each dataset. Ablations analyze input augmentation, agentic search, differentiable refinement, and test-time scaling. Our code, data, and additional results are available at https://matduet-agent.github.io/.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers（▲1）",
+    "url": "https://huggingface.co/papers/2612.49288",
+    "pdf_url": "https://arxiv.org/pdf/2612.49288.pdf",
+    "code_url": "https://github.com/iamNCJ/MatDuet",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Chong Zeng, Xuanda Yang, Lvmin Zhang, Miloš Hašan, Maneesh Agrawala",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.49288",
+      "upvotes": 1
+    },
+    "ai": {
+      "title_zh": "MatDuet：从生成视频模型中提取智能体程序材料",
+      "abstract_zh": "程序材质是可编辑的程序，可以以任意分辨率生成表面外观，但创作它们需要大量的专业知识。自动生成它们是一个具有挑战性的问题，涉及离散程序设计和连续参数拟合。我们引入了 MatDuet，它可以根据材质图像和/或文本提示生成可执行的程序着色器程序。在我们的完整流程中，经过微调的视频生成器充当“虚拟测角反射计”，在规定的照明和视点下将图像或文本提示转换为 81 帧序列。从这个序列中，我们选择六个正面重新照明和六个倾斜视图来实例化合理的目标材料。然后 MatDuet 交替进行离散优化和连续优化。编程智能体编写可执行的 Blender 程序并声明其连续参数，可微渲染器将其适合虚拟测角反射计重新照明，同时保持程序固定。生成的程序、其渲染图像、匹配分数和视觉评论会反馈给编程智能体，从而允许拟合残差来指导后续程序修订。输出是与分辨率无关的 Blender 源代码，其结构和参数仍然可用于渲染和编辑。\n\n在合成材料、创作的 Blender 和 Substance 材料以及真实照片中，相对于每个数据集的最强基线，MatDuet 将 LPIPS 降低了 9.3-26.1%。消融分析输入增强、智能体搜索、可微细化和测试时间缩放。我们的代码、数据和其他结果可在 https://matduet-agent.github.io/ 上获取。",
+      "tldr": "消融分析输入增强、智能体搜索、可微细化和测试时间缩放。",
+      "card_summary": "消融分析输入增强、智能体搜索、可微细化和测试时间缩放。",
+      "model": "自动中文编译"
+    },
+    "source_type": "huggingface",
+    "created": 1798858461692,
+    "updated": 1798858461692
+  },
+  {
+    "id": "item_5f9d2c117d74",
+    "date": "2026-12-29",
+    "fetched_date": "2027-01-02",
+    "col": "ai",
+    "title": "Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs",
+    "sum": "这些收益延伸到释义更新和其他人制定的基准，并且超过了已发布的免培训方法的收益。",
+    "full_text": "When a fact changes within a text, a language model should give the latest value, but it often gives an old one. The more often the fact has changed, the worse this proactive interference becomes, and prompting barely helps. Human memory has a remedy: retrieving one memory suppresses the competing memories that it brings up. We turn this principle into retrieval-induced inhibition (RII), a change to the attention of a trained model that needs no further training and no labels. Some attention heads look back at what followed the current words when they last appeared. While the model reads, RII records what these heads look at, and then lowers later attention to it. When every key in a list is updated 24 times, accuracy rises from 0.017 to 0.733 for Qwen2.5-7B and from 0.457 to 0.664 for Qwen2.5-72B. On questions about revised facts, RII improves ten of fourteen models, by up to 0.48. The gains extend to paraphrased updates and to benchmarks made by others, and exceed those of published training-free methods. The cost falls on valid facts that resemble the changed ones. A check without labels warns of models in which RII would also inhibit current values. Code: https://github.com/AryaFayyazi/RII.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers（▲1）",
+    "url": "https://huggingface.co/papers/2612.48018",
+    "pdf_url": "https://arxiv.org/pdf/2612.48018.pdf",
+    "code_url": "",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Arya Fayyazi, Saeid Shokoufa, Seyedarmin Azizi, Erfan Baghaei Portaghloo, Mehdi Kamal, Massoud Pedram",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.48018",
+      "upvotes": 1
+    },
+    "ai": {
+      "title_zh": "记忆可能导致遗忘，而且应该：检索引起的对大语言模型主动干扰的抑制",
+      "abstract_zh": "当文本中的事实发生变化时，语言模型应该给出最新值，但它通常给出旧值。事实改变得越频繁，这种主动干预就变得越糟糕，而提示几乎没有什么帮助。人类的记忆有一个补救办法：检索一个记忆会抑制它所带来的竞争记忆。我们将这一原理转化为检索诱导抑制（RII），即对经过训练的模型进行注意力的改变，无需进一步训练，也无需标签。一些注意力头会回顾当前单词最后一次出现时的内容。当模型读取时，RII 会记录这些头看到的内容，然后降低对它的关注。当列表中的每个键更新 24 次时，Qwen2.5-7B 的准确度从 0.017 上升到 0.733，Qwen2.5-72B 的准确度从 0.457 上升到 0.664。在有关修正事实的问题上，RII 改进了 14 个模型中的 10 个，最高可达 0.48。这些收益延伸到释义更新和其他人制定的基准，并且超过了已发布的免培训方法的收益。成本取决于与已更改的事实类似的有效事实。没有标签的检查会警告 RII 也会抑制当前值的模型。代码：https://github.com/AryaFayyazi/RII。",
+      "tldr": "这些收益延伸到释义更新和其他人制定的基准，并且超过了已发布的免培训方法的收益。",
+      "card_summary": "这些收益延伸到释义更新和其他人制定的基准，并且超过了已发布的免培训方法的收益。",
+      "model": "自动中文编译"
+    },
+    "source_type": "huggingface",
+    "created": 1798858461692,
+    "updated": 1798858461692
   },
   {
     "id": "item_9d9079325f88",
@@ -5600,7 +6065,7 @@
         "mof"
       ],
       "primary": "https://www.chnenergybidding.com.cn/bidweb/001/001002/001002001/20261228/081e5a3a-a728-446e-82df-a20d250d0047.html",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "created": 1798442444935,
     "updated": 1798442444935
@@ -7476,6 +7941,48 @@
     "source_type": "rss",
     "created": 1798166717990,
     "updated": 1798166717990
+  },
+  {
+    "id": "item_3c5e7fb1dc45",
+    "date": "2026-12-24",
+    "fetched_date": "2027-01-02",
+    "col": "ai",
+    "title": "ACGaussian: Atlas-Compressed Object Semantics for 3D Gaussian Splatting",
+    "sum": "在本文中，我们开发了ACGaussian，一种事后编解码器，它为每个原始高斯重建语义向量，同时保持几何和下游渲染接口不变。",
+    "full_text": "Semantic 3D Gaussian Splatting (3DGS) attaches high-dimensional features to Gaussian primitives but also brings critical challenges such as excessive storage overhead and limited transmission bandwidth. Existing compact-field methods typically redesign field construction, whereas generic vector codecs ignore the 3D structure shared by feature rows. In this paper, we develop ACGaussian, a post-hoc codec that reconstructs a semantic vector for every original Gaussian while leaving the geometry and downstream rendering interface unchanged. Concretely, we design a regional sharing strategy that exploits training-view mask proposals and alpha contributions to identify 3D shared regions. Concurrently, an independent pointwise autoencoder is employed to project source features into a low-dimensional latent space. Afterwards, we develop a semantic- and render-aware rate-distortion optimization to construct a structured dictionary comprising shared bases, assignment indices, and residual codewords for efficient compression. Unlike conventional generic vector codecs, our sharing strategy is constrained by both 3D adjacency and mask proposal support, thereby ensuring semantic consistency. Experiments on 3D-OVS show that our method reduces a lifted 3DGS carrier from 625.9 to 0.8 MB while retaining an mIoU of 86.2, compared with 86.7 for the source field.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers",
+    "url": "https://huggingface.co/papers/2612.41929",
+    "pdf_url": "https://arxiv.org/pdf/2612.41929.pdf",
+    "code_url": "https://github.com/CCSunrain/ACGaussian",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Xu Wang, Haojie Chen, Lingzhuo Liu, Qiudan Zhang, Yun Zhang",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.41929",
+      "upvotes": 0
+    },
+    "ai": {
+      "title_zh": "ACGaussian：3D 高斯泼溅的图集压缩对象语义",
+      "abstract_zh": "语义 3D 高斯分布 (3DGS) 将高维特征附加到高斯基元，但也带来了严峻的挑战，例如过多的存储开销和有限的传输带宽。现有的紧致场方法通常会重新设计场构造，而通用矢量编解码器则忽略特征行共享的 3D 结构。在本文中，我们开发了ACGaussian，一种事后编解码器，它为每个原始高斯重建语义向量，同时保持几何和下游渲染接口不变。具体来说，我们设计了一个区域共享策略，利用训练视图掩模提案和 alpha 贡献来识别 3D 共享区域。同时，采用独立的逐点自动编码器将源特征投影到低维潜在空间中。之后，我们开发了语义和渲染感知的率失真优化，以构建一个包含共享库、分配索引和剩余码字的结构化字典，以实现高效压缩。与传统的通用矢量编解码器不同，我们的共享策略受到 3D 邻接和掩模提议支持的约束，从而确保语义一致性。 3D-OVS 实验表明，我们的方法将提升的 3DGS 载波从 625.9 MB 减少到 0.8 MB，同时保留 mIoU 为 86.2，而源场的 mIoU 为 86.7。",
+      "tldr": "在本文中，我们开发了ACGaussian，一种事后编解码器，它为每个原始高斯重建语义向量，同时保持几何和下游渲染接口不变。",
+      "card_summary": "在本文中，我们开发了ACGaussian，一种事后编解码器，它为每个原始高斯重建语义向量，同时保持几何和下游渲染接口不变。",
+      "model": "自动中文编译"
+    },
+    "source_type": "huggingface",
+    "created": 1798858461692,
+    "updated": 1798858461692
   },
   {
     "id": "item_162202e86b15",
@@ -10612,6 +11119,48 @@
     "updated": 1797994407314
   },
   {
+    "id": "item_dea42cadcf20",
+    "date": "2026-12-22",
+    "fetched_date": "2027-01-02",
+    "col": "ai",
+    "title": "MetaEnv: Learning to Build an Agent-Native World",
+    "sum": "虽然许多智能体研究都询问智能体如何适应现实世界，但这个世界并不一定非常适合智能体。",
+    "full_text": "While much of AI agent research asks how agents can adapt to the real world, the world is not necessarily well-suited to AI agents. We advance an alternative perspective that the world itself can be adapted to better support AI agents. We introduce Agentic World Optimization, a new optimization paradigm that adapts the interconnected ecosystem of human-oriented environments to the distinct capabilities and constraints of AI agents. As an initial step toward realizing this paradigm in existing human-oriented environments, we introduce MetaEnv, an experience-guided framework that uses shared human-centered conventions to motivate experience transfer across environments. MetaEnv draws on adaptation experience at two complementary levels: it distills general principles reflecting differences between agents and humans in their capabilities and constraints, and retrieves environment-specific experiences based on similarity to the target environment, combining experience with local exploration to construct environment-specific adapters. Theoretically, we analyze the gain from experience transfer and the expressiveness of MetaEnv adapters. We evaluate MetaEnv across a diverse set of benchmarks spanning various real-world scenarios. Compared with a range of baselines, MetaEnv consistently achieves state-of-the-art performance.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers（▲37）",
+    "url": "https://huggingface.co/papers/2612.39189",
+    "pdf_url": "https://arxiv.org/pdf/2612.39189.pdf",
+    "code_url": "https://github.com/Violet24K/MetaEnv",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Zihao Li, Sirui Chen, Xuying Ning, Tianxin Wei, Xiyuan Yang, Jingrui He",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.39189",
+      "upvotes": 37
+    },
+    "ai": {
+      "title_zh": "MetaEnv：学习构建原生智能体世界",
+      "abstract_zh": "虽然许多智能体研究都询问智能体如何适应现实世界，但这个世界并不一定非常适合智能体。我们提出了另一种观点，即世界本身可以适应以更好地支持智能体。我们引入了智能体世界优化（Agentic World Optimization），这是一种新的优化范式，可以使以人为本的环境的互连生态系统适应智能体的独特功能和约束。作为在现有的以人为本的环境中实现这一范式的第一步，我们引入了 MetaEnv，这是一个体验引导的框架，它使用共享的以人为中心的约定来激励跨环境的体验传递。 MetaEnv 在两个互补的层面上借鉴适应经验：它提炼出反映智能体和人类之间能力和约束差异的一般原则，并根据与目标环境的相似性检索特定于环境的经验，将经验与局部探索相结合来构建特定于环境的适配器。理论上，我们分析了经验迁移的增益和 MetaEnv 适配器的表达能力。我们通过涵盖各种现实场景的各种基准来评估 MetaEnv。与一系列基线相比，MetaEnv 始终实现最先进的性能。",
+      "tldr": "虽然许多智能体研究都询问智能体如何适应现实世界，但这个世界并不一定非常适合智能体。",
+      "card_summary": "虽然许多智能体研究都询问智能体如何适应现实世界，但这个世界并不一定非常适合智能体。",
+      "model": "自动中文编译"
+    },
+    "source_type": "huggingface",
+    "created": 1798858461692,
+    "updated": 1798858461692
+  },
+  {
     "id": "item_c08fcba6af07",
     "date": "2026-12-22",
     "fetched_date": "2027-01-01",
@@ -12598,6 +13147,48 @@
     "source_type": "rss",
     "created": 1797910200093,
     "updated": 1797910200093
+  },
+  {
+    "id": "item_eb3521c7cba7",
+    "date": "2026-12-21",
+    "fetched_date": "2027-01-02",
+    "col": "ai",
+    "title": "Successful, but Lucky: Policy-Free Physical Health Checks and Repair for Robot Demonstrations",
+    "sum": "我们表明，脆弱的成功是广泛且有害的，并为机器人演示提供了端到端、无政策的身体健康检查和修复框架。",
+    "full_text": "Imitation-learning datasets record whether a demonstration succeeded, not whether that success holds if the object becomes slightly heavier or contact more slippery. Because such physical deviations are routine in manipulation, fragile training data weaken downstream policies under physical shifts. We show that fragile successes are widespread and harmful, and present an end-to-end, policy-free physical health-check and repair framework for robot demonstrations. First, our health check stress-tests recorded end-effector targets in closed loop under randomized mass and friction, measuring nominal repeatability p_0 and physical robustness S to separate robust demonstrations from flagged ones. Second, checking 500 human and 800 generated demonstrations across two insertion tasks and four arms exposes fragile successes in every source; source-paired comparisons show same-robot synthesis preserves margin, whereas cross-robot transfer lowers mean S by 0.17-0.33 in four of six settings. Third, health checks build at zero extra cost a transfer record of which human sources suit each robot. Using this lineage to reuse or switch sources recovers independently confirmed robust replacements for 677 of 905 flagged demonstrations (74.8%). On Square-IIWA, in-place repair of 380 of 1,000 demonstrations preserves all placements and raises behavior-cloning (BC) success under physics perturbations from 58.0% to 80.3% (+22.3 percentage points, pp); at 531 demonstrations, repair beats filtering by +9.6 pp and generalizes to un-audited impulse and center-of-mass shifts, providing a drop-in health-check and repair module for imitation-learning datasets and generators.",
+    "nature": "事实",
+    "verify": "ok",
+    "src": "HuggingFace Daily Papers",
+    "url": "https://huggingface.co/papers/2612.36489",
+    "pdf_url": "https://arxiv.org/pdf/2612.36489.pdf",
+    "code_url": "",
+    "rel": "AI 圈每日精选论文",
+    "tags": [
+      "HF精选",
+      "AI前沿"
+    ],
+    "star": false,
+    "read": false,
+    "done": false,
+    "notes": "",
+    "paper": {
+      "authors": "Jie Zhang",
+      "journal": "arXiv / HF Daily",
+      "year": "2026",
+      "doi": "",
+      "arxiv_id": "2612.36489",
+      "upvotes": 0
+    },
+    "ai": {
+      "title_zh": "成功但幸运：机器人演示的无政策身体健康检查和修复",
+      "abstract_zh": "模仿学习数据集记录演示是否成功，而不是记录物体变得稍微重一点或接触得更滑时成功是否成立。由于这种物理偏差在操纵中很常见，脆弱的训练数据会削弱物理变化下的下游政策。我们表明，脆弱的成功是广泛且有害的，并为机器人演示提供了端到端、无政策的身体健康检查和修复框架。首先，我们的健康检查压力测试在随机质量和摩擦力下记录了闭环中的末端执行器目标，测量标称重复性 p_0 和物理稳健性 S，以将稳健的演示与标记的演示区分开。其次，检查两个插入任务和四个手臂的 500 个人和 800 个生成的演示，暴露了每个来源的脆弱成功；源配对比较显示，同一机器人合成保留了余量，而跨机器人转移在六种设置中的四种中将平均值 S 降低了 0.17-0.33。第三，健康检查以零额外成本建立适合每个机器人的人力资源的转移记录。使用此谱系来重用或切换源可以恢复独立确认的可靠替代品，以替代 905 个标记演示中的 677 个（74.8%）。\n\n在 Square-IIWA 上，对 1,000 个演示中的 380 个进行就地修复，保留了所有布局，并将物理扰动下的行为克隆 (BC) 成功率从 58.0% 提高到 80.3%（+22.3 个百分点，pp）；在 531 次演示中，修复击败了 +9.6 pp 的过滤，并推广到未经审计的脉冲和质心偏移，为模仿学习数据集和生成器提供了插入式健康检查和修复模块。",
+      "tldr": "我们表明，脆弱的成功是广泛且有害的，并为机器人演示提供了端到端、无政策的身体健康检查和修复框架。",
+      "card_summary": "我们表明，脆弱的成功是广泛且有害的，并为机器人演示提供了端到端、无政策的身体健康检查和修复框架。",
+      "model": "自动中文编译"
+    },
+    "source_type": "huggingface",
+    "created": 1798858461692,
+    "updated": 1798858461692
   },
   {
     "id": "item_d8e26daeb30b",
@@ -40596,135 +41187,6 @@
     "updated": 1796637479235
   },
   {
-    "id": "item_45a85a72176b",
-    "date": "2026-11-18",
-    "fetched_date": "2026-12-07",
-    "col": "tool",
-    "title": "CIDARLAB/3DuF: Interactive microfluidic design editor",
-    "sum": "可交互式绘制连续流微流控芯片的布局，复现文献中的设计方案，并用设计指标评估芯片的复杂程度。",
-    "full_text": "An Interactive Design Tool for Continuous Flow Microfluidic Devices - 3DuF.org\n\nThe design of microfluidic Lab on a Chip (LoC) systems is an onerous task requiring specialized skills in fluid dynamics, mechanical design drafting, and manufacturing. Engineers face significant challenges during the labor-intensive process of designing microfluidic devices, with very few specialized tools that help automate the process. Typical design iterations require the engineer to research the architecture, manually draft the device layout, optimize for manufacturing processes and manually calculate and program the valve sequences that operate the microfluidic device. The problem compounds when the devices are intended for executing biological assays where engineers not only have to test the functionality of the chip but are also required to optimize them for robust performance. In this paper, we present an interactive tool for designing continuous flow microfluidic devices. 3DuF is the first completely open-source interactive microfluidic system designer that readily supports state-of-the-art design automation algorithms. Through various case studies, we show 3DuF can be used to reproduce designs from literature, provide metrics for evaluating microfluidic design complexity and showcase how 3DuF is a platform for integrating a wide assortment of engineering techniques used in the design of microfluidic devices as a part of the standard design work-flow.\n\nSanka, Radhakrishna, Joshua Lippai, Dinithi Samarasekera, Sarah Nemsick, and Douglas Densmore. \"3DμF - Interactive Design Environment for Continuous Flow Microfluidic Devices.\" Scientific Reports 9, no. 1 (December 2019).\n\nSummary of the 2026 maintenance work on this branch:\n\n- Single Import dialog for JSON and DXF (drop zone or file picker). Enter / NumpadEnter confirms the selected file; Escape closes the dialog without the canvas-wide Escape handler. Pressing Enter before a file is chosen does nothing (no alert).\n\n- Export panel: JSON · 3DuF, DXF, SVG, and flow-feature GCode; multilayer biochips export per-layer DXF/SVG instead of GCode.\n\n- Each export downloads as a zip with a matching ports-only file for cover-layer fabrication.\n\n- ALL / PORTS canvas toggle above Export previews only flow (blue) and control (red) ports.\n\n- DXF round-trip keeps device border and channel wall widths aligned with the canvas.\n\n- Square-profile channels export as open wall lines that match the canvas outline: 90° corners are sharp miters and other bends are rounded at half the channel width. Rounded channels keep their stadium outlines.\n\n- Component position is the geometric / rotation center; PORT, VIA, NODE, and VALVE draw at that center.\n\n- Default sizes: port radius 1 mm; channel / connection / valve-gap width 600 µm; component keepout componentSpacing default 2000 µm (editable in settings). Feature etch / extrusion z is depth (legacy JSON height migrates to depth on load). One depth per feature/layer — for region-specific z, export DXF and refine in Fusion 360.\n\n- Mixer serpentine ends expose edgeBend1 / edgeBend2 as independent outward tip stubs past each port (they do not move the ports or accumulate onto each other). Ports sit at the incomplete-end tip-square center on the serpentine spine. Connecting channels (rounded tip-circle or square tip-square, any width) terminate on that same center. Defaults: bendSpacing 1400 µm, bendLength 2000 µm.\n\n- Square channels are drawn as one constant-width outline per contiguous run: 90° corners stay sharp, and other bends use a round join at half the channel width, so the outside of a bend no longer leaves a gap or a square nub that pokes past the wall. Valve gaps still split runs. Square connections also draw tip-square end-caps at true terminals (same center rule as rounded tip-circles).\n\n- Clicking a port in the connection tool picks the nearest port when it is clearly closer than its neighbour. The margin scales with the gap between those two ports, so closely spaced YTREE leaves select the leaf you clicked. YTREE terminals are not inset again, so channels stay on the stadium-cap centers. VALVE3D FLOW gaps are clipped geometrically on import. CONTROL routes are not split by FLOW valve rectangles. VALVE3D settings expose valveRadius, gap, and depth (unused width/length removed).\n\n- PORT draws a single connection handle at the geometric center (like VIA). VALVE library ports use center-relative cardinals (1–4) for MINT / Fluigi connectivity.\n\n- NODE is a zero-radius junction: its center terminal is used for snapping only and does not draw a grey port marker on Y-junctions.\n\n- MUX / TREE / YTREE leaf spacing is leafSpace; along-tree stage spacing is stageSpace. MUX control valve pads use valveWidthX / valveWidthY. Older JSON keys (leafPitch, stageLength, spacing, width, length, valveWidth) still load.\n\n- MUX3D uses leafSpace (leaf pitch) and outletLength (full vertical length of each straight outlet channel); valves on the same channel follow the MUX 0.3/0.7 stage split. Flow slit is valveGap. Legacy stageSpace / gap / channelWidth still load.\n\n- Changing MUX / MUX3D / TREE / YTREE in / out rebuilds the port list so orphan side-port dots from a larger fan-out are removed.\n\n- TREE / YTREE / MUX / MUX3D out must be an integer ≥ 2. Counts that are not a power of 2 are rounded up to the next 2ⁿ so geometry and ports match a full binary tree. A yellow canvas banner warns when the value is raised to 2 or when the leaf count is rounded up.\n\n- MUX, MUX3D, and YTREE orientation follows the stored rotation only. in ≥ out no longer adds an extra 180°, so a saved rotation of 180 stays 180 and the drawn glyph matches the ports.\n\n- YTREE trunk and leaf ports sit at RoundedChannel stadium-cap centers so a rounded connection fully overlaps the opening instead of only kissing the rim. On JSON load, connection tips that landed on the YTREE AABB rim are snapped onto those stadium-cap centers.\n\n- New droplet primitive: DROPLET MERGER JUNCTION (3-port T-junction).\n\n- DIYCOMPONENT loads as a built-in black-box placeholder.\n\n- MINT aliases normalize on load (for example IN MUX → MUX, CELL TRAP → long or square cell trap from params).\n\n- FLOW and CONTROL from Parchmint open on the same physical level.\n\n- Older JSON is filled with missing library defaults; feature/connection param height migrates to depth; broken valve maps are skipped instead of aborting load.\n\n- Device size accepts x-span/y-span, width/length, or xspan/yspan aliases when loading.\n\n- Connection width accepts either channelWidth or legacy width on import.\n\n- Import / Neptune load clears placement ghosts, move tool, and selection (same as Escape) so zoom cannot resurrect a stale semi-transparent component.\n\n- Neptune bridge: announce threeduf-ready, prefer Parchmint device spans, clear canvas fully on reload, and ack with threeduf-device-loaded.\n\n- Settings panels show a selectable netlist ID for matching objects back to Parchmint / Neptune JSON.\n\n- Parameter tables sort related keys together (I/O → channel widths → leaf/stage spacing → valve pads → mirrors); keepout keys stay near the bottom.\n\n- Floating settings panels drag from the heading bar only so parameter text stays selectable.\n\n- Parameter units (µm, °, …) render beside the value field instead of as a crowded text-field suffix.\n\n- Connection sidebar label is Channel type (square vs rounded); JSON still stores crossSection (MINT RoundedChannel is 1/0).\n\n- Move / Specify Position dialogs use µm for X and Y (canvas units), not mm.\n\n- Edit Device refreshes name and spans when opened and after a design load.\n\n- Reset on an imported component or connection restores that object's uploaded JSON parameters (not factory defaults). Hand-placed objects still reset to library defaults. Position / path geometry is left unchanged.\n\n- In the settings panel, Enter applies pending parameter changes and Shift+Enter runs Reset. Numeric fields honor each parameter’s min and max. Delete and letter keys type inside those fields instead of triggering canvas shortcuts.\n\n- Deleting a component also drops connections that still pointed at it, so the saved JSON reloads. Bend handles and zero-length route segments no longer leave gray dots on the canvas.\n\nRun with CLI on the current branch (Neptune_Render):\n\ngit clone git@github.com:CIDARLAB/3DuF.git\n\ngit switch Neptune_Render\n\nUse the command that matches your situation:\n\n- First-time setup (or when dependencies are missing): npm run start3duf\n\nThis command checks required packages, installs missing dependencies, and starts the dev server.\n\nIf you prefer a single command workflow, you can always use npm run start3duf for both first-time and daily development.\n\n- Daily development (fast start): npm run vue-serve\n\nUse this when dependencies are already installed.\n\n- Clean reinstall from lockfile: npm ci\n\nnpm run vue-serve\n\nRun npm ci directly in the terminal (not inside an npm run script).\n\nThen open the URL printed by Vue CLI (typically htt",
-    "nature": "事实",
-    "verify": "ok",
-    "src": "GitHub · TypeScript",
-    "url": "https://github.com/CIDARLAB/3DuF",
-    "pdf_url": "",
-    "code_url": "https://github.com/CIDARLAB/3DuF",
-    "rel": "开源工具 · 微流控仿真与芯片开源工具",
-    "tags": [
-      "GitHub开源",
-      "微流控工具",
-      "TypeScript",
-      "fluigi",
-      "microfluidics"
-    ],
-    "star": false,
-    "read": true,
-    "notes": "",
-    "source_type": "github",
-    "repo": {
-      "full_name": "CIDARLAB/3DuF",
-      "stars": 87,
-      "forks": 70,
-      "language": "TypeScript",
-      "license": "BSD-2-Clause",
-      "topics": [
-        "fluigi",
-        "microfluidics"
-      ],
-      "pushed_at": "2026-11-18"
-    },
-    "ai": {
-      "title_zh": "3DuF · 连续流微流控芯片设计工具",
-      "card_summary": "可交互式绘制连续流微流控芯片的布局，复现文献中的设计方案，并用设计指标评估芯片的复杂程度。",
-      "tldr": "可交互式绘制连续流微流控芯片的布局，复现文献中的设计方案，并用设计指标评估芯片的复杂程度。",
-      "abstract_zh": "可交互式绘制连续流微流控芯片的布局，复现文献中的设计方案，并用设计指标评估芯片的复杂程度。\n\n支持导入 JSON 和 DXF 文件。多层芯片的设计图可逐层导出为 DXF 或 SVG 文件。\n\n仓库名称　3DuF\n主要语言　TypeScript\n许可协议　BSD-2-Clause",
-      "model": "GitHub 开源追踪",
-      "generated_at": "2026-12-07T17:27:12"
-    },
-    "created": 1796635625711,
-    "updated": 1796637474585
-  },
-  {
-    "id": "item_a482f94d2491",
-    "date": "2026-11-18",
-    "fetched_date": "2026-12-07",
-    "col": "company",
-    "title": "微流控梯度芯片用于三维细胞球活性氧的定量分析",
-    "sum": "研究人员比较了静态培养和连续灌流下的氧化应激反应。顺铂处理后，由两种细胞组成的肿瘤球在灌流条件下反应更早，核心和边缘的活性氧信号均增强。",
-    "full_text": "《Talanta Open》：Microfluidic Gradient-Based Quantification of Reactive Oxygen Species in Three-Dimensional Cell Spheroids\n\n三维（3D）细胞球是在非黏附或低黏附培养条件下自组装形成的多细胞聚集体，相比传统二维（2D）单层培养，能更真实地再现天然组织的结构、生化与功能特征。细胞球的三维结构形成生理相关的氧、营养物、代谢物和信号分子梯度，导致细胞增殖、代谢和活力的空间异质性。肿瘤球常形\n\n三维（3D）细胞球是在非黏附或低黏附培养条件下自组装形成的多细胞聚集体，相比传统二维（2D）单层培养，能更真实地再现天然组织的结构、生化与功能特征。细胞球的三维结构形成生理相关的氧、营养物、代谢物和信号分子梯度，导致细胞增殖、代谢和活力的空间异质性。肿瘤球常形成增殖性外层、静止中间区和缺氧或坏死核心，密切模拟实体瘤的关键特征。因此，细胞球已成为癌症研究和组织工程的重要体外模型，能更好反映肿瘤微环境（TME），包括扩散限制的药物传输、缺氧诱导的信号传导及对治疗药物 altered 细胞反应。为构建肿瘤模型，细胞球可由单一癌细胞系组成，也可通过共培养系统包含基质细胞、成纤维细胞、内皮细胞或上皮细胞。常用无支架方法包括悬滴法、超低黏附板、旋转瓶、旋转壁容器和微孔平台。基于支架的方法则引入天然或合成细胞外基质（ECM）材料如胶原、海藻酸、明胶或 Matrigel。微流控技术可精确控制细胞微环境，实现高度可重复的细胞球形成，常见策略包括液滴微流控和连续流系统结合微孔或 U 形陷阱。常规静态培养系统营养和氧气供应主要依靠被动扩散，导致细胞球内微环境异质性和梯度控制有限，代谢废物积累进一步改变细胞微环境，且无法精确控制化学或机械信号，限制了可重复性和生理相关性。微流控装置通过精确控制流体流动、化学梯度和剪切应力，能更接近体内条件，生成稳定的营养、氧气或药物梯度，并提供连续灌流改善传质和废物清除。本研究设计并制造了微流控体外平台，在生成稳定化学浓度梯度的同时整合细胞球捕获结构，实现对三维细胞对微环境刺激的受控可重复分析。研究了两种细胞球模型：NIH3T3 小鼠胚胎成纤维细胞球，因其快速增殖和稳健成球能力而被选用；以及由三阴性乳腺癌（TNBC）细胞（MDA-MB-231）与人乳腺上皮细胞（MCF10A）共培养形成的异型肿瘤球。选择铜离子（Cu2+，代表性环境重金属污染物）和顺铂（临床常用化疗药物）作为模型化合物，因其对细胞氧化应激和生理行为具有充分文献记载的浓度依赖性效应。通过系统调节化学浓度或流速，定量评估其对细胞球内活性氧（ROS）生成的影响。与常规微板试验的比较分析揭示了 ROS 响应的一致趋势，证实氧化应激强烈依赖化学剂量。总体而言，这些结果证明了所提出微流控平台在探测三维细胞模型氧化应激方面的稳健性和分析优势，凸显其在细胞毒性评估、药物筛选和肿瘤微环境动力学研究中的潜在应用价值。\n\n研究背景方面，三维细胞球作为多细胞聚集体能更真实再现天然组织的结构、生化与功能特征，其内部形成的氧、营养物和信号分子梯度导致空间异质性，肿瘤球可形成增殖外层、静止中间区和缺氧坏死核心，密切模拟实体瘤特征，已成为癌症研究和组织工程的重要模型。然而常规静态培养系统营养和氧气供应主要依靠被动扩散，难以精确控制化学或机械信号，代谢废物积累改变微环境，限制可重复性和生理相关性，因此需要能更好模拟体内条件的动态培养平台。基于此，研究人员设计并制造了集成细胞球捕获结构的微流控平台，在生成稳定化学浓度梯度的同时实现三维细胞对微环境刺激的受控分析，选用 NIH3T3 成纤维细胞球和 MDA-MB-231/MCF10A 异型肿瘤球，以 Cu\n\n和顺铂为模型化合物，系统评估其对细胞球内 ROS 生成的影响，并与常规微板试验比较。研究意义在于证明该平台探测三维细胞模型氧化应激的稳健性和分析优势，凸显其在细胞毒性评估、药物筛选和肿瘤微环境动力学研究中的潜力。关键技术方法方面，研究人员采用标准软光刻技术在硅片上制作 SU-8 模具，以聚二甲基硅氧烷（PDMS）浇铸成型并氧等离子体键合玻璃基底制备微流控芯片，芯片采用\"圣诞树\"梯度发生器结构结合 U 形细胞球捕获结构；利用 COMSOL Multiphysics 有限元软件耦合层流与稀物质传输物理场模拟浓度分布；NIH3T3 细胞球采用悬滴法形成，异型肿瘤球采用低黏附 U 形板形成；以 DCFDA 荧光探针定量细胞内 ROS，通过 ImageJ 分析荧光强度，采用单因素方差分析（ANOVA）和 Dunnett 多重比较检验进行统计。研究结果方面，浓度分布模拟与验证部分通过 COMSOL 模拟和 Brilliant Blue FCF 染料实验验证，模拟与理论浓度决定系数 R\n\n为 0.998，实验测量与理论浓度 R\n\n为 0.9805，证明装置可生成明确浓度梯度。Cu\n\n对 NIH3T3 细胞球的影响部分，微板试验显示 ROS 随 Cu\n\n浓度（0–150 ppm）呈浓度依赖性显著升高，150 ppm 时约为对照的七倍；微流控芯片 10 μL/min 流速下 ROS 在较高浓度（≥131.25 ppm）显著升高；流速提高至 100 μL/min 时 ROS 响应减弱且无统计学显著性；10 μL/min 下计算剪切应力约 0.0001 Pa，远低于内皮细胞剪切诱导 ROS 研究常用值，差异可能归因于对流传输、局部 Cu\n\n暴露和培养基更新而非单纯剪切应力效应。顺铂对 NIH3T3 细胞球的影响部分，微板试验中 150 μM 顺铂显著升高 ROS；微流控芯片中仅 150 μM 时 ROS 显著升高，整体幅度低于静态系统，提示流动条件可能减弱或延迟氧化应激响应。顺铂对异型肿瘤球的影响部分，静态微板中 150 μM 时 ROS 显著升高至 2.74 倍；微流控芯片中 ROS 随浓度递增，75 μM 及以上显著升高，150 μM 时达 3.03 倍，响应更早且幅度更高，提示连续灌流改善药物传输和渗透；空间分析显示 NIH3T3 细胞球 ROS 分布较均匀（周边/核心比约 0.89–0.95），而异型肿瘤球周边和核心均有较强 ROS 信号（比值随浓度升高至 2.08 和 1.80），可能与缺氧核心形成及周边细胞对剪切应力敏感性有关，但 DCFDA 无法区分两种细胞群体贡献。讨论部分总结指出，Cu\n\n在 NIH3T3 细胞球中呈稳健浓度依赖性诱导氧化应激，培养环境和流动动力学起关键调节作用，静态条件下局部 Cu\n\n积累和有限传质加剧氧化还原失衡，流动条件下响应较温和；顺铂在两种平台均呈浓度依赖性升高 ROS 且细胞球形态基本完整，流动平台可能避免高估细胞响应；异型肿瘤球在流动条件下对顺铂响应更早更强，空间异质性凸显肿瘤异质性、缺氧和微环境动力学在调节顺铂诱导氧化应激中的关键作用。研究局限性包括无法独立评估异型肿瘤球中两种细胞群体的差异效应、ROS 生成不直接等同于细胞活力或凋亡、两种平台细胞球尺寸不匹配、细胞球在芯片外形成。结论部分翻译如下：本研究成功开发并验证了能够生成稳定化学浓度梯度并在动态流动条件下实现三维细胞球受控培养和分析的微流控平台。通过系统比较静态微板试验与微流控实验，证明环境毒物（Cu\n\n）和化疗药物（顺铂）均诱导细胞球浓度依赖性氧化应激，而 ROS 响应的幅度和敏感性受微环境动力学强烈调节。微流控系统中的连续灌流改变了有效化学暴露，根据细胞球类型减弱或增强 ROS 积累，并揭示了静态条件下未完全捕获的响应。重要的是，异型肿瘤球在顺铂处理后表现出独特的 ROS 空间分布，细胞球核心和周边信号均升高。这些模式凸显混合细胞球内氧化应激的空间异质性；然而 MDA-MB-231 和 MCF10A 细胞各自的贡献仍有待通过细胞类型特异性分析确定。总体而言，这些结果凸显三维结构、细胞异质性和流体微环境在调节氧化应激响应中的关键作用。所提出的微流控装置为研究氧化还原生物学和微环境依赖性细胞响应提供了通用平台，在初步药物响应筛选方面具有潜在应用。进一步整合直接的细胞活力和凋亡测量将是建立其用于抗癌药物疗效综合评价效用的必要条件。",
-    "nature": "事实",
-    "verify": "ok",
-    "src": "生物通",
-    "url": "https://www.ebiotrade.com/newsf/2026-11/20261119000450814.htm",
-    "pdf_url": "",
-    "code_url": "",
-    "rel": "微流控企业与产品动态",
-    "tags": [
-      "功能微球",
-      "高通量微流控"
-    ],
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "paper": {},
-    "ai": {
-      "title_zh": "微流控梯度芯片揭示三维细胞球内活性氧的分布",
-      "card_summary": "研究人员比较了静态培养和连续灌流下的氧化应激反应。顺铂处理后，由两种细胞组成的肿瘤球在灌流条件下反应更早，核心和边缘的活性氧信号均增强。",
-      "tldr": "研究人员比较了静态培养和连续灌流下的氧化应激反应。顺铂处理后，由两种细胞组成的肿瘤球在灌流条件下反应更早，核心和边缘的活性氧信号均增强。",
-      "abstract_zh": "研究人员比较了静态培养和连续灌流下的氧化应激反应。顺铂处理后，由两种细胞组成的肿瘤球在灌流条件下反应更早，核心和边缘的活性氧信号均增强。",
-      "model": "中文资料整理"
-    },
-    "source_type": "rss",
-    "created": 1796635479382,
-    "updated": 1796635479382
-  },
-  {
-    "id": "item_9310113eb117",
-    "date": "2026-11-16",
-    "fetched_date": "2026-12-14",
-    "col": "paper",
-    "title": "Study on Single Droplet Formation in Step Emulsification",
-    "sum": "(1) 背景：乳液是多相系统，其中一种液体以液滴形式分散在另一种不混溶的液体中。 所得结果为基于分步乳化的液滴的可控生成提供了实验指导。",
-    "full_text": "(1) Background: Emulsions are multiphase systems in which one liquid is dispersed as droplets within another immiscible liquid. Microspheres prepared using emulsion-based templates have found broad applications in food science, chemical engineering, and biomedicine. (2) Methods: A PDMS-based microfluidic chip was employed to systematically investigate the effects of operating parameters on droplet generation in step emulsification. Using a PDMS-based microfluidic chip, the relationships between various operating parameters and droplet size were systematically investigated, and different types of microspheres were successfully fabricated to demonstrate its application potential. The effects of flow rate and viscosity on droplet generation regimes were systematically investigated, and a flow regime map was established, revealing the influence of dispersed-phase viscosity on the critical flow rate for regime transition. In addition, the dependence of droplet size on the operating parameters was examined. (3) Results: The results showed that increasing either the dispersed-phase flow rate or viscosity led to an increase in droplet diameter. Using the generated emulsions as templates, ETPTA- and PEGDA-based droplets and microspheres were subsequently prepared. The resulting particles showed coefficients of variation below 5% (cured microspheres), confirming their high degree of monodispersity. These findings demonstrate the capability of the proposed strategy to regulate droplet size and generate highly monodisperse microspheres. (4) Conclusions: This study systematically investigated the effects of various operating parameters in step emulsification on the size of generated droplets. Furthermore, two types of microspheres with excellent monodispersity were successfully fabricated using this emulsification strategy. The obtained results provide experimental guidance for the controllable generation of droplets based on step emulsification.",
-    "nature": "事实",
-    "verify": "ok",
-    "src": "Micromachines",
-    "url": "https://doi.org/10.3390/mi17111335",
-    "pdf_url": "https://www.mdpi.com/2072-666X/17/11/1335/pdf",
-    "code_url": "",
-    "rel": "OpenAlex · 项目追踪 · 微球材料",
-    "tags": [
-      "项目追踪",
-      "Micromachines"
-    ],
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "paper": {
-      "authors": "Shihao Yang, Shuangni Tan, Pengwei Li",
-      "journal": "Micromachines",
-      "year": "2026",
-      "doi": "10.3390/mi17111335",
-      "cited_by": 0,
-      "is_oa": true
-    },
-    "ai": {
-      "title_zh": "分步乳化中单液滴形成的研究",
-      "abstract_zh": "(1) 背景：乳液是多相系统，其中一种液体以液滴形式分散在另一种不混溶的液体中。使用基于乳液的模板制备的微球在食品科学、化学工程和生物医学中具有广泛的应用。 (2)方法：采用基于PDMS的微流控芯片系统地研究了操作参数对分步乳化液滴生成的影响。使用基于PDMS的微流控芯片，系统地研究了各种操作参数与液滴尺寸之间的关系，并成功制备了不同类型的微球，展示了其应用潜力。系统研究了流量和粘度对液滴生成状态的影响，并建立了流动状态图，揭示了分散相粘度对状态转变临界流量的影响。此外，还检查了液滴尺寸对操作参数的依赖性。 (3)结果：结果表明，增加分散相流量或粘度会导致液滴直径增加。使用生成的乳液作为模板，随后制备了基于 ETPTA 和 PEGDA 的液滴和微球。所得颗粒的变异系数低于 5%（固化微球），证实了它们的高度单分散性。\n\n这些发现证明了所提出的策略调节液滴尺寸和生成高度单分散微球的能力。 (4)结论：本研究系统地研究了分步乳化中各种操作参数对生成液滴尺寸的影响。此外，利用这种乳化策略成功制备了两种具有优异单分散性的微球。所得结果为基于分步乳化的液滴的可控生成提供了实验指导。",
-      "tldr": "(1) 背景：乳液是多相系统，其中一种液体以液滴形式分散在另一种不混溶的液体中。 所得结果为基于分步乳化的液滴的可控生成提供了实验指导。",
-      "card_summary": "(1) 背景：乳液是多相系统，其中一种液体以液滴形式分散在另一种不混溶的液体中。 所得结果为基于分步乳化的液滴的可控生成提供了实验指导。",
-      "model": "自动中文编译",
-      "generated_at": "2026-12-14T18:13:50",
-      "method": "(2)方法：采用基于PDMS的微流控芯片系统地研究了操作参数对分步乳化液滴生成的影响。",
-      "result": "(3)结果：结果表明，增加分散相流量或粘度会导致液滴直径增加。"
-    },
-    "source_type": "openalex",
-    "created": 1797243169675,
-    "updated": 1797243169675
-  },
-  {
     "id": "item_63a77320489b",
     "date": "2026-11-16",
     "fetched_date": "2026-12-14",
@@ -40765,302 +41227,6 @@
     },
     "created": 1797214198988,
     "updated": 1797226845964
-  },
-  {
-    "id": "item_feaa03a20219",
-    "date": "2026-11-15",
-    "fetched_date": "2026-12-08",
-    "col": "topic",
-    "title": "From Molecular Mechanisms of Alzheimer's Disease to Experimental Validation of ApoE-Targeted Therapeutic Candidates",
-    "sum": "阿尔茨海默病 (AD) 是痴呆症的主要原因，也是一个日益严重的全球社会经济问题[1]。 此外，所提出的可扩展工作流程将计算药物发现和日益复杂的生物模型中的实验验证联系起来，有可能加速新型 AD 疗法的识别。",
-    "full_text": "Alzheimer’s disease (AD) is the leading cause of dementia and a growing global socio-economic issue [1]. Its multifactorial molecular pathogenesis involves Amyloidβ 42 (Aβ42) aggregation, membrane disruption, and apolipoprotein E (ApoE), whichregulates Aβ homeostasis. Importantly, the ApoE4 isoform is the strongest genetic risk factor for late-onset AD, makingApoE a promising therapeutic target. [2, 3] We established an experimental workflow to obtain mechanistic insights into thesepathogenic processes and their modulation by lipidated and non-lipidated ApoE isoforms, using liposomes and microfluidics-generated giant unilamellar vesicles as controllable membrane models. By combining fluorometric assays, advanced microscopy, and kinetic modelling, we proposed a detailed aggregation mechanism for Aβ42 and explored the inhibitory effect of ApoE towards Aβ42 aggregation and membrane perforation. Furthermore, we performed in vitro validation of the best hits from two rounds of in silico screening of drug candidates targeting ApoE4. Characterisation of Aβ42–ApoE interactions at the lipid membrane interface provides mechanistic insights into AD-associated molecular processes. Moreover, the presented scalable workflow bridges computational drug discovery and experimental validation in increasingly complex biological models, with the potential to accelerate the identification of novel AD therapeutics.",
-    "nature": "事实",
-    "verify": "ok",
-    "src": "Zenodo (CERN European Organization for Nuclear Research)",
-    "url": "https://doi.org/10.5281/zenodo.24249075",
-    "pdf_url": "https://doi.org/10.5281/zenodo.24249075",
-    "code_url": "",
-    "rel": "学者追踪 · Andrew J. deMello 教授（ETH 微流控AI）",
-    "tags": [
-      "Andrew deMello",
-      "国际泰斗",
-      "学者追踪"
-    ],
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "paper": {
-      "authors": "Jan Česnek, Anthony Legrand, Aliaksandra Kursit, Rani Khusboo, Saltuk M. Eyrilmez, Martin Havlásek, Sérgio M. Marques, Antonín Kunka, Madhumalar Subramanian, Joan Planas-Iglesias et al.",
-      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
-      "year": "2026",
-      "doi": "10.5281/zenodo.24249075",
-      "cited_by": 0,
-      "is_oa": true
-    },
-    "ai": {
-      "title_zh": "从阿尔茨海默病的分子机制到 ApoE 靶向治疗候选物的实验验证",
-      "abstract_zh": "阿尔茨海默病 (AD) 是痴呆症的主要原因，也是一个日益严重的全球社会经济问题[1]。其多因素分子发病机制涉及淀粉样蛋白 42 (Aβ42) 聚集、膜破坏和调节 Aβ 稳态的载脂蛋白 E (ApoE)。重要的是，ApoE4 亚型是晚发性 AD 最强的遗传危险因素，这使得 ApoE 成为一个有前途的治疗靶点。 [2, 3] 我们建立了一个实验工作流程，使用脂质体和微流体产生的巨型单层囊泡作为可控膜模型，获得对这些致病过程及其通过脂化和非脂化 ApoE 同工型的调节的机制见解。\n\n通过结合荧光测定、先进显微镜和动力学模型，我们提出了 Aβ42 的详细聚集机制，并探讨了 ApoE 对 Aβ42 聚集和膜穿孔的抑制作用。此外，我们对针对 ApoE4 的候选药物的两轮计算机筛选中的最佳命中进行了体外验证。脂膜界面处 Aβ42-ApoE 相互作用的表征为 AD 相关分子过程提供了机制见解。\n\n此外，所提出的可扩展工作流程将计算药物发现和日益复杂的生物模型中的实验验证联系起来，有可能加速新型 AD 疗法的识别。",
-      "tldr": "阿尔茨海默病 (AD) 是痴呆症的主要原因，也是一个日益严重的全球社会经济问题[1]。 此外，所提出的可扩展工作流程将计算药物发现和日益复杂的生物模型中的实验验证联系起来，有可能加速新型 AD 疗法的识别。",
-      "card_summary": "阿尔茨海默病 (AD) 是痴呆症的主要原因，也是一个日益严重的全球社会经济问题[1]。 此外，所提出的可扩展工作流程将计算药物发现和日益复杂的生物模型中的实验验证联系起来，有可能加速新型 AD 疗法的识别。",
-      "model": "自动中文编译",
-      "generated_at": "2026-12-08T14:52:08",
-      "problem": "阿尔茨海默病 (AD) 是痴呆症的主要原因，也是一个日益严重的全球社会经济问题[1]。",
-      "method": "通过结合荧光测定、先进显微镜和动力学模型，我们提出了 Aβ42 的详细聚集机制，并探讨了 ApoE 对 Aβ42 聚集和膜穿孔的抑制作用。"
-    },
-    "source_type": "openalex",
-    "created": 1796712722877,
-    "updated": 1796712722877
-  },
-  {
-    "id": "item_58dae001e0b8",
-    "date": "2026-11-14",
-    "fetched_date": "2026-12-21",
-    "col": "ai",
-    "title": "TurboReflect: Infrastructure Optimization for Efficient Agentic Reflection",
-    "sum": "我们提出了 TurboReflect，这是一种免训练、与模型无关的系统，可以将每个反射程序作为一个单元进行加速。",
-    "full_text": "Agentic reflection improves the reliability of large language models (LLMs) by chaining generation, feedback, and refinement stages over a shared context, while multiplying their inference cost. However, efficient agentic reflection faces two coupled challenges: inference engines run each stage as an independent request, causing redundant prefill of the shared context, and accelerating redundant decoding under KV cache quantization incurs deployment-dependent verification time over this context that can cancel its gains. We propose TurboReflect, a training-free, model-agnostic system that accelerates each reflection program as one unit. For the first challenge, program-level context reuse resumes each later stage from its predecessor's KV cache in place, KV cache quantization fits more resident contexts, and locality-aware prefill-decode (P/D) disaggregation favors the instance that holds each stage's context, within a relative decode-latency budget δ. For the second, adaptive draft length sets draft lengths from verification times measured on the deployment. Evaluated on offline batches over an internal agentic benchmark, LongBench-Internal, across four models spanning latent, grouped-query, and hybrid attention, TurboReflect reduces cost by up to 3.1x and decode latency by up to 5.2x relative to vLLM, and reduces cost by up to 2.7x even when vLLM enables its native speculative decoding, KV cache quantization, and P/D disaggregation, while preserving overall task performance.",
-    "nature": "事实",
-    "verify": "ok",
-    "src": "HuggingFace Daily Papers",
-    "url": "https://huggingface.co/papers/2612.27680",
-    "pdf_url": "https://arxiv.org/pdf/2612.27680.pdf",
-    "code_url": "https://github.com/Artificer-AI-Lab/TurboReflect",
-    "rel": "AI 圈每日精选论文",
-    "tags": [
-      "HF精选",
-      "AI前沿"
-    ],
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "paper": {
-      "authors": "Ruixuan An, Zeyu Zhang, Xinxin Tang, Dong Gong",
-      "journal": "arXiv / HF Daily",
-      "year": "2026",
-      "doi": "",
-      "arxiv_id": "2612.27680",
-      "upvotes": 0
-    },
-    "ai": {
-      "title_zh": "TurboReflect：高效智能体反射的基础设施优化",
-      "abstract_zh": "智能体反射通过在共享上下文中链接生成、反馈和细化阶段来提高大语言模型 (LLM) 的可靠性，同时增加其推理成本。然而，高效的智能体反射面临两个相互关联的挑战：推理引擎将每个阶段作为独立的请求运行，导致共享上下文的冗余预填充，并且在 KV 缓存量化下加速冗余解码会导致在此上下文上产生依赖于部署的验证时间，从而抵消其增益。我们提出了 TurboReflect，这是一种免训练、与模型无关的系统，可以将每个反射程序作为一个单元进行加速。对于第一个挑战，程序级上下文重用从其前身的 KV 缓存中恢复每个后续阶段，KV 缓存量化适合更多驻留上下文，并且局部感知预填充解码 (P/D) 分解有利于在相对解码延迟预算 δ 内保存每个阶段上下文的实例。对于第二个，自适应草稿长度根据部署上测量的验证时间设置草稿长度。\n\n通过内部智能体基准 LongBench-Internal 的离线批次评估，涵盖潜在、分组查询和混合注意力的四种模型，TurboReflect 相对于 vLLM 可以将成本降低高达 3.1 倍，解码延迟降低高达 5.2 倍，即使 vLLM 启用其本机推测解码、KV 缓存量化和 P/D 分解，成本也可以降低高达 2.7 倍，同时保持整体任务性能。",
-      "tldr": "我们提出了 TurboReflect，这是一种免训练、与模型无关的系统，可以将每个反射程序作为一个单元进行加速。",
-      "card_summary": "我们提出了 TurboReflect，这是一种免训练、与模型无关的系统，可以将每个反射程序作为一个单元进行加速。",
-      "model": "自动中文编译"
-    },
-    "source_type": "huggingface",
-    "created": 1797833707084,
-    "updated": 1797833707084
-  },
-  {
-    "id": "item_578e30089bc6",
-    "date": "2026-11-13",
-    "fetched_date": "2026-12-16",
-    "title": "Antibacterial and Scratch Self-Healing Properties of Tea Tree Oil/Tung Oil Dual-Microcapsule Composite UV Wood Coatings",
-    "url": "https://doi.org/10.3390/coatings16111351",
-    "col": "paper",
-    "src": "Coatings",
-    "rel": "Crossref · 项目追踪 · 全氟己酮与储能灭火微胶囊",
-    "sum": "双微胶囊涂层的最高平均划痕自修复率为 11.79%。在本次试验范围内，三项因素对自修复率的影响均未达到统计学显著水平。",
-    "full_text": "Toenhance the antibacterial properties and scratch self-healing ability of UV wood coatings, in this study, a chitosan–gum arabic composite wall material was used, and tea tree oil and tung oil were used as core materials to prepare tea tree oil antibacterial microcapsules and tung oil self-healing microcapsules, respectively. The two types of microcapsules were then co-added into the UV coating to construct a dual-microcapsule composite functional coating. A three-factor, two-level orthogonal experiment was adopted to investigate the effects of the tung oil self-healing microcapsule addition amount, tea tree oil antibacterial microcapsule addition amount, and coating dosage on the color difference, gloss, antibacterial properties, and scratch self-healing properties of the coatings. Antibacterial test results showed that when the mass fractions of both types of microcapsules were 5%, sample 3-1# exhibited antibacterial rates of 72.0% against Escherichia coli and 83.6% against Staphylococcus aureus; when the tea tree oil antibacterial microcapsule addition amount was 10%, the tung oil self-healing microcapsule addition amount was 5%, sample 3-2# achieved the highest antibacterial rate against Staphylococcus aureus, reaching 85.0%. Scratch self-healing tests showed that when the tea tree oil antibacterial microcapsule addition amount was 10%, the tung oil self-healing microcapsule addition amount was 10%, sample 3-4# had the highest average self-healing rate of 11.79%; when the tea tree oil antibacterial microcapsule addition amount was 5%, the tung oil self-healing microcapsule addition amount was 10%, sample 3-3# had an average self-healing rate of 11.44% and a more balanced healing effect. Range analysis indicated that the effect of the tung oil self-healing microcapsule addition amount on scratch healing was numerically greater than that of the other two factors, but ANOVA showed that the effects of the tung oil self-healing microcapsule addition amount, tea tree oil antibacterial microcapsule addition amount, and coating dosage on the self-healing rate did not reach a significant level (p > 0.05). Considering the color difference, gloss, antibacterial properties, and scratch self-healing properties comprehensively, the self-healing microcapsule addition amount was the core variable affecting the comprehensive performance of coating appearance, antibacterial activity, and self-healing, followed by coating dosage, while the antibacterial microcapsule addition amount had the weakest influence. This study provides an experimental basis for the application of natural active component microcapsules in UV wood coatings with both antibacterial and self-healing functions.",
-    "source_type": "crossref",
-    "tags": [
-      "项目追踪",
-      "微胶囊",
-      "灭火"
-    ],
-    "paper": {
-      "authors": "Qing Chen, Xiaoxing Yan, Jun Li",
-      "doi": "10.3390/coatings16111351",
-      "journal": "Coatings",
-      "year": "2026"
-    },
-    "nature": "事实",
-    "verify": "warn",
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "ai": {
-      "title_zh": "茶树油与桐油双微胶囊木器涂层的抗菌和划痕自修复性能",
-      "abstract_zh": "研究人员希望让紫外固化木器涂层同时具有抗菌和划痕自修复功能，并了解两类微胶囊对涂层外观的影响。\n\n研究以茶树油微胶囊承担抗菌功能，以桐油微胶囊承担自修复功能，比较两种微胶囊添加量和涂料用量变化时的色差、光泽、抗菌率与划痕修复率。\n\n两种微胶囊各占 10% 时，样品的平均自修复率最高，为 11.79%。茶树油微胶囊占 5%、桐油微胶囊占 10% 时，平均自修复率为 11.44%。方差分析表明，三项因素对自修复率的影响均未达到统计学显著水平。",
-      "tldr": "双微胶囊涂层的最高平均划痕自修复率为 11.79%。在本次试验范围内，三项因素对自修复率的影响均未达到统计学显著水平。",
-      "card_summary": "双微胶囊涂层的最高平均划痕自修复率为 11.79%。在本次试验范围内，三项因素对自修复率的影响均未达到统计学显著水平。",
-      "problem": "研究人员希望让紫外固化木器涂层同时具有抗菌和划痕自修复功能，并了解两类微胶囊对涂层外观的影响。",
-      "method": "研究以茶树油微胶囊承担抗菌功能，以桐油微胶囊承担自修复功能，比较两种微胶囊添加量和涂料用量变化时的色差、光泽、抗菌率与划痕修复率。",
-      "result": "两种微胶囊各占 10% 时，样品的平均自修复率最高，为 11.79%。茶树油微胶囊占 5%、桐油微胶囊占 10% 时，平均自修复率为 11.44%。方差分析表明，三项因素对自修复率的影响均未达到统计学显著水平。",
-      "insight": "划痕自修复率只反映涂层修复效果，无法说明微胶囊的受热释放或灭火性能。",
-      "model": "原文要点编译",
-      "generated_at": "2026-12-16T15:16:57"
-    },
-    "pdf_url": "",
-    "code_url": "",
-    "created": 1797405371822,
-    "updated": 1797405371822
-  },
-  {
-    "id": "item_bdf8a44494ee",
-    "date": "2026-11-13",
-    "fetched_date": "2026-12-07",
-    "col": "paper",
-    "title": "Multiplexed node-pore sensing for high-throughput, label-free single-cell detection",
-    "sum": "我们提出了一个多路复用四通道节点孔隙传感（NPS）平台，其中每个通道都使用通过组合优化选择的唯一曼彻斯特编码序列进行编码，以实现最小的非周期性互相关。 这种多重架构提供了一种跨并行通道测量细胞机械特性（例如刚度和恢复时间）的途径，将原代人乳腺上皮细胞的 NPS 机械表型扩展到临床研究所需的通量。",
-    "full_text": "We present a multiplexed four-channel Node-Pore Sensing (NPS) platform in which each channel is encoded with a unique Manchester-coded sequence selected by combinatorial optimization for minimum aperiodic cross-correlation. A structural classifier based on the node-pore structure of each Gold code sequence achieves 99.3% single-channel identification accuracy on 1480 labeled experimental transit events, without template alignment or velocity correction. A linear support vector machine successfully distinguishes single-channel events from multi-channel coincidences, enabling label-free, high-throughput single-cell detection across all four channels. This multiplexed architecture provides a route to measuring cell mechanical properties, such as stiffness and recovery time, across parallel channels, extending NPS mechanophenotyping of primary human mammary epithelial cells toward the throughput needed for clinical study.",
-    "nature": "事实",
-    "verify": "ok",
-    "src": "Microsystems & Nanoengineering",
-    "url": "https://doi.org/10.1038/s41378-026-01497-6",
-    "pdf_url": "https://www.nature.com/articles/s41378-026-01497-6.pdf",
-    "code_url": "",
-    "rel": "顶刊 · Microsystems & Nanoengineering (Nature)",
-    "tags": [
-      "Microsystems",
-      "Nature子刊"
-    ],
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "paper": {
-      "authors": "Chang-Woo Song, Chang Chen, Dakota McMillan, Lydia Lee Sohn",
-      "journal": "Microsystems & Nanoengineering",
-      "year": "2026",
-      "doi": "10.1038/s41378-026-01497-6",
-      "cited_by": 0,
-      "is_oa": true
-    },
-    "ai": {
-      "title_zh": "用于高通量、无标记单细胞检测的多重节点孔传感",
-      "abstract_zh": "我们提出了一个多路复用四通道节点孔隙传感（NPS）平台，其中每个通道都使用通过组合优化选择的唯一曼彻斯特编码序列进行编码，以实现最小的非周期性互相关。基于每个 Gold 码序列的节点孔结构的结构分类器在 1480 个标记的实验凌日事件上实现了 99.3% 的单通道识别精度，无需模板对齐或速度校正。线性支持向量机成功区分单通道事件和多通道巧合，从而实现所有四个通道的无标记、高通量单细胞检测。\n\n这种多重架构提供了一种跨并行通道测量细胞机械特性（例如刚度和恢复时间）的途径，将原代人乳腺上皮细胞的 NPS 机械表型扩展到临床研究所需的通量。",
-      "tldr": "我们提出了一个多路复用四通道节点孔隙传感（NPS）平台，其中每个通道都使用通过组合优化选择的唯一曼彻斯特编码序列进行编码，以实现最小的非周期性互相关。 这种多重架构提供了一种跨并行通道测量细胞机械特性（例如刚度和恢复时间）的途径，将原代人乳腺上皮细胞的 NPS 机械表型扩展到临床研究所需的通量。",
-      "card_summary": "我们提出了一个多路复用四通道节点孔隙传感（NPS）平台，其中每个通道都使用通过组合优化选择的唯一曼彻斯特编码序列进行编码，以实现最小的非周期性互相关。",
-      "model": "自动中文编译",
-      "generated_at": "2026-12-07T17:25:00",
-      "method": "我们提出了一个多路复用四通道节点孔隙传感（NPS）平台，其中每个通道都使用通过组合优化选择的唯一曼彻斯特编码序列进行编码，以实现最小的非周期性互相关。"
-    },
-    "source_type": "openalex",
-    "created": 1796635479604,
-    "updated": 1796635479604
-  },
-  {
-    "id": "item_550431f2ff88",
-    "date": "2026-11-11",
-    "fetched_date": "2026-12-14",
-    "col": "paper",
-    "title": "Microfluidic synthesis of core/shell structured nanoplatelet-encapsulated microcapsule materials with high monodispersity for carbon capture",
-    "sum": "开发了一种现成的基于针的微流体乳化系统，用于使用水包油包水（W/O/W）双乳液模板在多相系统中制造核/壳结构微胶囊。 该研究揭示了当 MEA 中的 GNP 悬浮液被封装在用于碳捕获的微胶囊中时，壳核界面对 CO2 吸收的传质效应。",
-    "full_text": "An off-shelf needle-based microfluidic emulsification system was developed for fabricating the core/shell structured microcapsules in a multiphase system using the water-in-oil-in-water (W/O/W) double emulsion template. The interfacial flow dynamics in the multiphase microsystem were modulated, and potassium carbonate, monoethanolamine (MEA), and MEA with graphene nanoplatelets (GNPs) were successfully encapsulated, respectively, in silicone-based polymer TEGO RAD 2650. The transport process of CO₂ migrating into the core of the microcapsules involves mass transfer through the shell-core interface. The overall mass transfer coefficient of CO₂ was modelled by considering the contribution from both the polymer shell and core solvent, and the results were compared with the experimental measurement. Incorporating graphene nanoplatelets in the core solvent can lead to as high as 62% improvement CO₂ uptake capacity at 60°C. The energy penalty for recovering CO₂ from microcapsules was investigated. This study stabilises double-emulsion interfaces robustly, allowing for the reliable generation of microcapsules for carbon capture. The study unveils the mass transfer effect on CO₂ absorption by the shell-core interface when suspension of GNPs in MEA is encapsulated in the microcapsules for carbon capture.",
-    "nature": "事实",
-    "verify": "ok",
-    "src": "Chemical Engineering Science",
-    "url": "https://doi.org/10.1016/j.ces.2026.125524",
-    "pdf_url": "https://www.sciencedirect.com/science/article/pii/S0009250926022396/pdf",
-    "code_url": "",
-    "rel": "OpenAlex · 项目追踪 · 双乳液微胶囊",
-    "tags": [
-      "项目追踪"
-    ],
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "paper": {
-      "authors": "Maxine Yew, Yuting Zhao, Yanhong Guo, Tuo Hou, Jing Wang, Kai Seng Koh, Yong Ren",
-      "journal": "Chemical Engineering Science",
-      "year": "2026",
-      "doi": "10.1016/j.ces.2026.125524",
-      "cited_by": 0,
-      "is_oa": true
-    },
-    "ai": {
-      "title_zh": "用于碳捕获的具有高单分散性的核/壳结构纳米片封装的微胶囊材料的微流控合成",
-      "abstract_zh": "开发了一种现成的基于针的微流体乳化系统，用于使用水包油包水（W/O/W）双乳液模板在多相系统中制造核/壳结构微胶囊。多相微系统中的界面流动动力学经过调节，碳酸钾、单乙醇胺 (MEA) 和带有石墨烯纳米片 (GNP) 的 MEA 分别成功封装在有机硅聚合物 TEGO RAD 2650 中。CO2 迁移到微胶囊核心的传输过程涉及通过壳-核界面的传质。通过考虑聚合物壳和核溶剂的贡献，对 CO2 的总体传质系数进行了建模，并将结果与实验测量结果进行了比较。在核心溶剂中加入石墨烯纳米片可将 60°C 时的二氧化碳吸收能力提高高达 62%。研究了从微胶囊中回收二氧化碳的能量损失。这项研究稳定了双乳液界面，从而能够可靠地生成用于碳捕获的微胶囊。该研究揭示了当 MEA 中的 GNP 悬浮液被封装在用于碳捕获的微胶囊中时，壳核界面对 CO2 吸收的传质效应。",
-      "tldr": "开发了一种现成的基于针的微流体乳化系统，用于使用水包油包水（W/O/W）双乳液模板在多相系统中制造核/壳结构微胶囊。 该研究揭示了当 MEA 中的 GNP 悬浮液被封装在用于碳捕获的微胶囊中时，壳核界面对 CO2 吸收的传质效应。",
-      "card_summary": "开发了一种现成的基于针的微流体乳化系统，用于使用水包油包水（W/O/W）双乳液模板在多相系统中制造核/壳结构微胶囊。 该研究揭示了当 MEA 中的 GNP 悬浮液被封装在用于碳捕获的微胶囊中时，壳核界面对 CO2 吸收的传质效应。",
-      "model": "自动中文编译",
-      "generated_at": "2026-12-14T18:13:49",
-      "method": "开发了一种现成的基于针的微流体乳化系统，用于使用水包油包水（W/O/W）双乳液模板在多相系统中制造核/壳结构微胶囊。"
-    },
-    "source_type": "openalex",
-    "created": 1797243166951,
-    "updated": 1797243166951
-  },
-  {
-    "id": "item_4bbd69967959",
-    "date": "2026-11-10",
-    "fetched_date": "2026-12-19",
-    "col": "company",
-    "title": "피에르 파브르, 암‧피부병‧희귀질환 약물발굴 제휴",
-    "sum": "法国制药企业皮尔法伯与晶泰科技达成合作，计划寻找用于肿瘤、皮肤病和罕见病研究的小分子候选药物。",
-    "full_text": "프랑스 제약기업 라보라뚜아 피에르 파브르社가 중국의 인공지능(AI) 및 로봇공학 통합 약물‧혁신소재 발굴 특화 테크놀로지 기업 크리스탈파이社(XtalPi‧晶泰科技)와 새로운 임상 후보물질들의 발굴을 진행하기 위해 제휴키로 합의했다고 9일 공표했다.\n\n양사는 항암제, 피부질환 치료제 및 희귀질환 치료제 등의 분야에서 연구 프로그램을 진행할 후보물질들을 발굴하기 위해 손을 맞잡은 것이다.\n\n합의가 도출됨에 따라 크리스탈파이 측은 자사의 통합 인공지능 역량과 로봇공학 플랫폼을 활용해 새로운(de novo) 약물설계를 진행하면서 대외적으로 공개되지 않은 표적들을 겨냥한 신규 저분자 치료제 후보물질들을 탐색해 제공키로 했다.\n\n라보라뚜아 피에르 파브르 측의 경우 질병 생물학, 발굴/탐색, 중개연구 및 임상개발 분야에서 자사가 보유한 전문성을 살려 가장 유망한 후보물질들의 개발을 진행하고, 후속 임상‧발매활동 부분을 맡기로 했다.\n\n양사의 제휴는 도전적이고 역사적으로 난치성 약물표적 분야를 탐색하는 데 공통적으로 기울여 온 관심이 반영되어 성사된 것이다.\n\n이 분야는 크게 충족되지 못한 의료상의 니즈가 존재하는 데다 혁신적인 약물발굴 분야에서 주목할 만한 기회를 내포한 것으로 기대되고 있다.\n\n이에 따라 라보라뚜아 피에르 파브르 측에서 볼 때 이번 합의는 자사의 연구‧개발 로드맵을 전략적으로 추가하는 것이자 약물발굴 역량을 강화하는 등 상당한 의미를 부여할 만해 보인다는 관측이다.\n\n크리스탈파이 측도 인공지능과 로봇공학을 적용해 새로운 약물발굴을 진행하면서 성과를 선보일 수 있을 것으로 보인다.\n\n이를 통해 양사는 항암제와 다른 치료제 영역들의 다양한 연구 프로그램 분야에 걸쳐 품질높은 임상 후보물질들의 식별을 가속화할 수 있도록 한다는 방침이다.\n\n크리스탈파이社의 레이먼드 정 통합 약물발굴 담당대표는 “국제적으로 존중받는 제약기업의 한곳으로 손꼽히는 라보라뚜아 피에르 파브르와 함께 제휴하게 된 것을 영광스럽게 받아들인다”면서 “양사의 파트너십이 크리스탈파이의 인공지능 및 로봇공학 역량과 라보라뚜아 피에르 파브르의 치료제 개발 전문성이 결합되면서 성사될 수 있었던 것”이라고 말했다.\n\n우리는 유망한 전임상 단계 후보물질들의 개발을 진행해 충족되지 못한 의료상의 니즈가 존재하는 환자들에게 유익성이 제공될 수 있도록 힘쓸 것이라고 레이먼드 정 대표는 덧붙였다.\n\n라보라뚜아 피에르 파브르社의 프란체스코 호프만 의약품 연구‧개발 담당대표는 “크리스탈파이 측과 파트너 관계를 구축한 것이 우리를 위해 중요한 성과의 하나라 할 수 있을 것”이라면서 “크리스탈파이 측이 인공지능 분야에서 보유한 전문성을 활용해 다양한 표적들을 겨냥한 가운데 품질높은 임상 후보물질들을 신속하게 확보하고자 힘을 기울여 나가면서 우리의 연구‧개발 자료와 인공지능 로드맵, 약물발굴 엔지 등이 크게 강화될 수 있게 됐다”는 말로 의의를 강조했다.\n\n양사의 합의에 따라 계약성사 선불금과 다양한 성과금, 후속 경제적 기여 등이 오고갈 수 있을 것으로 보인다.\n\n다만 합의에 따라 양사간에 오고갈 구체적인 금액내역은 외부에 공개되지 않았다.\n\n| 1 | 상장 제약·바이오사 3Q 누적 평균 연구개발비 코스피 578억원, 코스닥 101억원 |\n\n| 2 | \"609건 중 선택받은 9건…국가신약개발사업단 우수과제 선정\" |\n\n| 3 | 한올바이오파마 박승국 대표 \"두 항체 중 ‘바토클리맙’을 먼저 개발한 이유\" |\n\n| 4 | 메디포스트, 주사형 무릎 골관절염 치료제 'SUMP-IA-01' 임상 2b상 착수 |\n\n| 5 | 상장 제약·바이오사 3Q 누적 평균 해외매출 코스피 2693억원, 코스닥 395억원 |\n\n| 6 | 국가신약개발사업 내년 1721억원 투입…임상개발 예산 32.3% 확대 |\n\n| 7 | 지아이이노베이션 “유한양행 1.4조원 기술이전 ‘GI-301’, 글로벌 2상 순항” |\n\n| 8 | 상장 제약·바이오사 3Q 누적 평균 상품매출 코스피 1395억원, 코스닥 261억원 |\n\n| 9 | [직장 문화 탐방] 머크 헬스케어, 직원이 먼저 손드는 일터…자발성이 만드는 ‘온기’ |\n\n| 10 | 큐리옥스, “고객군 확장-협력 단계 진전” |",
-    "nature": "事实",
-    "verify": "ok",
-    "src": "약업닷컴",
-    "url": "https://www.yakup.com/news/index.html?mode=view&cat=all&nid=334998",
-    "pdf_url": "",
-    "code_url": "",
-    "rel": "微流控企业与产品动态",
-    "tags": [
-      "AI4S企业",
-      "公司动态"
-    ],
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "paper": {},
-    "ai": {
-      "title_zh": "皮尔法伯与晶泰科技合作寻找候选药物",
-      "abstract_zh": "皮尔法伯与晶泰科技将围绕肿瘤、皮肤病和罕见病开展合作。晶泰科技将利用人工智能和机器人平台设计、筛选新的小分子候选药物。双方未披露具体靶点。",
-      "tldr": "法国制药企业皮尔法伯与晶泰科技达成合作，计划寻找用于肿瘤、皮肤病和罕见病研究的小分子候选药物。",
-      "card_summary": "法国制药企业皮尔法伯与晶泰科技达成合作，计划寻找用于肿瘤、皮肤病和罕见病研究的小分子候选药物。",
-      "model": "自动中文编译"
-    },
-    "source_type": "rss",
-    "created": 1797644366337,
-    "updated": 1797644366337
-  },
-  {
-    "id": "item_71960f962851",
-    "date": "2026-11-10",
-    "fetched_date": "2026-12-16",
-    "title": "Optical Resonance\nTuning of Single Polystyrene Microspheres\nUsing the Phase-Change Material In3SbTe2 as\na Switchable Mirror",
-    "url": "https://doi.org/10.1021/acs.nanolett.6c03121",
-    "col": "paper",
-    "src": "Nano Letters",
-    "rel": "Crossref · 项目追踪 · 聚苯乙烯微球",
-    "sum": "介电纳米颗粒和微米颗粒由于其电和磁多极米氏模式和低损耗而表现出丰富的光学响应。 我们的工作是使用可重新编程的 IST 镜结构控制调节各种粒子的多极米氏模式的第一步。",
-    "full_text": "Dielectric nanoparticles and microparticles show rich optical responses due to their electric and magnetic multipolar Mie modes and low losses. These optical resonances can be modified via the particle size, shape, and dielectric environment. Here we tune the infrared multipolar Mie resonances of dielectric polystyrene microspheres using the plasmonic phase-change material In3SbTe2 (IST). IST exhibits a phase change between a dielectric amorphous phase and a crystalline phase that is metallic in the infrared. We show that a reversibly switchable particle-on-mirror geometry can be created by locally switching the IST under the polystyrene microspheres. Measuring the light-scattering spectra of single polystyrene microspheres before and after crystallization and reamorphization, we observe huge shifts of the resonance wavelength, e.g., from 5.2 to 8.9 μm and back for 6 μm diameter spheres. Our work is a first step toward a controlled tuning of multipolar Mie modes of various particles using reprogrammable IST mirror structures.",
-    "source_type": "crossref",
-    "tags": [
-      "项目追踪"
-    ],
-    "paper": {
-      "authors": "Rebecca Rahmel, Hristiyana Kyoseva, Lukas Conrads, Matthias Wuttig, Gero von Plessen, Thomas Taubner",
-      "doi": "10.1021/acs.nanolett.6c03121",
-      "journal": "Nano Letters",
-      "year": "2026"
-    },
-    "nature": "事实",
-    "verify": "warn",
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "ai": {
-      "title_zh": "使用相变材料 In3SbTe2 作为可切换镜对单个聚苯乙烯微球进行光学共振调谐",
-      "abstract_zh": "介电纳米颗粒和微米颗粒由于其电和磁多极米氏模式和低损耗而表现出丰富的光学响应。这些光学共振可以通过颗粒尺寸、形状和介电环境来改变。在这里，我们使用等离子体相变材料 In3SbTe2 (IST) 调节介电聚苯乙烯微球的红外多极米氏共振。 IST 表现出介电非晶相和红外波段金属晶相之间的相变。我们证明，可以通过在聚苯乙烯微球下局部切换 IST 来创建可逆切换的镜面粒子几何结构。通过测量单个聚苯乙烯微球在结晶和再晶化前后的光散射光谱，我们观察到共振波长的巨大变化，例如，对于 6 μm 直径的球体，从 5.2 到 8.9 μm 并返回。我们的工作是使用可重新编程的 IST 镜结构控制调节各种粒子的多极米氏模式的第一步。",
-      "tldr": "介电纳米颗粒和微米颗粒由于其电和磁多极米氏模式和低损耗而表现出丰富的光学响应。 我们的工作是使用可重新编程的 IST 镜结构控制调节各种粒子的多极米氏模式的第一步。",
-      "card_summary": "介电纳米颗粒和微米颗粒由于其电和磁多极米氏模式和低损耗而表现出丰富的光学响应。 我们的工作是使用可重新编程的 IST 镜结构控制调节各种粒子的多极米氏模式的第一步。",
-      "model": "自动中文编译",
-      "generated_at": "2026-12-16T15:16:58"
-    },
-    "pdf_url": "",
-    "code_url": "",
-    "created": 1797405357892,
-    "updated": 1797405357892
   },
   {
     "id": "item_8264484cf49b",
@@ -41115,180 +41281,6 @@
     },
     "created": 1797215370133,
     "updated": 1797226843478
-  },
-  {
-    "id": "item_eb43adbdf83a",
-    "date": "2026-11-10",
-    "fetched_date": "2026-12-07",
-    "col": "paper",
-    "title": "Advances in engineered 3D cardiac tissue for functional biosensing, disease modeling, and regenerative medicine",
-    "sum": "三维 (3D) 工程心脏组织是微型化的体外心脏模型，可概括天然心脏生理学的基本方面，用于药物测试、疾病建模和再生治疗。 最后，讨论了预测性、可扩展性和转化性心脏微生理系统的主要挑战和未来方向。",
-    "full_text": "Three-dimensional (3D) engineered cardiac tissues are miniaturized in vitro cardiac models to recapitulate essential aspects of native heart physiology for applications in drug testing, disease modeling and regenerative therapy. Building on advances in microfabrication, biomaterials, bioelectronics and stem cell biology, these systems reproduce myocardial architecture, mechanical dynamics, electrical conductivity, and disease-specific phenotypes. Existing reviews treat biofabrication, biomaterials, functional biosensing, disease modeling, and cardiac regenerative therapy as separate topics, while few have framed these components within a unified micro- and nanoengineering framework that links tissue architecture, functional biosensing, and application-driven performance. This review addresses this gap by highlighting recent advances in biofabrication strategies for precise control over tissue architecture and cellular microenvironments and discusses the incorporation of microelectronic, optical, and mechanical biosensors for real-time, multiparametric monitoring of tissue contractility and electrophysiological activity. We further summarize representative applications in disease modeling such as cardiomyopathies, ischemic injury, and drug-induced cardiotoxicity, as well as the development of bioengineered cardiac constructs and patches as transplantable grafts to restore myocardial function. Finally, key challenges and future directions toward predictive, scalable, and translational cardiac microphysiological systems are discussed.",
-    "nature": "事实",
-    "verify": "ok",
-    "src": "Microsystems & Nanoengineering",
-    "url": "https://doi.org/10.1038/s41378-026-01462-3",
-    "pdf_url": "https://www.nature.com/articles/s41378-026-01462-3.pdf",
-    "code_url": "",
-    "rel": "顶刊 · Microsystems & Nanoengineering (Nature)",
-    "tags": [
-      "Microsystems",
-      "Nature子刊"
-    ],
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "paper": {
-      "authors": "Cheng Zhang, Weiqi Sun, Xuanyu Liu, Wentao Xiong, Wei Xiao, 楊茵洳, Fatemeh Mirshafiei Langari, Abdelkader Daoud, Chen Sun, Wenyuan Chen et al.",
-      "journal": "Microsystems & Nanoengineering",
-      "year": "2026",
-      "doi": "10.1038/s41378-026-01462-3",
-      "cited_by": 0,
-      "is_oa": true
-    },
-    "ai": {
-      "title_zh": "用于功能生物传感、疾病建模和再生医学的工程 3D 心脏组织的进展",
-      "abstract_zh": "三维 (3D) 工程心脏组织是微型化的体外心脏模型，可概括天然心脏生理学的基本方面，用于药物测试、疾病建模和再生治疗。这些系统以微加工、生物材料、生物电子学和干细胞生物学的进步为基础，再现了心肌结构、机械动力学、电导率和疾病特异性表型。\n\n现有的评论将生物制造、生物材料、功能性生物传感、疾病建模和心脏再生治疗视为单独的主题，而很少有评论将这些组件纳入一个统一的微纳米工程框架内，将组织结构、功能性生物传感和应用驱动的性能联系起来。\n\n本综述通过强调精确控制组织结构和细胞微环境的生物制造策略的最新进展来解决这一差距，并讨论了微电子、光学和机械生物传感器的结合，用于实时、多参数监测组织收缩性和电生理活动。我们进一步总结了在心肌病、缺血性损伤和药物引起的心脏毒性等疾病模型中的代表性应用，以及生物工程心脏结构和补片作为可移植移植物恢复心肌功能的发展。\n\n最后，讨论了预测性、可扩展性和转化性心脏微生理系统的主要挑战和未来方向。",
-      "tldr": "三维 (3D) 工程心脏组织是微型化的体外心脏模型，可概括天然心脏生理学的基本方面，用于药物测试、疾病建模和再生治疗。 最后，讨论了预测性、可扩展性和转化性心脏微生理系统的主要挑战和未来方向。",
-      "card_summary": "三维 (3D) 工程心脏组织是微型化的体外心脏模型，可概括天然心脏生理学的基本方面，用于药物测试、疾病建模和再生治疗。 最后，讨论了预测性、可扩展性和转化性心脏微生理系统的主要挑战和未来方向。",
-      "model": "自动中文编译",
-      "generated_at": "2026-12-07T17:25:02",
-      "problem": "最后，讨论了预测性、可扩展性和转化性心脏微生理系统的主要挑战和未来方向。"
-    },
-    "source_type": "openalex",
-    "created": 1796635479604,
-    "updated": 1796635479604
-  },
-  {
-    "id": "item_299605a4171f",
-    "date": "2026-11-09",
-    "fetched_date": "2026-12-24",
-    "title": "Microreactor‐Based Flow Polymerizations",
-    "url": "https://doi.org/10.1002/9783527851812.fmatter",
-    "col": "paper",
-    "src": "Microreactor‐Based Flow Polymerizations",
-    "rel": "Crossref · 项目追踪 · 工艺与设备",
-    "sum": "仅收录题录，摘要和结论请核对原文。",
-    "full_text": "",
-    "source_type": "crossref",
-    "tags": [
-      "项目追踪"
-    ],
-    "paper": {
-      "authors": "",
-      "doi": "10.1002/9783527851812.fmatter",
-      "journal": "Microreactor‐Based Flow Polymerizations",
-      "year": "2026"
-    },
-    "nature": "事实",
-    "verify": "warn",
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "ai": {
-      "title_zh": "基于微反应器的流动聚合",
-      "abstract_zh": "仅收录题录，摘要和结论请核对原文。",
-      "tldr": "仅收录题录，摘要和结论请核对原文。",
-      "card_summary": "仅收录题录，摘要和结论请核对原文。",
-      "model": "自动中文编译"
-    },
-    "pdf_url": "",
-    "code_url": "",
-    "created": 1798094484833,
-    "updated": 1798094484833
-  },
-  {
-    "id": "item_b130124dd65c",
-    "date": "2026-11-09",
-    "fetched_date": "2026-12-14",
-    "col": "paper",
-    "title": "Microreactor‐Based Flow Polymerizations",
-    "sum": "流动聚合机理、微反应器基础原理和工业放大策略连续流动聚合为涉及有毒成分、高压和高温的放热反应提供了更高的效率、重现性和增强的安全性。 化学品制造商和聚合物相关公司的专业人士将找到关于实施和扩展基于微反应器的流动聚合工艺以实现明确的聚合物合成的可行指南。",
-    "full_text": "Flow polymerization mechanisms, microreactor fundamentals, and industrial scale-up strategies Continuous flow polymerization offers improved efficiency, reproducibility, and enhanced safety for exothermic reactions involving toxic components, high pressures, and high temperatures. Microreactor-based Flow Polymerizations provides systematic coverage of microreactor fundamentals and polymerization mechanisms conducted in continuous flow. Edited by Ning Zhu and Xin Hu, researchers with over 160 combined scientific publications in polymer science and flow chemistry, this reference spans from foundational concepts to practical scale-up. The book addresses flow ionic polymerizations, flow radical polymerizations, flow ring-opening and ring-opening metathesis polymerizations, flow polymerization-polymerizations and post modifications, and flow polymerization scale-up. Coverage extends across anionic, cationic, radical, and ring-opening mechanisms applied to diverse monomers. Each topic integrates advances, opportunities, and challenges facing researchers and industrial practitioners working with continuous flow synthesis methods. Readers will also find: Detailed treatment of microreactor design fundamentals and the distinct advantages of conducting polymerizations in continuous flow systems Coverage of flow ionic, radical, and ring-opening metathesis polymerization mechanisms with application to diverse monomer systems Practical scale-up information for translating laboratory flow polymerization processes into industrial manufacturing operations Discussion of post-modification strategies integrated with flow polymerization processes for tailored polymer architectures Analysis of current advances, opportunities, and technical challenges shaping the future of flow synthesis technology Designed for polymer chemists, organic chemists, materials scientists, and chemical engineers, this reference connects academic research with industrial practice. Professionals at chemical manufacturers and polymer-related companies will find actionable guidance on implementing and scaling microreactor-based flow polymerization processes for well-defined polymer synthesis.",
-    "nature": "事实",
-    "verify": "ok",
-    "src": "Wiley eBooks",
-    "url": "https://doi.org/10.1002/9783527851812",
-    "pdf_url": "",
-    "code_url": "",
-    "rel": "OpenAlex · 项目追踪 · 工艺与设备",
-    "tags": [
-      "项目追踪",
-      "Wiley eBooks"
-    ],
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "paper": {
-      "authors": "Ning Zhu, Xin Hu",
-      "journal": "Wiley eBooks",
-      "year": "2026",
-      "doi": "10.1002/9783527851812",
-      "cited_by": 0,
-      "is_oa": false
-    },
-    "ai": {
-      "title_zh": "基于微反应器的流动聚合",
-      "abstract_zh": "流动聚合机理、微反应器基础原理和工业放大策略连续流动聚合为涉及有毒成分、高压和高温的放热反应提供了更高的效率、重现性和增强的安全性。基于微反应器的流动聚合系统地介绍了微反应器基础知识和连续流动中进行的聚合机制。该参考文献由 Ning Zhu 和 Xin Hu 编辑，这两位研究人员在高分子科学和流动化学领域发表了 160 多篇综合科学出版物，内容涵盖从基础概念到实际推广。本书讨论了流动离子聚合、流动自由基聚合、流动开环和开环复分解聚合、流动聚合-聚合和后改性以及流动聚合放大。覆盖范围涵盖应用于不同单体的阴离子、阳离子、自由基和开环机制。每个主题都整合了使用连续流合成方法的研究人员和工业从业者所面临的进展、机遇和挑战。\n\n读者还将发现： 微反应器设计原理的详细介绍以及在连续流动系统中进行聚合的独特优势 涵盖流动离子、自由基和开环复分解聚合机制及其在不同单体系统中的应用 将实验室流动聚合工艺转化为工业制造操作的实用放大信息 讨论与定制聚合物结构的流动聚合工艺相结合的后改性策略 分析当前的进展、机遇和技术挑战，塑造流动合成技术的未来 专为高分子化学家、有机化学家、材料科学家和化学工程师，这本参考文献将学术研究与工业实践联系起来。化学品制造商和聚合物相关公司的专业人士将找到关于实施和扩展基于微反应器的流动聚合工艺以实现明确的聚合物合成的可行指南。",
-      "tldr": "流动聚合机理、微反应器基础原理和工业放大策略连续流动聚合为涉及有毒成分、高压和高温的放热反应提供了更高的效率、重现性和增强的安全性。 化学品制造商和聚合物相关公司的专业人士将找到关于实施和扩展基于微反应器的流动聚合工艺以实现明确的聚合物合成的可行指南。",
-      "card_summary": "流动聚合机理、微反应器基础原理和工业放大策略连续流动聚合为涉及有毒成分、高压和高温的放热反应提供了更高的效率、重现性和增强的安全性。 化学品制造商和聚合物相关公司的专业人士将找到关于实施和扩展基于微反应器的流动聚合工艺以实现明确的聚合物合成的可行指南。",
-      "model": "自动中文编译",
-      "generated_at": "2026-12-14T18:13:52",
-      "problem": "每个主题都整合了使用连续流合成方法的研究人员和工业从业者所面临的进展、机遇和挑战。"
-    },
-    "source_type": "openalex",
-    "created": 1797243170368,
-    "updated": 1797243170368
-  },
-  {
-    "id": "item_ebb2b8242620",
-    "date": "2026-11-09",
-    "fetched_date": "2026-12-08",
-    "col": "topic",
-    "title": "Microfluidic‐assisted rapid synthesis of high‐molecular‐weight aramid libraries at minutes timescale",
-    "sum": "高分子量（HMW）芳纶的快速合成仍然是一个巨大的挑战，因为不可控的逐步增长聚合导致反应条件的迭代优化低。 受益于反应条件的高度迭代优化，微流控策略制备的芳纶库比传统策略（约几个小时）具有更高的分子量（Mw）和更少的反应时间，在特殊防护领域具有潜力。",
-    "full_text": "Rapid synthesis of high‐molecular‐weight (HMW) aramid remains a huge challenge, because of low iteration optimization of reaction conditions caused by uncontrollable step‐growth polymerization. Herein, for the first time, we develop microfluidic‐assisted strategy to rapidly synthesize HMW aramid libraries at minutes timescale, such as poly (paraphenylene terephthalamide) (M‐PPTA), poly (m‐phenylene isophthalamide) (M‐PMIA) and poly(p‐phenylene‐benzimidazole‐terephthalamide) (M‐PBIA). Due to rapid mass/heat transfer and good fluidic manipulation, the microfluidic‐assisted strategy can realize high iteration optimization of reaction conditions (e.g., residence time, volume flow and reaction temperature) by precisely manipulating step‐growth polymerization to firstly form low‐molecular‐weight (LMW) prepolymers and subsequently synthesize HMW aramid. Benefiting from high iteration optimization of reaction conditions, the aramid libraries prepared by microfluidic‐assisted strategy exhibit higher molecular weight (Mw) and less reaction times than that of traditional strategy (about several hours), which delivers potential in special protection field.",
-    "nature": "事实",
-    "verify": "ok",
-    "src": "AIChE Journal",
-    "url": "https://doi.org/10.1002/aic.70741",
-    "pdf_url": "",
-    "code_url": "",
-    "rel": "学者追踪 · 徐建鸿教授（清华大学液滴微流控）",
-    "tags": [
-      "徐建鸿",
-      "清华团队",
-      "学者追踪",
-      "AIChE Journal"
-    ],
-    "star": false,
-    "read": false,
-    "done": false,
-    "notes": "",
-    "paper": {
-      "authors": "Hansheng Liu, Jiarui Zhang, Boyuan Chen, Xingjiang Wu, Lulu Song, Jing Yue Fang, Jianhong Xu, Hao Li",
-      "journal": "AIChE Journal",
-      "year": "2026",
-      "doi": "10.1002/aic.70741",
-      "cited_by": 0,
-      "is_oa": false
-    },
-    "ai": {
-      "title_zh": "微流控辅助在几分钟内快速合成高分子量芳纶库",
-      "abstract_zh": "高分子量（HMW）芳纶的快速合成仍然是一个巨大的挑战，因为不可控的逐步增长聚合导致反应条件的迭代优化低。在此，我们首次开发了微流体辅助策略，可以在几分钟内快速合成HMW芳纶库，例如聚对苯二甲酰对苯二胺（M-PPTA）、聚（间苯二甲酰间苯二胺）（M-PMIA）和聚（对苯二甲酰苯并咪唑对苯二胺）（M-PBIA）。\n\n由于快速的传质/传热和良好的流体操控，微流控策略可以通过精确控制逐步增长聚合，首先形成低分子量（LMW）预聚物，然后合成HMW芳纶，从而实现反应条件（例如停留时间、体积流量和反应温度）的高度迭代优化。受益于反应条件的高度迭代优化，微流控策略制备的芳纶库比传统策略（约几个小时）具有更高的分子量（Mw）和更少的反应时间，在特殊防护领域具有潜力。",
-      "tldr": "高分子量（HMW）芳纶的快速合成仍然是一个巨大的挑战，因为不可控的逐步增长聚合导致反应条件的迭代优化低。 受益于反应条件的高度迭代优化，微流控策略制备的芳纶库比传统策略（约几个小时）具有更高的分子量（Mw）和更少的反应时间，在特殊防护领域具有潜力。",
-      "card_summary": "高分子量（HMW）芳纶的快速合成仍然是一个巨大的挑战，因为不可控的逐步增长聚合导致反应条件的迭代优化低。 受益于反应条件的高度迭代优化，微流控策略制备的芳纶库比传统策略（约几个小时）具有更高的分子量（Mw）和更少的反应时间，在特殊防护领域具有潜力。",
-      "model": "自动中文编译",
-      "generated_at": "2026-12-08T14:52:08",
-      "problem": "高分子量（HMW）芳纶的快速合成仍然是一个巨大的挑战，因为不可控的逐步增长聚合导致反应条件的迭代优化低。",
-      "method": "在此，我们首次开发了微流体辅助策略，可以在几分钟内快速合成HMW芳纶库，例如聚对苯二甲酰对苯二胺（M-PPTA）、聚（间苯二甲酰间苯二胺）（M-PMIA）和聚（对苯二甲酰苯并咪唑对苯二胺）（M-PBIA）。"
-    },
-    "source_type": "openalex",
-    "created": 1796712705753,
-    "updated": 1796712705753
   },
   {
     "id": "item_9e428e16699a",
